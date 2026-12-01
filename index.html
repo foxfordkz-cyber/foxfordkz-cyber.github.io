@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дамир Карабек — Full-stack и AI-разработчик</title>
+<meta name="description" content="Full-stack и AI-разработчик из Астаны. Архитектура, код и результаты проектов.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --surface:#0B0B0D; --raised:#141417; --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
+  --text:#F2F0EA; --muted:#9A9890; --dim:#5E5D58;
+  --gold:#F2C14E; --sky:#8CC8FF; --ok:#7BD88F;
+  --disp:"Unbounded", system-ui, sans-serif; --sans:"Onest", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0; background:var(--bg); color:var(--text); font:16.5px/1.6 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden}
+a{color:var(--text)}
+a:focus-visible, button:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:4px}
+img{max-width:100%; display:block}
+.wrap{max-width:1240px; margin:0 auto; padding:0 32px}
+@media (max-width:600px){ .wrap{padding:0 16px} body{font-size:16px} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} }
+
+/* film grain */
+body::after{content:""; position:fixed; inset:-50%; z-index:90; pointer-events:none; opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* custom cursor */
+.cur, .cur-dot{position:fixed; left:0; top:0; z-index:100; pointer-events:none; border-radius:50%; mix-blend-mode:difference; opacity:0}
+.cur{width:38px; height:38px; margin:-19px 0 0 -19px; border:1px solid #fff; transition:width .25s, height .25s, margin .25s, background .25s}
+.cur-dot{width:6px; height:6px; margin:-3px 0 0 -3px; background:#fff}
+.cur.big{width:84px; height:84px; margin:-42px 0 0 -42px; background:#fff}
+@media (hover:hover) and (pointer:fine){ .cur, .cur-dot{opacity:1} body.has-cur, body.has-cur a, body.has-cur button{cursor:none} }
+
+/* intro */
+.intro-ov{position:fixed; inset:0; z-index:80; background:#000; display:grid; place-items:center; transition:clip-path 1.1s cubic-bezier(.77,0,.18,1)}
+.intro-ov.out{clip-path:inset(0 0 100% 0)}
+.intro-ov h2{font:800 clamp(44px,11vw,170px)/.9 var(--disp); letter-spacing:-.02em; margin:0; text-align:center; text-transform:uppercase}
+.intro-ov h2 span{display:inline-block; opacity:0; transform:translateY(60%) rotate(6deg); animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.intro-ov p{position:absolute; bottom:12%; left:0; right:0; text-align:center; color:var(--muted); font:13px var(--mono); letter-spacing:.08em; opacity:0; animation:fade .6s .9s forwards}
+.intro-ov .skip{position:absolute; right:28px; bottom:26px; background:none; border:0; color:var(--muted); font:14px var(--sans); cursor:pointer}
+@keyframes up{to{opacity:1; transform:none}}
+@keyframes fade{to{opacity:1}}
+
+/* nav */
+.nav{position:fixed; top:0; left:0; right:0; z-index:40; mix-blend-mode:difference}
+.nav .wrap{display:flex; justify-content:space-between; align-items:center; height:76px}
+.nav a{color:#fff; text-decoration:none; font-size:14.5px}
+.nav .logo{font:800 17px var(--disp); letter-spacing:.02em}
+.nav nav{display:flex; gap:28px}
+.nav nav a{opacity:.8}
+.nav nav a:hover{opacity:1}
+@media (max-width:760px){ .nav nav a:not(.keep){display:none} }
+
+/* hero: night steppe */
+.hero{position:relative; height:100vh; min-height:640px; overflow:hidden; background:#000}
+#sky{position:absolute; inset:0; width:100%; height:100%; display:block}
+.giant{position:absolute; left:0; right:0; top:15vh; text-align:center; font:800 clamp(80px,21vw,330px)/.8 var(--disp); letter-spacing:-.04em; text-transform:uppercase;
+  color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.22); pointer-events:none; white-space:nowrap; user-select:none}
+.hero-txt{position:absolute; left:0; right:0; bottom:24vh; z-index:3}
+.hero-txt .wrap{display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); align-items:end; gap:32px}
+.hero h1{font:500 clamp(28px,3.4vw,50px)/1.06 var(--disp); letter-spacing:-.03em; margin:0}
+.hero h1 .line{display:block; overflow:hidden}
+.hero h1 .line span{display:block; transform:translateY(105%); transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ready .hero h1 .line span{transform:none}
+.ready .hero h1 .line:nth-child(2) span{transition-delay:.1s}
+.ready .hero h1 .line:nth-child(3) span{transition-delay:.2s}
+.hero .side{color:var(--muted); font-size:16.5px; max-width:36ch; justify-self:end}
+.hero .side b{color:var(--text); font-weight:500}
+.btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+.btn{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; border-radius:999px; font-weight:600; font-size:15px; text-decoration:none}
+.btn-w{background:var(--text); color:#000}
+.btn-o{border:1px solid var(--line2); color:var(--text)}
+.btn-o:hover{border-color:var(--text)}
+.scroll-hint{position:absolute; left:50%; bottom:22px; transform:translateX(-50%); z-index:3; color:var(--dim); font:12px var(--mono); letter-spacing:.1em}
+.star-lbl{position:absolute; z-index:2; transform:translate(-50%,-160%); font:12px var(--mono); color:rgba(255,255,255,.75); white-space:nowrap; pointer-events:none; transition:opacity .3s; opacity:.0}
+.star-lbl.on{opacity:1}
+@media (max-width:820px){
+  .hero-txt .wrap{grid-template-columns:1fr}
+  .hero .side{justify-self:start}
+  .giant{top:16vh}
+  .hero-txt{bottom:9vh}
+}
+
+/* marquee */
+.marq{border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; white-space:nowrap; padding:18px 0; background:#000}
+.marq div{display:inline-block; animation:marq 38s linear infinite; font:300 clamp(22px,3vw,38px) var(--disp); color:var(--muted)}
+.marq span{margin:0 28px} .marq i{font-style:normal; color:var(--gold)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* reveal */
+.rv{opacity:0; transform:translateY(40px); transition:opacity 1s, transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1; transform:none}
+
+/* sections */
+section{padding:140px 0 0}
+.kicker{font:13px var(--mono); color:var(--muted); letter-spacing:.06em; margin:0 0 18px}
+h2{font:500 clamp(38px,6vw,88px)/.98 var(--disp); letter-spacing:-.04em; margin:0}
+.sh{display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:48px; flex-wrap:wrap}
+.sh p{color:var(--muted); max-width:44ch; margin:0}
+
+/* about */
+.about{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:64px; margin-top:56px}
+.big-quote{font:400 clamp(22px,2.4vw,32px)/1.35 var(--sans); letter-spacing:-.01em; margin:0 0 26px}
+.big-quote em{font-style:normal; color:var(--gold)}
+.about p{color:#C9C6BD; font-size:17.5px; margin:0 0 16px}
+.rules{margin-top:30px; border-top:1px solid var(--line)}
+.rules div{display:grid; grid-template-columns:56px 1fr; padding:16px 0; border-bottom:1px solid var(--line); font-size:16px; color:#D8D5CC}
+.rules b{font:500 13px var(--mono); color:var(--gold); padding-top:3px}
+.tl{list-style:none; margin:0; padding:0; position:relative}
+.tl::before{content:""; position:absolute; left:6px; top:8px; bottom:8px; width:1px; background:linear-gradient(var(--line2), var(--gold) 80%, transparent)}
+.tl li{position:relative; padding:0 0 26px 36px}
+.tl li::before{content:""; position:absolute; left:0; top:7px; width:13px; height:13px; border-radius:50%; background:#000; border:1px solid var(--text)}
+.tl li.hl::before{background:var(--gold); border-color:var(--gold); box-shadow:0 0 18px rgba(242,193,78,.6)}
+.tl li.next::before{border-style:dashed; border-color:var(--muted)}
+.tl time{display:block; font:12.5px var(--mono); color:var(--muted)}
+.tl b{display:block; font-weight:600; font-size:17px; margin:3px 0 2px}
+.tl span{color:#A9A69D; font-size:15.5px}
+@media (max-width:900px){ .about{grid-template-columns:1fr; gap:48px} }
+
+/* stats */
+.nums{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line); margin-top:90px}
+.num{padding:30px 24px 26px 0; border-bottom:1px solid var(--line)}
+.num:not(:first-child){padding-left:24px; border-left:1px solid var(--line)}
+.num b{display:block; font:500 clamp(34px,4.2vw,60px)/1 var(--disp); letter-spacing:-.04em}
+.num b em{font-style:normal; color:var(--gold)}
+.num span{display:block; color:var(--muted); font-size:14.5px; margin-top:12px}
+@media (max-width:820px){ .nums{grid-template-columns:1fr 1fr} .num:nth-child(3){padding-left:0; border-left:0} }
+
+/* horizontal projects */
+.hz{position:relative; margin-top:140px}
+.hz-sticky{position:sticky; top:0; height:100vh; overflow:hidden; display:flex; flex-direction:column; justify-content:center}
+.hz-head{position:absolute; top:96px; left:0; right:0}
+.hz-head .wrap{display:flex; justify-content:space-between; align-items:baseline}
+.hz-head h2{font-size:clamp(28px,3.4vw,46px)}
+.hz-count{font:13px var(--mono); color:var(--muted)}
+.hz-track{display:flex; gap:6vw; padding:0 8vw; will-change:transform; margin-top:60px}
+.slide{flex:0 0 min(78vw,1080px); display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:44px; align-items:center}
+.slide .media{position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line2); background:#111; aspect-ratio:16/10}
+.slide .media img{width:100%; height:100%; object-fit:cover; object-position:top; transform:scale(1.04); transition:transform 1.2s cubic-bezier(.2,.8,.2,1); filter:grayscale(.15)}
+.slide:hover .media img{transform:scale(1)}
+.slide .media.phones-m{background:radial-gradient(circle at 50% 40%, #1d1d22, #0b0b0d); display:flex; align-items:center; justify-content:center; gap:16px; padding:20px}
+.slide .media.phones-m img{width:auto; height:88%; object-fit:contain; border-radius:20px; transform:none; filter:none}
+.slide .idx{font:300 clamp(60px,7vw,110px)/.8 var(--disp); color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.35); margin-bottom:18px}
+.slide h3{font:500 clamp(28px,3.4vw,50px)/1 var(--disp); letter-spacing:-.03em; margin:0 0 14px}
+.slide .res{display:inline-block; color:var(--gold); font-size:14px; font-weight:600; margin-bottom:12px}
+.slide p{color:#C9C6BD; margin:0 0 18px; max-width:42ch}
+.slide .go{display:inline-flex; gap:16px; flex-wrap:wrap}
+.slide .go a{font-weight:600; font-size:15px; text-decoration:none; border-bottom:1px solid var(--line2); padding-bottom:2px}
+.slide .go a:hover{border-color:var(--text)}
+.hz-bar{position:absolute; left:32px; right:32px; bottom:34px; height:1px; background:var(--line)}
+.hz-bar i{position:absolute; left:0; top:0; height:1px; width:0; background:var(--gold)}
+@media (max-width:900px){
+  .hz{margin-top:110px}
+  .hz-sticky{position:relative; height:auto; overflow:visible; display:block}
+  .hz-head{position:relative; top:0}
+  .hz-track{flex-direction:column; transform:none!important; padding:0 16px; gap:72px; margin-top:40px}
+  .slide{flex:none; grid-template-columns:1fr; gap:22px}
+  .hz-bar{display:none}
+}
+
+/* case studies (reused) */
+.case{border:1px solid var(--line); border-radius:20px; background:var(--surface); margin-bottom:28px; overflow:hidden}
+.case-top{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; padding:38px 38px 28px}
+.chip{display:inline-block; font-size:13px; font-weight:600; padding:4px 11px; border-radius:999px; border:1px solid rgba(242,193,78,.4); color:var(--gold)}
+.chip.blue{border-color:var(--line2); color:var(--muted)}
+.case h3{font:500 clamp(26px,3vw,40px)/1.05 var(--disp); letter-spacing:-.03em; margin:16px 0 12px}
+.case .one{color:var(--muted); font-size:17.5px; margin:0}
+.facts{display:grid; gap:14px; align-content:start; margin:0}
+.fact{display:grid; grid-template-columns:110px 1fr; gap:14px; font-size:15.5px; padding-bottom:14px; border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0; padding-bottom:0}
+.fact dt{color:var(--dim); font-weight:500}
+.fact dd{margin:0; color:#D2CFC6}
+.fact dd b{color:var(--text); font-weight:600}
+.tabs{display:flex; gap:4px; padding:0 38px; border-bottom:1px solid var(--line); overflow-x:auto}
+.tabs button{background:none; border:0; color:var(--muted); font:500 15px var(--sans); padding:13px 14px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--text); border-bottom-color:var(--gold)}
+.tabs button:hover{color:var(--text)}
+.panel{padding:30px 38px 36px}
+.panel[hidden]{display:none}
+.case-links{display:flex; flex-wrap:wrap; gap:18px; padding:0 38px 30px; font-weight:600; font-size:15px}
+.case-links a{text-decoration:none; border-bottom:1px solid var(--line2)}
+.case-links a:hover{border-color:var(--text)}
+@media (max-width:820px){
+  .case-top{grid-template-columns:1fr; gap:24px; padding:26px 20px 22px}
+  .tabs{padding:0 12px} .panel{padding:22px 16px 26px} .case-links{padding:0 20px 24px}
+  .fact{grid-template-columns:1fr; gap:2px}
+}
+.arch{display:flex; align-items:stretch; overflow-x:auto; padding:6px 2px 10px}
+.node{flex:1 0 150px; min-width:150px; background:var(--raised); border:1px solid var(--line2); border-radius:12px; padding:14px 14px 12px}
+.node small{display:block; font:12px var(--mono); color:var(--dim); margin-bottom:6px}
+.node b{display:block; font-size:15px; font-weight:600; margin-bottom:4px}
+.node span{display:block; font-size:13.5px; color:var(--muted); line-height:1.45}
+.node.ai{border-color:rgba(242,193,78,.5)} .node.ai small{color:var(--gold)}
+.node.db{border-color:rgba(140,200,255,.4)} .node.db small{color:var(--sky)}
+.stack-col{flex:1 0 170px; min-width:170px; display:grid; gap:8px}
+.stack-col .node{min-width:0}
+.arr{flex:0 0 34px; position:relative; align-self:center; height:1px; background:linear-gradient(90deg, var(--line2), var(--gold))}
+.arr::after{content:""; position:absolute; right:-1px; top:-5px; border:5px solid transparent; border-left:7px solid var(--gold)}
+.arch-note{color:var(--muted); font-size:15px; margin:18px 0 0; max-width:80ch}
+.arch-note b{color:var(--text); font-weight:600}
+@media (max-width:700px){
+  .arch{flex-direction:column}
+  .node, .stack-col{flex:none; min-width:0}
+  .arr{flex:0 0 26px; width:1px; height:26px; align-self:center; background:linear-gradient(var(--line2), var(--gold))}
+  .arr::after{right:auto; left:-5px; top:auto; bottom:-1px; border:5px solid transparent; border-top:7px solid var(--gold)}
+}
+.win{background:#070708; border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.win-bar{display:flex; align-items:center; gap:8px; padding:11px 14px; border-bottom:1px solid var(--line); background:#0E0E10}
+.win-bar i{width:10px; height:10px; border-radius:50%; background:#2A2A2E}
+.win-bar span{margin-left:8px; font:13px var(--mono); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+pre{margin:0; padding:18px 20px; overflow:auto; font:13.5px/1.65 var(--mono); color:#D6D3CA; tab-size:4}
+.k{color:#C9A0FF} .s{color:#B9E28C} .c{color:#6A6862; font-style:italic} .n{color:#F2C14E} .f{color:#8CC8FF} .p{color:#FF9E7A}
+.shot{border:1px solid var(--line2); border-radius:12px; overflow:hidden; background:#0A0A0B; max-width:980px}
+.shot img{width:100%; height:auto; background:#fff}
+.phones{display:flex; gap:20px; justify-content:center; flex-wrap:wrap}
+.phones figure{margin:0; width:190px}
+.phones img{border-radius:24px; border:1px solid var(--line2); background:#fff}
+.phones figcaption{font-size:13.5px; color:var(--muted); margin-top:10px; text-align:center}
+@media (max-width:520px){ .phones figure{width:calc(50% - 10px)} }
+.bars{display:grid; gap:24px; max-width:760px}
+.bar-row b{display:block; font-weight:600; margin-bottom:8px; font-size:15.5px}
+.bar-row .pair{display:grid; grid-template-columns:96px 1fr 60px; align-items:center; gap:12px; font-size:14px; color:var(--muted); margin-bottom:6px}
+.track{height:8px; border-radius:6px; background:var(--raised); overflow:hidden}
+.fill{height:100%; border-radius:6px; background:var(--dim); width:0; transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.fill.new{background:linear-gradient(90deg, #fff, var(--gold))}
+.pair .v{color:var(--text); font:500 14px var(--mono); text-align:right}
+
+/* others */
+.others{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line)}
+.oth{padding:26px 26px 28px 0; border-bottom:1px solid var(--line); transition:background .3s}
+.oth:not(:nth-child(3n+1)){padding-left:26px; border-left:1px solid var(--line)}
+.oth h3{font:500 20px var(--disp); letter-spacing:-.02em; margin:0 0 8px}
+.oth p{color:var(--muted); font-size:15px; margin:0 0 12px}
+.oth small{display:block; font:12.5px var(--mono); color:var(--gold); margin-bottom:10px}
+.oth a{font-size:14.5px; font-weight:600; margin-right:14px; text-decoration:none; border-bottom:1px solid var(--line2)}
+@media (max-width:900px){ .others{grid-template-columns:1fr 1fr} .oth:not(:nth-child(3n+1)){padding-left:0; border-left:0} .oth:nth-child(2n){padding-left:20px; border-left:1px solid var(--line)} }
+@media (max-width:600px){ .others{grid-template-columns:1fr} .oth:nth-child(2n){padding-left:0; border-left:0} }
+
+/* stack */
+.skills{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border-top:1px solid var(--line)}
+.sk{padding:28px 28px 30px 0; border-bottom:1px solid var(--line)}
+.sk:nth-child(2n){padding-left:28px; border-left:1px solid var(--line)}
+.sk h3{margin:0 0 14px; font:500 20px var(--disp); letter-spacing:-.02em}
+.tags{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px}
+.tags span{font:13px var(--mono); color:#D6D3CA; border:1px solid var(--line2); border-radius:999px; padding:4px 11px}
+.sk p{margin:0; color:var(--muted); font-size:14.5px}
+@media (max-width:760px){ .skills{grid-template-columns:1fr} .sk:nth-child(2n){padding-left:0; border-left:0} }
+
+/* contact */
+.contact{padding:160px 0 70px; position:relative; overflow:hidden}
+.contact h2{font-size:clamp(46px,9vw,150px); line-height:.9}
+.contact h2 a{text-decoration:none; background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat; transition:background-size .6s cubic-bezier(.2,.8,.2,1)}
+.contact h2 a:hover{background-size:100% 2px}
+.contact p{color:var(--muted); font-size:18px; max-width:52ch; margin:28px 0 0}
+.clist{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:56px; border-top:1px solid var(--line)}
+.clist a{display:block; padding:22px 20px 22px 0; text-decoration:none; border-bottom:1px solid var(--line)}
+.clist a:not(:first-child){padding-left:20px; border-left:1px solid var(--line)}
+.clist small{display:block; color:var(--dim); font:12.5px var(--mono); margin-bottom:6px}
+.clist span{font-weight:500; overflow-wrap:anywhere}
+.clist a:hover span{color:var(--gold)}
+@media (max-width:900px){ .clist{grid-template-columns:1fr 1fr} .clist a:nth-child(3){padding-left:0; border-left:0} }
+@media (max-width:520px){ .clist{grid-template-columns:1fr} .clist a:not(:first-child){padding-left:0; border-left:0} }
+footer{color:var(--dim); font:13px var(--mono); padding:30px 0 40px; border-top:1px solid var(--line)}
+footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="cur" aria-hidden="true"></div><div class="cur-dot" aria-hidden="true"></div>
+
+<div class="intro-ov" id="intro" aria-hidden="true">
+  <h2 id="introName"></h2>
+  <p>АСТАНА · FULL-STACK · AI</p>
+  <button class="skip" type="button" id="skip">Пропустить</button>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">ДК</a>
+    <nav aria-label="Разделы">
+      <a href="#about">Обо мне</a>
+      <a href="#projects">Проекты</a>
+      <a href="#cases">Изнутри</a>
+      <a href="#stack">Стек</a>
+      <a class="keep" href="#contact">Связаться</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="giant" aria-hidden="true">Дамир</div>
+    <div class="hero-txt">
+      <div class="wrap">
+        <h1><span class="line"><span>Дамир Карабек.</span></span><span class="line"><span>Full-stack и AI-</span></span><span class="line"><span>разработчик из Астаны.</span></span></h1>
+        <div class="side">
+          <p style="margin:0">Строю системы целиком: <b>база, API, интерфейс, ИИ и деплой.</b> Ищу стажировку в Астане с лета 2027.</p>
+          <div class="btns">
+            <a class="btn btn-w" href="#projects">Проекты</a>
+            <a class="btn btn-o" href="Karabek_Damir_Resume_RU.pdf" download>Резюме PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">ЛИСТАЙТЕ ВНИЗ</div>
+  </div>
+
+  <div class="marq" aria-hidden="true"><div>
+    <span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>TypeScript</span><i>✦</i><span>React</span><i>✦</i><span>RAG</span><i>✦</i><span>Neo4j</span><i>✦</i><span>Three.js</span><i>✦</i><span>Kotlin</span><i>✦</i><span>Docker</span><i>✦</i>
+    <span>Python</span><i>✦</i><span>FastAPI</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>TypeScript</span><i>✦</i><span>React</span><i>✦</i><span>RAG</span><i>✦</i><span>Neo4j</span><i>✦</i><span>Three.js</span><i>✦</i><span>Kotlin</span><i>✦</i><span>Docker</span><i>✦</i>
+  </div></div>
+
+  <section id="about">
+    <div class="wrap">
+      <p class="kicker">ОБО МНЕ</p>
+      <h2 class="rv">Код, которому<br>можно доверить деньги.</h2>
+      <div class="about">
+        <div class="rv">
+          <p class="big-quote">Учусь на «Технологиях ИИ» в ЕНУ и с сентября 2026 работаю <em>единственным разработчиком</em> в сети школ: сам собираю требования, проектирую, пишу, разворачиваю и поддерживаю.</p>
+          <p>Больше всего люблю задачи, где ИИ встречается с деньгами и данными: продажи и долги, переводы в банке, поиск по документам. Там нельзя просто «спросить модель» — система не должна ошибаться.</p>
+          <div class="rules">
+            <div><b>01</b>ИИ предлагает, код проверяет. Деньги и решения считает сервер, а не модель.</div>
+            <div><b>02</b>Сначала схема данных и права доступа, потом интерфейс.</div>
+            <div><b>03</b>Пишу вместе с ИИ-ассистентами, но архитектуру, решения и проверку делаю сам.</div>
+            <div><b>04</b>Довожу до продакшена: деплой, демо и README, по которому всё проверяется за 2 минуты.</div>
+          </div>
+        </div>
+        <ol class="tl rv">
+          <li><time>2024</time><b>Поступил в ЕНУ им. Гумилёва</b><span>«Технологии искусственного интеллекта», GPA 3,6.</span></li>
+          <li><time>июнь 2026</time><b>Первое мобильное приложение</b><span>Otar — учёт хозяйства для фермеров на Kotlin.</span></li>
+          <li><time>июль 2026</time><b>Стажировка в TrustMe</b><span>LLM-агент: из Telegram в Jira.</span></li>
+          <li><time>сентябрь 2026</time><b>Zerdeli Group — full-stack разработчик</b><span>Портал для всех школ, видеосистема для олимпиады, 3D-модель кампуса.</span></li>
+          <li class="hl"><time>октябрь 2026</time><b>2 место на Digital Taraz</b><span>Капитан и backend-лид Qadam Business.</span></li>
+          <li><time>октябрь – ноябрь 2026</time><b>Кейсы BCC и ForteBank</b><span>Антифрод, ИИ-проверка требований, анализ видео кассы.</span></li>
+          <li><time>2026 – сейчас</time><b>Диплом: Graph-RAG</b><span>Гибридный поиск по документации с графом знаний.</span></li>
+          <li class="next"><time>лето 2027</time><b>Цель: сильная команда в Астане</b><span>Хочу расти рядом с опытными инженерами.</span></li>
+        </ol>
+      </div>
+      <div class="nums">
+        <div class="num"><b data-count="10">0<em>+</em></b><span>продуктов с публичным демо за 2026</span></div>
+        <div class="num"><b>2<em>-е</em></b><span>место, Digital Taraz (Astana Hub)</span></div>
+        <div class="num"><b>0,92</b><span>MRR@5 в дипломе (было 0,48)</span></div>
+        <div class="num"><b>1</b><span>разработчик на все системы сети школ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hz" id="projects">
+    <div class="hz-sticky">
+      <div class="hz-head"><div class="wrap"><h2>Избранные проекты</h2><span class="hz-count" id="hzCount">01 / 05</span></div></div>
+      <div class="hz-track" id="hzTrack">
+        <article class="slide">
+          <div class="media"><img src="img/qadam.webp" alt="Qadam Business: главный экран продавца" loading="lazy"></div>
+          <div><div class="idx">01</div><span class="res">2 место · Digital Taraz</span><h3>Qadam Business</h3><p>Голосовой учёт продаж и долгов для продавцов рынков Тараза. ИИ делает черновик, сервер проверяет и считает деньги.</p>
+            <div class="go"><a href="#qadam">Как устроено</a><a href="https://qadamx-taraz.pages.dev">Открыть ↗</a></div></div>
+        </article>
+        <article class="slide">
+          <div class="media phones-m"><img src="img/saqbol-1.png" alt="Перевод во время звонка" loading="lazy"><img src="img/saqbol-2.png" alt="Перевод на паузе" loading="lazy"><img src="img/saqbol-5.png" alt="Деньги на счёте" loading="lazy"></div>
+          <div><div class="idx">02</div><span class="res">ITU Hackathon · кейс BCC</span><h3>Saq Bol</h3><p>Антифрод, который ставит перевод мошеннику на паузу, пока деньги ещё на счёте клиента.</p>
+            <div class="go"><a href="#saqbol">Как устроено</a><a href="https://github.com/foxfordkz-cyber/qadamxbcc">Код ↗</a></div></div>
+        </article>
+        <article class="slide">
+          <div class="media"><img src="img/rag-2.png" alt="Graph-RAG: ответ с цитатой" loading="lazy"></div>
+          <div><div class="idx">03</div><span class="res">Дипломный проект</span><h3>Graph-RAG</h3><p>Вопрос на русском — ответ из английской документации с точной цитатой. MRR@5 вырос с 0,48 до 0,92.</p>
+            <div class="go"><a href="#rag">Как устроено</a></div></div>
+        </article>
+        <article class="slide">
+          <div class="media"><img src="img/pavlodar-07-growth.jpg" alt="Green Pavlodar: рост посадки на 3D-карте" loading="lazy"></div>
+          <div><div class="idx">04</div><span class="res">Хакатон по ТЗ акимата</span><h3>Green Pavlodar</h3><p>Что посадить на участке города, сколько это стоит и как посадка вырастет за 20 лет — на 3D-карте.</p>
+            <div class="go"><a href="https://green-pavlodar-mock.pages.dev">Демо ↗</a><a href="https://github.com/foxfordkz-cyber/qadamxpavlodar">Код ↗</a></div></div>
+        </article>
+        <article class="slide">
+          <div class="media"><img src="img/qarzhy.jpg" alt="Отбасы бюджеті" loading="lazy"></div>
+          <div><div class="idx">05</div><span class="res">Свой продукт</span><h3>Отбасы бюджеті</h3><p>Семейный бюджет на казахском: одна фраза — несколько записей. Классификатор учится прямо в браузере.</p>
+            <div class="go"><a href="https://foxfordkz-cyber.github.io/qarzhy/">Открыть ↗</a><a href="https://github.com/foxfordkz-cyber/qarzhy">Код ↗</a></div></div>
+        </article>
+      </div>
+      <div class="hz-bar"><i id="hzBar"></i></div>
+    </div>
+  </div>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="sh"><div><p class="kicker">ИЗНУТРИ</p><h2 class="rv">Архитектура и код</h2></div><p>Для каждого проекта: задача, моя роль, схема системы и настоящий фрагмент кода из репозитория.</p></div>
+    <!-- QADAM -->
+    <article class="case" id="qadam">
+      <div class="case-top">
+        <div>
+          <span class="chip">2 место · Digital Taraz, Astana Hub</span>
+          <h3>Qadam Business</h3>
+          <p class="one">Продавец на рынке говорит фразу голосом, а система превращает её в продажу и долг клиента.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Задача</dt><dd>Продавцы Тараза ведут долги в тетрадках и теряют деньги.</dd></div>
+          <div class="fact"><dt>Моя роль</dt><dd><b>Капитан и backend-лид.</b> API, база, логика денег, деплой.</dd></div>
+          <div class="fact"><dt>Сложное</dt><dd>ИИ может ошибиться в сумме, а сеть — прислать запрос дважды. Деньги должны сходиться всегда.</dd></div>
+          <div class="fact"><dt>Стек</dt><dd>FastAPI, PostgreSQL, SQLAlchemy, React + TS, Flutter, OpenAI</dd></div>
+        </dl>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Qadam Business">
+        <button role="tab" aria-selected="true" aria-controls="q1" id="q1t">Архитектура</button>
+        <button role="tab" aria-selected="false" aria-controls="q2" id="q2t" tabindex="-1">Код</button>
+        <button role="tab" aria-selected="false" aria-controls="q3" id="q3t" tabindex="-1">Интерфейс</button>
+      </div>
+      <div class="panel" role="tabpanel" id="q1" aria-labelledby="q1t">
+        <div class="arch">
+          <div class="node"><small>client</small><b>Телефон продавца</b><span>React / Flutter, запись голоса</span></div><div class="arr"></div>
+          <div class="node ai"><small>ai</small><b>Распознавание и черновик</b><span>Модель достаёт клиента, сумму и долг. Только предложение</span></div><div class="arr"></div>
+          <div class="node"><small>api</small><b>FastAPI</b><span>Проверяет черновик, права, срок жизни, ключ идемпотентности</span></div><div class="arr"></div>
+          <div class="node db"><small>db</small><b>PostgreSQL</b><span>Журнал операций в целых тиынах, блокировки FOR UPDATE</span></div>
+        </div>
+        <p class="arch-note"><b>Почему так:</b> модель никогда не пишет в базу. Баланс считается суммой операций, а не хранится отдельным числом, поэтому его нельзя «сломать» одной ошибкой. Отмена — это новая операция-сторно, история не стирается.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="q2" aria-labelledby="q2t" hidden>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>apps/api/app/services/ledger.py — фрагмент</span></div>
+<pre><code class="py">def write_operation(session, business_id, user_id, key, payload, reverse_id=None):
+    # Serialize financial writes per business: no two confirmations race.
+    session.execute(select(Business.id).where(Business.id == business_id).with_for_update()).one()
+    digest = hashlib.sha256(json.dumps(normalized, sort_keys=True).encode()).hexdigest()
+
+    previous = session.get(IdempotencyRecord, (business_id, key))
+    if previous:
+        if previous.request_hash != digest:
+            raise APIError(409, "IDEMPOTENCY_CONFLICT", "Key was used for another request")
+        return schemas.OperationResponse.model_validate(previous.response_json)
+
+    if draft is not None:
+        if draft.consumed_operation_id is not None:
+            raise APIError(409, "DRAFT_USED", "Draft was already confirmed")
+        if draft.expires_at &lt;= session.scalar(select(func.clock_timestamp())):
+            raise APIError(409, "DRAFT_EXPIRED", "Draft expired; use manual input")</code></pre>
+        </div>
+        <p class="arch-note"><b>Что здесь происходит:</b> если продавец нажал «Подтвердить» дважды или сеть повторила запрос, второй вызов вернёт тот же результат, а не создаст вторую продажу. Один черновик нельзя подтвердить дважды, а просроченный — вообще нельзя.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="q3" aria-labelledby="q3t" hidden>
+        <div class="shot"><div class="win-bar"><i></i><i></i><i></i><span>qadamx-taraz.pages.dev</span></div><img src="img/qadam.webp" alt="Главный экран продавца в Qadam Business" loading="lazy" width="960" height="600"></div>
+      </div>
+      <div class="case-links"><a href="https://qadamx-taraz.pages.dev">Открыть приложение ↗</a><a href="https://qadamx-taraz.onrender.com/docs">API в Swagger ↗</a><a href="https://github.com/foxfordkz-cyber/qadamx-taraz">Код на GitHub ↗</a></div>
+    </article>
+
+    <!-- SAQ BOL -->
+    <article class="case" id="saqbol">
+      <div class="case-top">
+        <div>
+          <span class="chip blue">ITU Hackathon · кейс Bank CenterCredit</span>
+          <h3>Saq Bol</h3>
+          <p class="one">Антифрод, который останавливает перевод мошеннику, пока деньги ещё на счёте клиента.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Задача</dt><dd>Людей по телефону уговаривают «перевести деньги на безопасный счёт». Банк узнаёт, когда уже поздно.</dd></div>
+          <div class="fact"><dt>Решение</dt><dd>Перевод встаёт на паузу. Клиент получает честное предупреждение, сотрудник банка — карточку случая.</dd></div>
+          <div class="fact"><dt>Сложное</dt><dd>Не путать дроппера с семьёй, которая скидывается на подарок. Ложная тревога тоже стоит денег.</dd></div>
+          <div class="fact"><dt>Стек</dt><dd>Python, FastAPI, PostgreSQL, Alembic, Android, граф переводов</dd></div>
+        </dl>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Saq Bol">
+        <button role="tab" aria-selected="true" aria-controls="s1" id="s1t">Архитектура</button>
+        <button role="tab" aria-selected="false" aria-controls="s2" id="s2t" tabindex="-1">Код</button>
+        <button role="tab" aria-selected="false" aria-controls="s3" id="s3t" tabindex="-1">Как видит клиент</button>
+      </div>
+      <div class="panel" role="tabpanel" id="s1" aria-labelledby="s1t">
+        <div class="arch">
+          <div class="node"><small>client</small><b>Перевод в приложении</b><span>Сумма, получатель, идёт ли звонок</span></div><div class="arr"></div>
+          <div class="stack-col">
+            <div class="node"><small>rules</small><b>Правила</b><span>Новый получатель, крупная сумма</span></div>
+            <div class="node db"><small>graph</small><b>Граф переводов</b><span>Транзитные счета, общие устройства</span></div>
+            <div class="node"><small>behavior</small><b>Поведение</b><span>Звонок, вставка реквизитов</span></div>
+          </div><div class="arr"></div>
+          <div class="node ai"><small>decision</small><b>Пауза перевода</b><span>Деньги остаются на счёте, клиент видит причину</span></div><div class="arr"></div>
+          <div class="node"><small>people</small><b>SOC и близкие</b><span>Сотрудник банка и доверенный контакт</span></div>
+        </div>
+        <p class="arch-note"><b>Почему так:</b> одной модели мало. Решение складывается из независимых сигналов, и каждый можно объяснить и сотруднику банка, и клиенту.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="s2" aria-labelledby="s2t" hidden>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>backend/app/services/graph.py — фрагмент</span></div>
+<pre><code class="py">@dataclass(frozen=True, slots=True)
+class GraphMetrics:
+    in_degree: int
+    out_degree: int
+    in_weight: float
+    out_weight: float
+    shared_device_accounts: int
+    flagged: bool
+
+    @property
+    def is_transit(self) -> bool:
+        """Forwards most of what it receives from several senders."""
+        return self.in_degree >= TRANSIT_MIN_SENDERS and self.transit_ratio >= TRANSIT_RATIO
+
+    @property
+    def suspected_mule(self) -> bool:
+        """Fan-in and shared devices can describe a family collection. A mule label
+        requires independent money movement or a reviewed account flag."""
+        return self.flagged or self.is_transit</code></pre>
+        </div>
+        <p class="arch-note"><b>Что здесь происходит:</b> счёт считается подозрительным («дроппер»), только если он пересылает дальше почти всё, что получил от многих людей, или его уже проверил сотрудник. Просто много входящих переводов — это может быть семья, такой счёт не блокируется.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="s3" aria-labelledby="s3t" hidden>
+        <div class="phones">
+          <figure><img src="img/saqbol-1.png" alt="Перевод 450 000 тенге во время звонка" loading="lazy" width="560" height="1146"><figcaption>Перевод во время звонка</figcaption></figure>
+          <figure><img src="img/saqbol-2.png" alt="Перевод на паузе" loading="lazy" width="560" height="1144"><figcaption>Пауза: деньги на счёте</figcaption></figure>
+          <figure><img src="img/saqbol-3.png" alt="Банк вам сейчас не звонит" loading="lazy" width="560" height="1144"><figcaption>«Банк вам не звонит»</figcaption></figure>
+          <figure><img src="img/saqbol-5.png" alt="Деньги остались на счёте" loading="lazy" width="560" height="1146"><figcaption>450 000 ₸ остались на счёте</figcaption></figure>
+        </div>
+      </div>
+      <div class="case-links"><a href="https://github.com/foxfordkz-cyber/qadamxbcc">Код и демо на GitHub ↗</a></div>
+    </article>
+
+    <!-- RAG -->
+    <article class="case" id="rag">
+      <div class="case-top">
+        <div>
+          <span class="chip blue">Дипломный проект · 2026 – сейчас</span>
+          <h3>Graph-RAG для технической документации</h3>
+          <p class="one">Задаёшь вопрос на русском — получаешь ответ из английских документов с точной цитатой и страницей.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Задача</dt><dd>Обычный поиск не понимает смысла, а чистая LLM придумывает ответы без источника.</dd></div>
+          <div class="fact"><dt>Решение</dt><dd>Три вида поиска сразу, граф доказательств и ответ со ссылкой на страницу.</dd></div>
+          <div class="fact"><dt>Результат</dt><dd><b>MRR@5 0,48 → 0,92</b>, кросс-языковые запросы <b>4/16 → 15/16</b>, PDF в <b>~10 раз быстрее</b>.</dd></div>
+          <div class="fact"><dt>Стек</dt><dd>Python, FastAPI, Qdrant, Neo4j, BGE-M3, PyTorch/CUDA, Docling, Next.js</dd></div>
+        </dl>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Graph-RAG">
+        <button role="tab" aria-selected="true" aria-controls="r1" id="r1t">Архитектура</button>
+        <button role="tab" aria-selected="false" aria-controls="r2" id="r2t" tabindex="-1">Цифры</button>
+        <button role="tab" aria-selected="false" aria-controls="r3" id="r3t" tabindex="-1">Интерфейс</button>
+      </div>
+      <div class="panel" role="tabpanel" id="r1" aria-labelledby="r1t">
+        <div class="arch">
+          <div class="node"><small>ingest</small><b>PDF → Docling</b><span>Разбор на видеокарте: текст, таблицы, страницы</span></div><div class="arr"></div>
+          <div class="stack-col">
+            <div class="node"><small>lexical</small><b>BM25</b><span>Поиск по словам</span></div>
+            <div class="node db"><small>vector</small><b>BGE-M3 + Qdrant</b><span>Поиск по смыслу, RU ↔ EN</span></div>
+            <div class="node db"><small>graph</small><b>Neo4j</b><span>Сущность → связь → цитата</span></div>
+          </div><div class="arr"></div>
+          <div class="node"><small>fusion</small><b>RRF + реранкер</b><span>Сливаю три списка, лучшие куски наверх</span></div><div class="arr"></div>
+          <div class="node ai"><small>llm</small><b>Ответ с цитатой</b><span>Только по найденному, со ссылкой на страницу</span></div>
+        </div>
+        <p class="arch-note"><b>Почему так:</b> каждый поиск ошибается по-своему. Слова находят точные термины, векторы понимают перевод, граф — связи между разделами. Вместе они закрывают слабые места друг друга.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="r2" aria-labelledby="r2t" hidden>
+        <div class="bars">
+          <div class="bar-row"><b>Качество поиска, MRR@5 (больше — лучше)</b>
+            <div class="pair"><span>BM25</span><div class="track"><div class="fill" data-w="48"></div></div><span class="v">0,48</span></div>
+            <div class="pair"><span>Мой поиск</span><div class="track"><div class="fill new" data-w="92"></div></div><span class="v">0,92</span></div></div>
+          <div class="bar-row"><b>Русские вопросы к английским текстам, найдено из 16</b>
+            <div class="pair"><span>Было</span><div class="track"><div class="fill" data-w="25"></div></div><span class="v">4/16</span></div>
+            <div class="pair"><span>Стало</span><div class="track"><div class="fill new" data-w="94"></div></div><span class="v">15/16</span></div></div>
+          <div class="bar-row"><b>Обработка PDF на 9 страниц (меньше — лучше)</b>
+            <div class="pair"><span>CPU</span><div class="track"><div class="fill" data-w="100"></div></div><span class="v">47 с</span></div>
+            <div class="pair"><span>GPU</span><div class="track"><div class="fill new" data-w="10"></div></div><span class="v">4,6 с</span></div></div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="r3" aria-labelledby="r3t" hidden>
+        <div class="shot"><div class="win-bar"><i></i><i></i><i></i><span>Graph-RAG Studio</span></div><img src="img/rag-2.png" alt="Ответ с объяснением и цитатой из источника" loading="lazy" width="1280" height="720"></div>
+      </div>
+    </article>
+
+    <!-- TEAMTRUSTGATE -->
+    <article class="case" id="ttg">
+      <div class="case-top">
+        <div>
+          <span class="chip blue">Стажировка в TrustMe · июль 2026</span>
+          <h3>TeamTrustGate</h3>
+          <p class="one">LLM-агент, который превращает сообщения сейлзов в Telegram в аккуратные задачи Jira с приоритетом.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Задача</dt><dd>Сейлзы пишут продуктовой команде как попало, задачи дублируются, срочное теряется.</dd></div>
+          <div class="fact"><dt>Решение</dt><dd>Бот вытаскивает клиента, риск и дедлайн, переспрашивает, ищет дубликаты и считает приоритет по RICE.</dd></div>
+          <div class="fact"><dt>Сложное</dt><dd>LLM возвращает «7», «да» или «false» строкой. Код должен это нормализовать, а не верить на слово.</dd></div>
+          <div class="fact"><dt>Стек</dt><dd>Python, python-telegram-bot, Gemini / OpenAI / Anthropic, Jira REST, SQLite</dd></div>
+        </dl>
+      </div>
+      <div class="tabs" role="tablist" aria-label="TeamTrustGate">
+        <button role="tab" aria-selected="true" aria-controls="t1" id="t1t">Архитектура</button>
+        <button role="tab" aria-selected="false" aria-controls="t2" id="t2t" tabindex="-1">Код</button>
+      </div>
+      <div class="panel" role="tabpanel" id="t1" aria-labelledby="t1t">
+        <div class="arch">
+          <div class="node"><small>input</small><b>Telegram</b><span>Сейлз пишет обычным языком</span></div><div class="arr"></div>
+          <div class="node ai"><small>llm</small><b>Извлечение</b><span>Проблема, клиент, риск, дедлайн; уточнение, если уверенность ниже 0,7</span></div><div class="arr"></div>
+          <div class="node db"><small>dedup</small><b>Поиск дублей</b><span>JQL + семантическое сравнение</span></div><div class="arr"></div>
+          <div class="node"><small>score</small><b>RICE в коде</b><span>Числа от LLM ограничены и нормализованы</span></div><div class="arr"></div>
+          <div class="node"><small>output</small><b>Jira + SLA</b><span>Превью, подтверждение, уведомления</span></div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="t2" aria-labelledby="t2t" hidden>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>scorer.py — фрагмент</span></div>
+<pre><code class="py">def _normalize_reach(value: float) -> float:
+    """Приводит Reach к одному из допустимых значений: 1, 5 или 10.
+    Это защищает от ответов LLM вроде 3, 7 или 20."""
+    value = _clamp(value, 1.0, 10.0)
+    return min(VALID_REACH_VALUES, key=lambda allowed: abs(allowed - value))
+
+
+def _parse_boolean(value: Any) -> bool:
+    """Важно: обычный bool("false") возвращает True,
+    поэтому строки необходимо обрабатывать отдельно."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return value.strip().lower() in {"true", "1", "yes", "да"}
+    if isinstance(value, (int, float)):
+        return value != 0
+    return False</code></pre>
+        </div>
+        <p class="arch-note"><b>Что здесь происходит:</b> LLM даёт оценки, но итоговый приоритет считает обычный код. Он не верит модели на слово: обрезает числа до допустимых значений и правильно читает «да» и «false».</p>
+      </div>
+      <div class="case-links"><a href="https://github.com/foxfordkz-cyber/teamtrustgate">Код на GitHub ↗</a></div>
+    </article>
+
+    </div>
+  </section>
+
+<!-- MORE -->
+<section id="more">
+  <div class="wrap">
+    <div class="sh"><div><p class="kicker">ЕЩЁ</p><h2 class="rv">Другие проекты</h2></div><p>Хакатоны и свои продукты 2026 года.</p></div>
+    <div class="others">
+      <div class="oth"><small>Хакатон по ТЗ акимата</small><h3>Green Pavlodar</h3><p>Озеленение города: что посадить на участке, смета и 3D-прогноз роста на 20 лет. RU / KZ.</p><a href="https://green-pavlodar-mock.pages.dev">Демо ↗</a><a href="https://github.com/foxfordkz-cyber/qadamxpavlodar">Код ↗</a></div>
+      <div class="oth"><small>Хакатон BCC</small><h3>BCC Review</h3><p>ИИ-агент читает требования к ПО и находит противоречия и пробелы до начала разработки.</p><a href="https://reqlens-studio.onrender.com">Демо ↗</a></div>
+      <div class="oth"><small>Datathon ForteBank</small><h3>Kassa Sentinel</h3><p>Локальный анализ записи камеры кассы: находит нарушения с таймкодом и кадрами-доказательствами.</p></div>
+      <div class="oth"><small>Свой проект</small><h3>Отбасы бюджеті</h3><p>Семейный бюджет на казахском: одна фраза — несколько записей. Классификатор работает в браузере, 86% точности.</p><a href="https://foxfordkz-cyber.github.io/qarzhy/">Открыть ↗</a><a href="https://github.com/foxfordkz-cyber/qarzhy">Код ↗</a></div>
+      <div class="oth"><small>Android · Kotlin</small><h3>Otar</h3><p>Учёт животноводческого хозяйства: поголовье, ветеринария, финансы, роли, экспорт PDF и CSV.</p><a href="https://github.com/foxfordkz-cyber/otar-android">Код ↗</a></div>
+      <div class="oth"><small>Kostanay Hub · полуфинал</small><h3>ИИ-прокторинг</h3><p>Контроль онлайн-экзаменов по камере и звуку. Ещё: «Бағдар» — 3D-двойник поездов Астана — Караганда.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- STACK -->
+<section id="stack">
+  <div class="wrap">
+    <div class="sh"><div><p class="kicker">СТЕК</p><h2 class="rv">Чем работаю</h2></div><p>Только то, на чём я реально делал проекты выше.</p></div>
+    <div class="skills">
+      <div class="sk"><h3>Бэкенд и данные</h3><div class="tags"><span>Python</span><span>FastAPI</span><span>Node.js</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Alembic</span><span>Supabase</span><span>Drizzle</span></div><p>Денежный журнал Qadam, антифрод Saq Bol, порталы для школ.</p></div>
+      <div class="sk"><h3>Фронтенд и мобильные</h3><div class="tags"><span>TypeScript</span><span>React</span><span>Next.js</span><span>Three.js</span><span>Kotlin</span><span>Jetpack Compose</span><span>Flutter</span><span>WebRTC</span></div><p>Интерфейсы продавца и банка, 3D-карты, Android-приложения, видеотрансляции.</p></div>
+      <div class="sk"><h3>ИИ и поиск</h3><div class="tags"><span>RAG</span><span>GraphRAG</span><span>BGE-M3</span><span>Qdrant</span><span>Neo4j</span><span>PyTorch</span><span>OpenCV</span><span>LLM-агенты</span></div><p>Диплом, TeamTrustGate, анализ видео кассы, голосовой ввод.</p></div>
+      <div class="sk"><h3>Инфраструктура</h3><div class="tags"><span>Docker</span><span>Cloudflare Workers</span><span>D1</span><span>Render</span><span>Vercel</span><span>GitHub Actions</span><span>Firebase</span></div><p>Всё выше задеплоено и открывается по ссылке.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="kicker">КОНТАКТЫ</p>
+      <h2 class="rv">Давайте<br><a href="mailto:karabekdamir555@gmail.com">поговорим.</a></h2>
+      <p>Ищу стажировку или junior-позицию в Астане с лета 2027, раньше — на частичную занятость. Отвечаю в тот же день.</p>
+      <div class="clist">
+        <a href="mailto:karabekdamir555@gmail.com"><small>ПОЧТА</small><span>karabekdamir555@gmail.com</span></a>
+        <a href="https://t.me/kayen003"><small>TELEGRAM</small><span>@kayen003</span></a>
+        <a href="https://www.linkedin.com/in/damir-karabek-53065432b/"><small>LINKEDIN</small><span>Дамир Карабек</span></a>
+        <a href="https://github.com/foxfordkz-cyber"><small>GITHUB</small><span>foxfordkz-cyber</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Дамир Карабек</span><span>Астана, 51°10′ с.ш.</span></div></footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body=document.body;
+
+  /* intro */
+  var ov=document.getElementById('intro'), nm=document.getElementById('introName');
+  var seen=false; try{ seen=sessionStorage.getItem('intro')==='1'; }catch(e){}
+  function ready(){ body.classList.add('ready'); }
+  if(seen || reduce){ ov.remove(); ready(); }
+  else {
+    'ДАМИР'.split('').forEach(function(ch,i){ var s=document.createElement('span'); s.textContent=ch; s.style.animationDelay=(i*.08)+'s'; nm.appendChild(s); });
+    var done=false;
+    function close(){ if(done) return; done=true; ov.classList.add('out'); setTimeout(ready,250); setTimeout(function(){ ov.remove(); },1200); try{ sessionStorage.setItem('intro','1'); }catch(e){} }
+    document.getElementById('skip').addEventListener('click',close);
+    setTimeout(close,2300);
+  }
+
+  /* cursor */
+  var cur=document.querySelector('.cur'), dot=document.querySelector('.cur-dot');
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    body.classList.add('has-cur');
+    var mx=-100,my=-100,cx=-100,cy=-100;
+    addEventListener('pointermove',function(e){ mx=e.clientX; my=e.clientY; dot.style.transform='translate('+mx+'px,'+my+'px)'; });
+    (function loop(){ cx+=(mx-cx)*.18; cy+=(my-cy)*.18; cur.style.transform='translate('+cx+'px,'+cy+'px)'; requestAnimationFrame(loop); })();
+    document.addEventListener('pointerover',function(e){ if(e.target.closest('a,button')) cur.classList.add('big'); });
+    document.addEventListener('pointerout',function(e){ if(e.target.closest('a,button')) cur.classList.remove('big'); });
+  }
+
+  /* reveal on scroll */
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){ if(reduce) el.classList.add('in'); else io.observe(el); });
+
+  /* counter */
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=+el.dataset.count, em=el.querySelector('em').outerHTML;
+    var o=new IntersectionObserver(function(es){ if(!es[0].isIntersecting) return; o.disconnect();
+      var t0=performance.now(); (function step(now){ var k=Math.min(1,(now-t0)/1200); el.innerHTML=Math.round(target*(1-Math.pow(1-k,3)))+em; if(k<1) requestAnimationFrame(step); })(t0);
+    }); o.observe(el);
+  });
+
+  /* horizontal projects */
+  var hz=document.querySelector('.hz'), track=document.getElementById('hzTrack'), bar=document.getElementById('hzBar'), cnt=document.getElementById('hzCount');
+  var slides=track.children.length;
+  function hzSize(){
+    if(innerWidth<=900){ hz.style.height='auto'; track.style.transform='none'; return; }
+    var dist=track.scrollWidth-innerWidth; hz.style.height=(innerHeight+dist)+'px'; hzScroll();
+  }
+  function hzScroll(){
+    if(innerWidth<=900) return;
+    var r=hz.getBoundingClientRect(), dist=track.scrollWidth-innerWidth;
+    var p=Math.min(1,Math.max(0,-r.top/(hz.offsetHeight-innerHeight)));
+    track.style.transform='translateX('+(-p*dist)+'px)'; bar.style.width=(p*100)+'%';
+    cnt.textContent=String(Math.min(slides,Math.floor(p*slides*.999)+1)).padStart(2,'0')+' / '+String(slides).padStart(2,'0');
+  }
+  addEventListener('scroll',hzScroll,{passive:true}); addEventListener('resize',hzSize); addEventListener('load',hzSize); hzSize();
+
+  /* code highlighter */
+  var KW=/^(def|class|return|if|for|in|not|is|None|True|False|raise|import|from|with|lambda|and|or|self)$/;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  document.querySelectorAll('pre code.py').forEach(function(el){
+    var src=el.textContent, out='', re=/("""[\s\S]*?"""|"[^"\n]*"|#[^\n]*|@\w+|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g, last=0, m;
+    while((m=re.exec(src))){ var t=m[0], cls=null;
+      if(t[0]==='"') cls='s'; else if(t[0]==='#') cls='c'; else if(t[0]==='@') cls='p';
+      else if(/^\d/.test(t)) cls='n'; else if(KW.test(t)) cls='k'; else if(src[m.index+t.length]==='(') cls='f';
+      if(!cls) continue; out+=esc(src.slice(last,m.index))+'<span class="'+cls+'">'+esc(t)+'</span>'; last=m.index+t.length; }
+    el.innerHTML=out+esc(src.slice(last));
+  });
+
+  /* tabs */
+  function animateBars(scope){ scope.querySelectorAll('.fill').forEach(function(f){ f.style.width='0'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ f.style.width=f.dataset.w+'%'; }); }); }); }
+  document.querySelectorAll('[role=tablist]').forEach(function(list){
+    var tabs=[].slice.call(list.querySelectorAll('[role=tab]'));
+    function select(tab){ tabs.forEach(function(t){ var on=t===tab; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute('aria-controls')).hidden=!on; });
+      animateBars(document.getElementById(tab.getAttribute('aria-controls'))); }
+    tabs.forEach(function(t,i){ t.addEventListener('click',function(){ select(t); });
+      t.addEventListener('keydown',function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){ var n=tabs[(i+d+tabs.length)%tabs.length]; n.focus(); select(n);} }); });
+  });
+
+  /* night steppe: stars, stack constellation, Astana skyline, grass in the wind */
+  var cv=document.getElementById('sky'), ctx=cv.getContext('2d'), hero=document.querySelector('.hero');
+  var W,H,DPR, stars=[], blades=[], constel=[], shoot=null, mouse={x:-1e4,y:-1e4,vx:0}, lastMx=null, t=0;
+  var stack=[['Python',.12,.20],['FastAPI',.22,.13],['PostgreSQL',.33,.22],['TypeScript',.62,.12],['React',.72,.21],['RAG',.82,.10],['Neo4j',.90,.24],['Three.js',.52,.27]];
+  var lbls=stack.map(function(s){ var d=document.createElement('div'); d.className='star-lbl'; d.textContent=s[0]; hero.appendChild(d); return d; });
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function size(){
+    DPR=Math.min(devicePixelRatio||1,2); W=hero.clientWidth; H=hero.clientHeight; cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+    stars=[]; var n=Math.round(W*H/2600); for(var i=0;i<n;i++) stars.push({x:Math.random()*W, y:Math.pow(Math.random(),1.4)*H*.78, r:Math.random()*1.1+.2, p:Math.random()*6.28, s:rnd(.5,2)});
+    blades=[]; var bn=Math.round(W/3.2); for(var j=0;j<bn;j++){ var x=j*(W/bn)+rnd(-2,2); blades.push({x:x, h:rnd(14,46)*(W<700?.7:1), p:Math.random()*6.28, w:rnd(.6,1.4)}); }
+    constel=stack.map(function(s,i){ return {x:s[1]*W, y:s[2]*H+(W<700?H*.03:0), el:lbls[i]}; });
+  }
+  addEventListener('resize',size); size();
+  hero.addEventListener('pointermove',function(e){ var r=hero.getBoundingClientRect(); var x=e.clientX-r.left; if(lastMx!==null) mouse.vx=x-lastMx; lastMx=x; mouse.x=x; mouse.y=e.clientY-r.top; });
+  hero.addEventListener('pointerleave',function(){ mouse.x=mouse.y=-1e4; lastMx=null; });
+
+  function skyline(base){
+    // Astana silhouette: towers, Khan Shatyr tent, Baiterek
+    var cx=W*.5;
+    ctx.fillStyle='#000';
+    ctx.beginPath(); ctx.moveTo(0,base);
+    var blds=[[-.46,18],[-.42,34],[-.39,22],[-.35,52],[-.31,30],[-.27,64],[-.24,40],[-.2,26],[.18,30],[.22,58],[.26,36],[.3,70],[.34,44],[.38,28],[.42,48],[.46,20]];
+    blds.forEach(function(b){ var x=cx+b[0]*W, w=W*.03, h=b[1]*(H/900)*1.6; ctx.lineTo(x,base); ctx.lineTo(x,base-h); ctx.lineTo(x+w,base-h); ctx.lineTo(x+w,base); });
+    ctx.lineTo(W,base); ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath(); ctx.fill();
+    var s=H/900;
+    // Khan Shatyr
+    var kx=cx-W*.13; ctx.beginPath(); ctx.moveTo(kx-70*s,base); ctx.quadraticCurveTo(kx-10*s,base-60*s,kx+8*s,base-118*s); ctx.quadraticCurveTo(kx+30*s,base-55*s,kx+78*s,base); ctx.fill();
+    // Baiterek
+    var bx=cx+W*.06, top=base-250*s;
+    ctx.beginPath(); ctx.moveTo(bx-9*s,base); ctx.lineTo(bx-4*s,top+40*s); ctx.lineTo(bx+4*s,top+40*s); ctx.lineTo(bx+9*s,base); ctx.fill();
+    ctx.strokeStyle='#000'; ctx.lineWidth=3.2*s;
+    for(var k=-4;k<=4;k++){ ctx.beginPath(); ctx.moveTo(bx,top+46*s); ctx.quadraticCurveTo(bx+k*7*s,top+20*s,bx+k*9*s,top-4*s); ctx.stroke(); }
+    ctx.strokeStyle='#000'; var gl=ctx.createRadialGradient(bx,top-6*s,0,bx,top-6*s,90*s); gl.addColorStop(0,'rgba(242,193,78,.35)'); gl.addColorStop(1,'rgba(242,193,78,0)');
+    ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(bx,top-6*s,90*s,0,6.29); ctx.fill();
+    ctx.fillStyle='#F2C14E'; ctx.beginPath(); ctx.arc(bx,top-6*s,13*s,0,6.29); ctx.fill();
+  }
+
+  /* ---- golden steppe eagle (бүркіт), drawn as gold engraving ---- */
+  var E={x:-1,y:0,vx:0,ang:0,burst:0,look:.6}, dust=[], heroTxt=document.querySelector('.hero-txt');
+  function lerp2(a,b,k){ return [a[0]+(b[0]-a[0])*k, a[1]+(b[1]-a[1])*k]; }
+  function wing(f){
+    // right wing in local coords, f = flap (-1 down … 1 up)
+    function P(p){ var x=p[0], y=p[1], k=x/170; return [x*(1-Math.abs(f)*.07), y - f*x*.42 - f*k*k*28]; }
+    var S=[6,-10], C1=[58,-50], Wr=[96,-38], C2=[140,-38], B0=[160,-20], B5=[112,12];
+    var fingers=[];
+    for(var i=0;i<6;i++){ var b=lerp2(B0,B5,i/5), a=(-10+i*11)*Math.PI/180, L=32-i*3.2; fingers.push([b,[b[0]+Math.cos(a)*L, b[1]+Math.sin(a)*L]]); }
+    var sc=[]; for(var j=0;j<=6;j++) sc.push(lerp2(B5,[14,22],j/6));
+    return {S:P(S),C1:P(C1),Wr:P(Wr),C2:P(C2),B0:P(B0),
+      fingers:fingers.map(function(fp){return [P(fp[0]),P(fp[1])];}),
+      sc:sc.map(P), end:P([6,10]),
+      lead:[0,1,2,3,4,5,6].map(function(k){ return P(lerp2(S,Wr,k/6)); }), tip:P(fingers[0][1])};
+  }
+  function wingPath(w,m){
+    ctx.beginPath(); ctx.moveTo(m*w.S[0],w.S[1]);
+    ctx.quadraticCurveTo(m*w.C1[0],w.C1[1],m*w.Wr[0],w.Wr[1]);
+    ctx.quadraticCurveTo(m*w.C2[0],w.C2[1],m*w.B0[0],w.B0[1]);
+    for(var i=0;i<6;i++){ var f=w.fingers[i]; ctx.lineTo(m*f[1][0],f[1][1]);
+      var nb=i<5?w.fingers[i+1][0]:w.sc[0]; var mid=lerp2(f[0],nb,.5); ctx.lineTo(m*(mid[0]-5),mid[1]-2); }
+    for(var j=0;j<6;j++){ var a=w.sc[j], b=w.sc[j+1]; ctx.quadraticCurveTo(m*(a[0]+b[0])/2,(a[1]+b[1])/2+13,m*b[0],b[1]); }
+    ctx.lineTo(m*w.end[0],w.end[1]); ctx.closePath();
+  }
+  function eagle(base){
+    var s=Math.max(.62,Math.min(1.25,W/1250));
+    var tx=W*.5+W*.27*Math.sin(t*.21), ty=H*.33+H*.07*Math.sin(t*.42+1);
+    var hasM=mouse.x>-1000;
+    if(hasM){ tx+=(mouse.x-tx)*.22; ty+=(mouse.y-ty)*.14; }
+    var txtTop=heroTxt.offsetTop-(W<820?60:90)*s;
+    ty=Math.max(110*s, Math.min(ty, base-230*s, txtTop));
+    if(E.x<0){ E.x=tx; E.y=ty; }
+    E.vx=(tx-E.x)*.018; E.x+=E.vx; E.y+=(ty-E.y)*.018;
+    E.ang+=(Math.max(-.32,Math.min(.32,E.vx*.05))-E.ang)*.06;
+    var lookT=hasM?Math.max(-1,Math.min(1,(mouse.x-E.x)/220)):(E.vx>=0?.7:-.7);
+    E.look+=(lookT-E.look)*.06;
+    if(hasM && Math.hypot(mouse.x-E.x,mouse.y-E.y)<130*s && E.burst<.3) E.burst=1;
+    if(!reduce && E.burst<=0 && Math.random()<.0025) E.burst=.8;
+    E.burst=Math.max(0,E.burst-.007);
+    var f=reduce?.15:(.13*Math.sin(t*1.5) + E.burst*Math.sin(t*8.5)*.85);
+    var w=wing(f), sg=E.look>=0?1:-1;
+    var gold='rgba(242,193,78,.95)', lw=1.25/s;
+
+    ctx.save(); ctx.translate(E.x,E.y); ctx.rotate(E.ang); ctx.scale(s,s);
+    ctx.lineJoin='round'; ctx.lineCap='round';
+    // halo
+    var halo=ctx.createRadialGradient(0,0,0,0,0,190); halo.addColorStop(0,'rgba(242,193,78,.10)'); halo.addColorStop(1,'rgba(242,193,78,0)');
+    ctx.fillStyle=halo; ctx.beginPath(); ctx.arc(0,0,190,0,6.29); ctx.fill();
+    ctx.shadowColor='rgba(242,193,78,.55)';
+    [1,-1].forEach(function(m){
+      wingPath(w,m); ctx.fillStyle='rgba(7,6,3,.95)'; ctx.shadowBlur=0; ctx.fill();
+      ctx.strokeStyle=gold; ctx.lineWidth=lw; ctx.shadowBlur=12; ctx.stroke();
+      ctx.shadowBlur=0; ctx.strokeStyle='rgba(242,193,78,.45)'; ctx.lineWidth=lw*.8;
+      for(var k=1;k<6;k++){ var a=w.lead[k], b=w.sc[6-k]; ctx.beginPath(); ctx.moveTo(m*a[0],a[1]+3); ctx.quadraticCurveTo(m*(a[0]+b[0])/2+m*4,(a[1]+b[1])/2,m*b[0],b[1]-3); ctx.stroke(); }
+      for(var q=0;q<6;q++){ var fp=w.fingers[q], mid=lerp2(fp[0],fp[1],.15); ctx.beginPath(); ctx.moveTo(m*mid[0],mid[1]); ctx.lineTo(m*(fp[0][0]+(fp[1][0]-fp[0][0])*.85),fp[0][1]+(fp[1][1]-fp[0][1])*.85); ctx.stroke(); }
+      var cv1=lerp2(w.S,w.Wr,.35), cv2=lerp2(w.S,w.Wr,.75);
+      ctx.beginPath(); ctx.moveTo(m*cv1[0],cv1[1]+10); ctx.quadraticCurveTo(m*(cv2[0]-6),cv2[1]+22,m*(w.B0[0]-28),w.B0[1]+16); ctx.stroke();
+    });
+    // tail fan
+    ctx.beginPath(); ctx.moveTo(-11,28); ctx.lineTo(-25,70); ctx.quadraticCurveTo(0,80,25,70); ctx.lineTo(11,28); ctx.closePath();
+    ctx.fillStyle='rgba(7,6,3,.95)'; ctx.fill(); ctx.strokeStyle=gold; ctx.lineWidth=lw; ctx.shadowBlur=10; ctx.stroke(); ctx.shadowBlur=0;
+    ctx.strokeStyle='rgba(242,193,78,.45)'; for(var r=-2;r<=2;r++){ ctx.beginPath(); ctx.moveTo(r*3.5,32); ctx.lineTo(r*9.5,74); ctx.stroke(); }
+    // body
+    ctx.beginPath(); ctx.ellipse(0,4,15,31,0,0,6.29); ctx.fillStyle='rgba(7,6,3,.97)'; ctx.fill();
+    ctx.strokeStyle=gold; ctx.lineWidth=lw; ctx.shadowBlur=10; ctx.stroke(); ctx.shadowBlur=0;
+    ctx.strokeStyle='rgba(242,193,78,.5)';
+    for(var row=0;row<4;row++) for(var c=-1;c<=1;c++){ var cx2=c*7+(row%2?3.5:0), cy2=-6+row*8; if(Math.abs(cx2)>10) continue; ctx.beginPath(); ctx.moveTo(cx2-3,cy2); ctx.quadraticCurveTo(cx2,cy2+4,cx2+3,cy2); ctx.stroke(); }
+    // talons
+    ctx.strokeStyle=gold; ctx.beginPath(); ctx.moveTo(-6,32); ctx.lineTo(-8,40); ctx.moveTo(6,32); ctx.lineTo(8,40); ctx.stroke();
+    // head
+    var hx=E.look*3.5;
+    ctx.beginPath(); ctx.arc(hx,-31,11.5,0,6.29); ctx.fillStyle='rgba(7,6,3,.98)'; ctx.fill();
+    ctx.strokeStyle=gold; ctx.lineWidth=lw; ctx.shadowBlur=10; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(hx+sg*7,-35); ctx.quadraticCurveTo(hx+sg*20,-35,hx+sg*20,-27); ctx.quadraticCurveTo(hx+sg*19,-22,hx+sg*14,-21);
+    ctx.quadraticCurveTo(hx+sg*15,-26,hx+sg*8,-26); ctx.closePath(); ctx.fillStyle='#F2C14E'; ctx.fill();
+    // eye
+    ctx.shadowBlur=14; ctx.fillStyle='#FFE7A3'; ctx.beginPath(); ctx.arc(hx+sg*4.5,-33,1.9,0,6.29); ctx.fill();
+    ctx.shadowBlur=0;
+    ctx.strokeStyle='rgba(242,193,78,.6)'; ctx.beginPath(); ctx.moveTo(hx+sg*1,-36.5); ctx.quadraticCurveTo(hx+sg*5,-38.5,hx+sg*9,-36); ctx.stroke();
+    ctx.restore();
+
+    // gold dust from wingtips
+    if(!reduce){
+      var cs=Math.cos(E.ang), sn=Math.sin(E.ang);
+      [1,-1].forEach(function(m){ if(Math.random()<.35+E.burst*.5){ var lx=m*w.tip[0], ly=w.tip[1];
+        dust.push({x:E.x+s*(lx*cs-ly*sn), y:E.y+s*(lx*sn+ly*cs), vx:rnd(-.3,.3)-E.vx*.6, vy:rnd(.2,.8), life:1}); } });
+      for(var d=dust.length-1;d>=0;d--){ var p=dust[d]; p.x+=p.vx; p.y+=p.vy; p.life-=.012; if(p.life<=0){ dust.splice(d,1); continue; }
+        ctx.globalAlpha=p.life*.9; ctx.fillStyle='#F2C14E'; ctx.beginPath(); ctx.arc(p.x,p.y,1.1+p.life,0,6.29); ctx.fill(); }
+      ctx.globalAlpha=1;
+    }
+  }
+
+  function draw(){
+    t+=1/60; mouse.vx*=.92;
+    ctx.clearRect(0,0,W,H);
+    var base=H*.9;
+    // horizon glow
+    var g=ctx.createLinearGradient(0,H*.35,0,base); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.7,'rgba(40,42,52,.25)'); g.addColorStop(1,'rgba(150,150,170,.42)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,base);
+    // stars
+    for(var i=0;i<stars.length;i++){ var st=stars[i]; var a=.35+.65*Math.abs(Math.sin(st.p+t*st.s*.6));
+      var dx=st.x-mouse.x, dy=st.y-mouse.y, d=dx*dx+dy*dy, push=d<14000?(1-d/14000)*6:0;
+      ctx.globalAlpha=a; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(st.x+dx/120*push,st.y+dy/120*push,st.r,0,6.29); ctx.fill(); }
+    ctx.globalAlpha=1;
+    // constellation of the stack
+    ctx.strokeStyle='rgba(255,255,255,.16)'; ctx.lineWidth=1; ctx.beginPath();
+    for(var c=0;c<constel.length-1;c++){ var A=constel[c], B=constel[c+1]; if(c===2) continue; ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); }
+    ctx.moveTo(constel[2].x,constel[2].y); ctx.lineTo(constel[7].x,constel[7].y); ctx.lineTo(constel[3].x,constel[3].y); ctx.stroke();
+    constel.forEach(function(s,i){ var near=Math.hypot(s.x-mouse.x,s.y-mouse.y)<140; var tw=.7+.3*Math.sin(t*2+i);
+      var gr=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,near?22:12); gr.addColorStop(0,near?'rgba(242,193,78,.9)':'rgba(255,255,255,.8)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(s.x,s.y,near?22:12,0,6.29); ctx.fill();
+      ctx.fillStyle=near?'#F2C14E':'rgba(255,255,255,'+tw+')'; ctx.beginPath(); ctx.arc(s.x,s.y,near?2.6:2,0,6.29); ctx.fill();
+      s.el.style.left=s.x+'px'; s.el.style.top=s.y+'px'; s.el.classList.toggle('on', near || W<700 || (t%12>i*1.2 && t%12<i*1.2+2.4)); });
+    // shooting star
+    if(!shoot && Math.random()<.004) shoot={x:rnd(W*.1,W*.7), y:rnd(0,H*.25), l:0};
+    if(shoot){ shoot.l+=14; var sx=shoot.x+shoot.l, sy=shoot.y+shoot.l*.45; var lg=ctx.createLinearGradient(sx-120,sy-54,sx,sy); lg.addColorStop(0,'rgba(255,255,255,0)'); lg.addColorStop(1,'rgba(255,255,255,.9)');
+      ctx.strokeStyle=lg; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(sx-120,sy-54); ctx.lineTo(sx,sy); ctx.stroke(); if(shoot.l>W*.35) shoot=null; }
+    eagle(base);
+    skyline(base);
+    // grass in the wind
+    ctx.lineCap='round';
+    for(var b=0;b<blades.length;b++){ var bl=blades[b];
+      var dm=Math.abs(bl.x-mouse.x), infl=(dm<160 && mouse.y>H*.6)?(1-dm/160):0;
+      var sway=Math.sin(t*1.3+bl.p+bl.x*.01)*6+mouse.vx*infl*1.4;
+      var y0=H, tipx=bl.x+sway, tipy=H-bl.h*.8-(H-base)*.35;
+      ctx.strokeStyle=b%9===0?'rgba(242,193,78,.30)':'rgba(255,255,255,'+(.06+.05*(b%3))+')'; ctx.lineWidth=bl.w;
+      ctx.beginPath(); ctx.moveTo(bl.x,y0); ctx.quadraticCurveTo(bl.x+sway*.2,(y0+tipy)/2,tipx,tipy); ctx.stroke(); }
+  }
+  var vis=true; new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(hero);
+  if(reduce){ draw(); }
+  else (function loop(){ requestAnimationFrame(loop); if(vis) draw(); })();
+})();
+</script>
+</body>
+</html>
