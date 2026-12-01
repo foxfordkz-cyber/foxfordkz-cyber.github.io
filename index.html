@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Playfair+Display:wght@700;900&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#000; --surface:#0B0B0D; --raised:#141417; --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
@@ -323,9 +323,139 @@ pre{margin:0; padding:18px 20px; overflow:auto; font:13.5px/1.65 var(--mono); co
 @media (max-width:520px){ .clist{grid-template-columns:1fr} .clist a:not(:first-child){padding-left:0; border-left:0} }
 footer{color:var(--dim); font:13px var(--mono); padding:30px 0 40px; border-top:1px solid var(--line)}
 footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+/* ===== v3: episode title cards, mission control, HUD, recruiter mode ===== */
+:root{--serif:"Playfair Display", Georgia, serif; --red:#FF6B5E}
+h2{font:900 clamp(44px,7vw,112px)/.92 var(--serif); letter-spacing:-.025em; margin:0}
+.hz-head h2{font-size:clamp(34px,4.2vw,64px)}
+.contact h2{font-size:clamp(56px,10.5vw,178px); line-height:.86}
+h2.rv{opacity:1; transform:translateY(24px); clip-path:inset(0 0 100% 0); transition:clip-path 1.2s cubic-bezier(.7,0,.2,1), transform 1.2s cubic-bezier(.2,.8,.2,1)}
+h2.rv.in{clip-path:inset(-10% -5% -15% -5%); transform:none}
+.ep{display:flex; align-items:center; gap:14px; font:12.5px var(--mono); color:var(--muted); letter-spacing:.14em; margin:0 0 22px}
+.ep b{color:#000; background:var(--gold); padding:3px 8px; font-weight:500; letter-spacing:.08em}
+.ep::after{content:""; flex:1; max-width:200px; height:1px; background:var(--line2)}
+
+/* scroll progress */
+.prog{position:fixed; top:0; left:0; right:0; height:2px; z-index:60; pointer-events:none}
+.prog i{display:block; height:100%; width:100%; background:linear-gradient(90deg,var(--gold),#FFE7A3); transform-origin:0 50%; transform:scaleX(0)}
+
+/* episode index (desktop) */
+.eps{position:fixed; left:22px; top:50%; transform:translateY(-50%); z-index:45; display:none; flex-direction:column; gap:6px; mix-blend-mode:difference}
+.eps a{display:flex; align-items:center; gap:10px; font:12px var(--mono); color:rgba(255,255,255,.45); text-decoration:none; padding:3px 0}
+.eps a::before{content:""; width:14px; height:1px; background:currentColor; transition:width .3s}
+.eps a span{opacity:0; transform:translateX(-6px); transition:.3s; white-space:nowrap}
+.eps a:hover span, .eps a.on span{opacity:1; transform:none}
+.eps a.on{color:#fff} .eps a.on::before{width:30px}
+@media (min-width:1280px){ .eps{display:flex} }
+
+/* mission-control countdown */
+.tminus{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 6px; font:500 15px var(--mono); color:var(--gold); margin:0 0 16px}
+.tminus .lbl{color:var(--muted); font-size:12px; letter-spacing:.12em; width:100%; margin-bottom:2px}
+.tminus b{font:500 clamp(26px,2.6vw,36px)/1 var(--mono); color:var(--text); letter-spacing:-.02em}
+.tminus small{color:var(--muted); margin-right:8px}
+.tminus .sep{color:var(--dim)}
+
+/* lab as HUD */
+.hud-cap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font:12px var(--mono); color:var(--muted); letter-spacing:.1em; margin:0 0 12px}
+.hud-cap span:last-child{color:var(--ok)}
+.lab.naive .hud-cap span:last-child{color:var(--red)}
+.hud{position:relative; border-radius:6px!important}
+.hud::before{content:""; position:absolute; inset:-1px; pointer-events:none; z-index:1;
+  background:
+    linear-gradient(var(--gold),var(--gold)) top left/18px 2px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) top left/2px 18px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) top right/18px 2px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) top right/2px 18px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom left/18px 2px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom left/2px 18px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom right/18px 2px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) bottom right/2px 18px no-repeat;
+  transition:filter .3s}
+.lab.naive .hud::before{filter:hue-rotate(-40deg) saturate(2.2)}
+.term.hud::after{content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px)}
+.tape{height:0; overflow:hidden; transition:height .35s cubic-bezier(.2,.8,.2,1); margin:0 -32px}
+.lab.naive .tape{height:44px}
+.tape-in{height:44px; display:flex; flex-direction:column; justify-content:center; background:var(--red); color:#000; position:relative}
+.tape-in::before, .tape-in::after{content:""; position:absolute; left:0; right:0; height:6px; background:repeating-linear-gradient(-45deg,#000 0 10px,var(--red) 10px 20px)}
+.tape-in::before{top:0} .tape-in::after{bottom:0}
+.tape-in div{white-space:nowrap; font:800 15px var(--disp); letter-spacing:.06em; animation:marq 14s linear infinite}
+.tape-in div span{margin-right:28px}
+@media (max-width:600px){ .tape{margin:0 -16px} }
+
+/* recruiter mode */
+.rec-btn{position:fixed; right:22px; bottom:22px; z-index:55; display:flex; align-items:center; gap:10px; background:var(--text); color:#000; border:0; border-radius:999px; padding:12px 18px 12px 14px; font:600 14.5px var(--sans); cursor:pointer; box-shadow:0 10px 30px rgba(0,0,0,.5); transition:transform .3s, opacity .3s}
+.rec-btn i{width:22px; height:22px; border-radius:50%; border:2px solid #000; position:relative}
+.rec-btn i::after{content:""; position:absolute; left:50%; top:3px; width:2px; height:7px; background:#000; transform-origin:50% 100%; animation:tick 30s linear infinite}
+@keyframes tick{to{transform:rotate(360deg)}}
+.rec-btn:hover{transform:translateY(-2px)}
+dialog.rec{width:min(720px,calc(100vw - 32px)); max-height:calc(100vh - 32px); padding:0; border:1px solid var(--line2); border-radius:18px; background:#0B0B0D; color:var(--text); overflow:auto}
+dialog.rec, dialog.rec *{cursor:auto!important} dialog.rec a, dialog.rec button{cursor:pointer!important}
+dialog.rec::backdrop{background:rgba(0,0,0,.72); backdrop-filter:blur(6px)}
+.rec-in{padding:30px 32px 28px}
+.rec-top{display:flex; justify-content:space-between; gap:16px; align-items:start}
+.rec-top h3{font:900 clamp(32px,4vw,46px)/1 var(--serif); margin:0 0 8px}
+.rec-top p{margin:0; color:var(--muted)}
+.rec-x{background:none; border:1px solid var(--line2); color:var(--text); width:38px; height:38px; border-radius:50%; font-size:18px; cursor:pointer; flex:0 0 auto}
+.rec-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:22px 0}
+.rec-grid div{background:#0F0F12; padding:14px 16px}
+.rec-grid small{display:block; font:11.5px var(--mono); color:var(--dim); letter-spacing:.08em; margin-bottom:4px}
+.rec-grid b{font-weight:600; font-size:15px}
+.rec h4{font:12px var(--mono); color:var(--muted); letter-spacing:.12em; margin:0 0 10px; font-weight:400}
+.rec ol{margin:0 0 22px; padding:0; list-style:none; counter-reset:r}
+.rec ol li{counter-increment:r; display:grid; grid-template-columns:28px 1fr auto; gap:10px; align-items:baseline; padding:10px 0; border-top:1px solid var(--line)}
+.rec ol li::before{content:counter(r); font:13px var(--mono); color:var(--gold)}
+.rec ol li span{color:var(--muted); font-size:14.5px}
+.rec ol li a{font-size:14px; font-weight:600; white-space:nowrap}
+@media (max-width:600px){ .rec-in{padding:22px 18px} .rec-grid{grid-template-columns:1fr} .rec ol li{grid-template-columns:24px 1fr} .rec ol li a{grid-column:2} }
+
+/* mobile sticky CTA */
+.mcta{position:fixed; left:12px; right:12px; bottom:12px; z-index:55; display:none; align-items:center; gap:8px; background:rgba(20,20,23,.92); backdrop-filter:blur(12px); border:1px solid var(--line2); border-radius:16px; padding:8px 8px 8px 14px; transform:translateY(140%); transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mcta.show{transform:none}
+.mcta span{flex:1; font-size:13.5px; color:var(--muted); line-height:1.25}
+.mcta span b{display:block; color:var(--text); font-weight:600; font-size:14.5px}
+.mcta button, .mcta a{border:0; border-radius:10px; padding:10px 12px; font:600 14px var(--sans); text-decoration:none; cursor:pointer}
+.mcta button{background:var(--raised); color:var(--text); border:1px solid var(--line2)}
+.mcta a{background:var(--gold); color:#000}
+@media (max-width:820px){ .mcta{display:flex} .rec-btn{display:none} footer{padding-bottom:96px} }
 </style>
 </head>
 <body>
+<div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+<nav class="eps" aria-label="Эпизоды">
+  <a href="#about" data-sec="about">01<span>Кто я</span></a>
+  <a href="#lab" data-sec="lab">02<span>Сломать бэкенд</span></a>
+  <a href="#projects" data-sec="projects">03<span>Проекты</span></a>
+  <a href="#cases" data-sec="cases">04<span>Изнутри</span></a>
+  <a href="#more" data-sec="more">05<span>Ещё</span></a>
+  <a href="#stack" data-sec="stack">06<span>Стек</span></a>
+  <a href="#contact" data-sec="contact">F<span>Финал</span></a>
+</nav>
+<button class="rec-btn" type="button" data-rec><i aria-hidden="true"></i>30 секунд для рекрутера</button>
+<div class="mcta" id="mcta"><span><b>Практика с 8 февраля</b>Астана, офлайн</span><button type="button" data-rec>30 сек</button><a href="mailto:karabekdamir555@gmail.com?subject=%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B0">Написать</a></div>
+<dialog class="rec" id="rec" aria-labelledby="recTitle">
+  <div class="rec-in">
+    <div class="rec-top">
+      <div><h3 id="recTitle">Дамир Карабек</h3><p>Python backend-разработчик, 3 курс ЕНУ («Технологии ИИ»), Астана</p></div>
+      <button class="rec-x" type="button" id="recClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="rec-grid">
+      <div><small>ПРАКТИКА</small><b>8 февраля – 3 апреля 2027</b></div>
+      <div><small>ФОРМАТ</small><b>Астана, офлайн, полный день</b></div>
+      <div><small>СЕЙЧАС</small><b>Full-stack в сети школ</b></div>
+    </div>
+    <h4>ТРИ ПРОЕКТА, КОТОРЫЕ СТОИТ ОТКРЫТЬ</h4>
+    <ol>
+      <li><div><b>Qadam Business</b> <span>· 2 место Digital Taraz, backend-лид (FastAPI, PostgreSQL)</span></div><a href="#lab" data-close>Сломать бэкенд</a></li>
+      <li><div><b>Saq Bol</b> <span>· антифрод по кейсу Bank CenterCredit</span></div><a href="#saqbol" data-close>Архитектура</a></li>
+      <li><div><b>Graph-RAG</b> <span>· диплом, MRR@5 0,48 → 0,92</span></div><a href="#rag" data-close>Цифры</a></li>
+    </ol>
+    <div class="btns">
+      <a class="btn btn-w" href="Karabek_Damir_Resume_RU.pdf" download>Скачать резюме</a>
+      <a class="btn btn-o" href="mailto:karabekdamir555@gmail.com">karabekdamir555@gmail.com</a>
+      <a class="btn btn-o" href="https://t.me/kayen003">Telegram</a>
+    </div>
+  </div>
+</dialog>
 <div class="cur" aria-hidden="true"></div><div class="cur-dot" aria-hidden="true"></div>
 
 <div class="intro-ov" id="intro" aria-hidden="true">
@@ -356,6 +486,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
       <div class="wrap">
         <h1><span class="line"><span>Дамир Карабек.</span></span><span class="line"><span>Python backend-</span></span><span class="line"><span>разработчик из Астаны.</span></span></h1>
         <div class="side">
+          <div class="tminus" id="tminus" role="timer" aria-label="Время до начала практики"><span class="lbl">ДО СТАРТА ПРАКТИКИ, 8 ФЕВРАЛЯ 2027</span><span>Т−</span><b id="tmD">—</b><small>дн</small><b id="tmH">00</b><span class="sep">:</span><b id="tmM">00</b><span class="sep">:</span><b id="tmS">00</b></div>
           <p class="avail"><i></i>Ищу практику: 8 февраля – 3 апреля 2027, Астана, офлайн</p>
           <p style="margin:0">Пишу бэкенд, которому можно доверить деньги: <b>FastAPI, PostgreSQL, ИИ там, где он полезен.</b></p>
           <div class="btns">
@@ -375,7 +506,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
 
   <section id="about">
     <div class="wrap">
-      <p class="kicker">ОБО МНЕ</p>
+      <p class="ep"><b>ЭПИЗОД 01</b>КТО Я</p>
       <h2 class="rv">Код, которому<br>можно доверить деньги.</h2>
       <div class="about">
         <div class="rv">
@@ -409,14 +540,16 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
     <div class="wrap">
       <div class="lab-head">
         <div>
-          <p class="kicker">ФЛАГМАН: QADAM BUSINESS, 2 МЕСТО DIGITAL TARAZ</p>
+          <p class="ep"><b>ЭПИЗОД 02</b>ФЛАГМАН: QADAM BUSINESS</p>
           <h2 class="rv">Попробуйте сломать<br>мой бэкенд.</h2>
         </div>
         <p>Ниже — упрощённая копия логики подтверждения продажи из Qadam Business. Жмите пять раз, обрывайте сеть, подменяйте сумму: <b>в базе всё равно будет одна правильная продажа.</b> Переключите на «наивный бэкенд», чтобы увидеть, что бывает без этой защиты.</p>
       </div>
 
+      <div class="hud-cap"><span>SIM-01 · ПОДТВЕРЖДЕНИЕ ПРОДАЖИ · ЖИВАЯ СИМУЛЯЦИЯ</span><span id="hudState">РЕЖИМ: ЗАЩИТА ВКЛЮЧЕНА</span></div>
+      <div class="tape" aria-hidden="true"><div class="tape-in"><div><span>ВНИМАНИЕ · НАИВНЫЙ БЭКЕНД · ДУБЛИ В БАЗЕ</span><span>ВНИМАНИЕ · НАИВНЫЙ БЭКЕНД · ДУБЛИ В БАЗЕ</span><span>ВНИМАНИЕ · НАИВНЫЙ БЭКЕНД · ДУБЛИ В БАЗЕ</span><span>ВНИМАНИЕ · НАИВНЫЙ БЭКЕНД · ДУБЛИ В БАЗЕ</span><span>ВНИМАНИЕ · НАИВНЫЙ БЭКЕНД · ДУБЛИ В БАЗЕ</span><span>ВНИМАНИЕ · НАИВНЫЙ БЭКЕНД · ДУБЛИ В БАЗЕ</span><span>ВНИМАНИЕ · НАИВНЫЙ БЭКЕНД · ДУБЛИ В БАЗЕ</span><span>ВНИМАНИЕ · НАИВНЫЙ БЭКЕНД · ДУБЛИ В БАЗЕ</span></div></div></div>
       <div class="lab-grid">
-        <div class="panel-c">
+        <div class="panel-c hud">
           <div class="seg" role="group" aria-label="Какой бэкенд">
             <button type="button" id="mSafe" aria-pressed="true">Мой бэкенд</button>
             <button type="button" id="mNaive" class="naive" aria-pressed="false">Наивный бэкенд</button>
@@ -437,12 +570,12 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
         </div>
 
         <div class="right">
-          <div class="db" aria-live="polite">
+          <div class="db hud" aria-live="polite">
             <div id="dbSales"><b id="vSales">0</b><span>продаж в базе</span></div>
             <div id="dbDebt"><b id="vDebt">0 ₸</b><span>долг Айгуль</span></div>
             <div><b id="vReq">0</b><span>запросов пришло</span></div>
           </div>
-          <div class="term">
+          <div class="term hud">
             <div class="win-bar"><i></i><i></i><i></i><span id="termTitle">server.log — мой бэкенд</span></div>
             <ol class="log" id="log" aria-live="polite"></ol>
           </div>
@@ -455,7 +588,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
 
   <div class="hz" id="projects">
     <div class="hz-sticky">
-      <div class="hz-head"><div class="wrap"><h2>Избранные проекты</h2><span class="hz-count" id="hzCount">01 / 05</span></div></div>
+      <div class="hz-head"><div class="wrap"><div><p class="ep" style="margin-bottom:12px"><b>ЭПИЗОД 03</b>ЧТО Я ПОСТРОИЛ</p><h2>Избранные проекты</h2></div><span class="hz-count" id="hzCount">01 / 05</span></div></div>
       <div class="hz-track" id="hzTrack">
         <article class="slide">
           <div class="media"><img src="img/qadam.webp" alt="Qadam Business: главный экран продавца" loading="lazy"></div>
@@ -489,7 +622,7 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
 
   <section id="cases">
     <div class="wrap">
-      <div class="sh"><div><p class="kicker">ИЗНУТРИ</p><h2 class="rv">Архитектура и код</h2></div><p>Для каждого проекта: задача, моя роль, схема системы и настоящий фрагмент кода из репозитория.</p></div>
+      <div class="sh"><div><p class="ep"><b>ЭПИЗОД 04</b>ИЗНУТРИ</p><h2 class="rv">Архитектура и код</h2></div><p>Для каждого проекта: задача, моя роль, схема системы и настоящий фрагмент кода из репозитория.</p></div>
     <!-- QADAM -->
     <article class="case" id="qadam">
       <div class="case-top">
@@ -727,7 +860,7 @@ def _parse_boolean(value: Any) -> bool:
 <!-- MORE -->
 <section id="more">
   <div class="wrap">
-    <div class="sh"><div><p class="kicker">ЕЩЁ</p><h2 class="rv">Другие проекты</h2></div><p>Хакатоны и свои продукты 2026 года.</p></div>
+    <div class="sh"><div><p class="ep"><b>ЭПИЗОД 05</b>ЕЩЁ</p><h2 class="rv">Другие проекты</h2></div><p>Хакатоны и свои продукты 2026 года.</p></div>
     <div class="others">
       <div class="oth"><small>Хакатон по ТЗ акимата</small><h3>Green Pavlodar</h3><p>Озеленение города: что посадить на участке, смета и 3D-прогноз роста на 20 лет. RU / KZ.</p><a href="https://green-pavlodar-mock.pages.dev">Демо ↗</a><a href="https://github.com/foxfordkz-cyber/qadamxpavlodar">Код ↗</a></div>
       <div class="oth"><small>Хакатон BCC</small><h3>BCC Review</h3><p>ИИ-агент читает требования к ПО и находит противоречия и пробелы до начала разработки.</p><a href="https://reqlens-studio.onrender.com">Демо ↗</a></div>
@@ -744,7 +877,7 @@ def _parse_boolean(value: Any) -> bool:
 <!-- STACK -->
 <section id="stack">
   <div class="wrap">
-    <div class="sh"><div><p class="kicker">СТЕК</p><h2 class="rv">Чем работаю</h2></div><p>Только то, на чём я реально делал проекты выше.</p></div>
+    <div class="sh"><div><p class="ep"><b>ЭПИЗОД 06</b>СТЕК</p><h2 class="rv">Чем работаю</h2></div><p>Только то, на чём я реально делал проекты выше.</p></div>
     <div class="skills">
       <div class="sk"><h3>Бэкенд и данные</h3><div class="tags"><span>Python</span><span>FastAPI</span><span>Node.js</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Alembic</span><span>Supabase</span><span>Drizzle</span></div><p>Денежный журнал Qadam, антифрод Saq Bol, порталы для школ.</p></div>
       <div class="sk"><h3>Фронтенд и мобильные</h3><div class="tags"><span>TypeScript</span><span>React</span><span>Next.js</span><span>Three.js</span><span>Kotlin</span><span>Jetpack Compose</span><span>Flutter</span><span>WebRTC</span></div><p>Интерфейсы продавца и банка, 3D-карты, Android-приложения, видеотрансляции.</p></div>
@@ -758,7 +891,7 @@ def _parse_boolean(value: Any) -> bool:
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <p class="kicker">КОНТАКТЫ</p>
+      <p class="ep"><b>ФИНАЛ</b>КОНТАКТЫ</p>
       <h2 class="rv">Практика с<br><a href="mailto:karabekdamir555@gmail.com">8 февраля?</a></h2>
       <p>Ищу место для производственной практики с 8 февраля по 3 апреля 2027 (Астана, офлайн), дальше — стажировку или junior backend-позицию. Отвечаю в тот же день.</p>
       <div class="btns" style="margin-top:28px"><a class="btn btn-w" href="mailto:karabekdamir555@gmail.com?subject=%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B0">Написать на почту</a><a class="btn btn-o" href="Karabek_Damir_Resume_RU.pdf" download>Резюме PDF</a></div>
@@ -803,8 +936,12 @@ def _parse_boolean(value: Any) -> bool:
   }
 
   /* reveal on scroll */
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.15});
-  document.querySelectorAll('.rv').forEach(function(el){ if(reduce) el.classList.add('in'); else io.observe(el); });
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var t=e.target.__rv||e.target; t.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){
+    if(reduce){ el.classList.add('in'); return; }
+    // clipped titles have no visible area, so watch their parent instead
+    if(el.tagName==='H2'){ var p=el.parentElement; p.__rv=el; io.observe(p); } else io.observe(el);
+  });
 
   /* counter */
   document.querySelectorAll('[data-count]').forEach(function(el){
@@ -911,6 +1048,47 @@ def _parse_boolean(value: Any) -> bool:
     mNaive.addEventListener('click',function(){ if(!busy) setMode('naive'); });
     document.getElementById('labReset').addEventListener('click',function(){ if(!busy){ reset(); line('t','новый черновик, новый ключ '+S.key); } });
     reset();
+  })();
+
+  /* ===== v3 behaviours ===== */
+  (function(){
+    /* scroll progress */
+    var bar=document.getElementById('progBar');
+    function prog(){ var h=document.documentElement.scrollHeight-innerHeight; bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'; }
+    addEventListener('scroll',prog,{passive:true}); prog();
+
+    /* episode index */
+    var links=[].slice.call(document.querySelectorAll('.eps a'));
+    var secObs=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){ a.classList.toggle('on', a.dataset.sec===e.target.id); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
+    links.forEach(function(a){ var s=document.getElementById(a.dataset.sec); if(s) secObs.observe(s); });
+
+    /* mission-control countdown to practice start: 8 Feb 2027 09:00 Astana (UTC+5) */
+    var target=Date.UTC(2027,1,8,4,0,0), D=document.getElementById('tmD'), H=document.getElementById('tmH'), M=document.getElementById('tmM'), Sx=document.getElementById('tmS'), box=document.getElementById('tminus');
+    function pad(n){ return (n<10?'0':'')+n; }
+    function tick(){
+      if(!box) return;
+      var s=Math.floor((target-Date.now())/1000);
+      if(s<=0){ box.innerHTML='<span class="lbl">СТАТУС</span><b>Практика идёт</b>'; return; }
+      D.textContent=Math.floor(s/86400); H.textContent=pad(Math.floor(s%86400/3600)); M.textContent=pad(Math.floor(s%3600/60)); Sx.textContent=pad(s%60);
+    }
+    tick(); setInterval(tick,1000);
+
+    /* recruiter mode */
+    var dlg=document.getElementById('rec');
+    document.querySelectorAll('[data-rec]').forEach(function(b){ b.addEventListener('click',function(){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); }); });
+    document.getElementById('recClose').addEventListener('click',function(){ dlg.close(); });
+    dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+    dlg.querySelectorAll('[data-close]').forEach(function(a){ a.addEventListener('click',function(){ dlg.close(); }); });
+
+    /* mobile CTA after the hero */
+    var mcta=document.getElementById('mcta'), heroEl=document.querySelector('.hero'), contact=document.getElementById('contact');
+    function cta(){ var past=heroEl.getBoundingClientRect().bottom<0, atEnd=contact.getBoundingClientRect().top<innerHeight*.6; mcta.classList.toggle('show', past && !atEnd); }
+    addEventListener('scroll',cta,{passive:true}); cta();
+
+    /* lab naive mode → alert tape */
+    var lab=document.getElementById('lab'), mN=document.getElementById('mNaive'), mS=document.getElementById('mSafe'), cap=document.getElementById('hudState');
+    function sync(){ var n=mN.getAttribute('aria-pressed')==='true'; lab.classList.toggle('naive',n); if(cap) cap.textContent=n?'РЕЖИМ: НАИВНЫЙ, ЗАЩИТА ВЫКЛЮЧЕНА':'РЕЖИМ: ЗАЩИТА ВКЛЮЧЕНА'; }
+    [mN,mS].forEach(function(b){ b.addEventListener('click',function(){ setTimeout(sync,0); }); }); sync();
   })();
 
   /* code highlighter */
