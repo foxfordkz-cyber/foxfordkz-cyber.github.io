@@ -284,9 +284,9 @@ dialog.rec::backdrop{background:rgba(0,0,0,.75); backdrop-filter:blur(6px)}
              linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 18%)}
 .scene .inner{position:absolute; inset:0; max-width:1240px; margin:0 auto; padding:0 32px}
 /* episode title card */
-.etitle{position:absolute; left:32px; top:50%; transform:translateY(-50%); max-width:640px; opacity:0; will-change:opacity, transform}
+.etitle{position:absolute; left:32px; top:50%; transform:translateY(-50%); max-width:820px; opacity:0; will-change:opacity, transform}
 .etitle .no{display:inline-flex; align-items:center; gap:10px; font:700 14px var(--mono); color:#000; background:var(--gold); padding:5px 12px; letter-spacing:.14em; transform:skewX(-10deg)}
-.etitle h2{margin:18px 0 0; font:800 clamp(40px,6.2vw,92px)/.95 var(--sans); letter-spacing:-.035em; color:#fff; text-transform:uppercase;
+.etitle h2{margin:18px 0 0; font:800 clamp(38px,5.2vw,80px)/.95 var(--sans); letter-spacing:-.035em; color:#fff; text-transform:uppercase;
   text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .etitle h2 em{font-style:normal; color:var(--gold)}
 .etitle h1{margin:18px 0 10px; font:800 clamp(56px,8.6vw,132px)/.88 var(--sans); letter-spacing:-.045em; color:#fff; text-transform:uppercase; text-shadow:0 6px 40px rgba(0,0,0,.6)}
@@ -421,6 +421,70 @@ section h2{text-wrap:balance}
 @media (max-width:620px){ .credits dl div{grid-template-columns:1fr; gap:2px; text-align:center} .credits dt, .credits dd{text-align:center} }
 .cta-box{background:var(--paper)!important}
 .cta-box h2{font-size:clamp(36px,5.4vw,70px)}
+
+/* ===== STORY v2: image-space camera + scene effects ===== */
+.ashot{position:absolute; left:0; top:0; right:auto; bottom:auto; inset:auto; width:1536px; height:864px; transform-origin:0 0; will-change:transform}
+.ashot img{position:absolute; inset:0; width:100%; height:100%; object-fit:fill}
+.etitle h2 .w{display:inline-block; will-change:transform, opacity}
+/* scene effects live in image coordinates (1536 × 864) */
+.fxl{position:absolute; pointer-events:none}
+.okchip{position:absolute; transform:translate(-50%,-50%) scale(.4); opacity:0; white-space:nowrap; font:800 22px var(--sans); color:#fff; background:#0A0A0A; border:3px solid #fff; padding:6px 12px; box-shadow:5px 5px 0 #000; transition:transform .45s cubic-bezier(.2,1.6,.4,1), opacity .25s}
+.okchip i{font-style:normal; color:#7BD88F; margin-right:6px}
+.okchip.on{opacity:1; transform:translate(-50%,-50%) scale(1)}
+.okchip.d1{transition-delay:.12s} .okchip.d2{transition-delay:.24s} .okchip.d3{transition-delay:.36s}
+.cubepulse{position:absolute; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; border:4px solid rgba(140,220,255,.9); opacity:0}
+.cubepulse.on{animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.3); opacity:1} 100%{transform:scale(2.6); opacity:0}}
+.sfx{position:absolute; transform:translate(-50%,-50%) rotate(-9deg) skewX(-12deg) scale(2.4); opacity:0; font:900 96px/1 var(--sans); letter-spacing:-.02em; color:#fff;
+  -webkit-text-stroke:7px #000; paint-order:stroke fill; text-shadow:7px 7px 0 #F2C14E; transition:transform .28s cubic-bezier(.2,1.8,.4,1), opacity .12s}
+.sfx.on{opacity:1; transform:translate(-50%,-50%) rotate(-9deg) skewX(-12deg) scale(1); animation:shake .4s .25s}
+@keyframes shake{20%{margin-left:-8px} 40%{margin-left:7px} 60%{margin-left:-5px} 80%{margin-left:3px}}
+.shock{position:absolute; width:260px; height:260px; margin:-130px 0 0 -130px; border-radius:50%; border:8px solid rgba(120,255,210,.95); box-shadow:0 0 40px rgba(120,255,210,.8), inset 0 0 40px rgba(120,255,210,.6); opacity:0}
+.shock.on{animation:ring 1.1s ease-out infinite}
+.gfx{position:absolute; left:0; top:0; width:1536px; height:864px; overflow:visible}
+.gfx path{fill:none; stroke:#FFD27A; stroke-width:5; stroke-linecap:round; filter:drop-shadow(0 0 10px rgba(255,190,90,.95)); stroke-dasharray:900; stroke-dashoffset:900; transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1)}
+.gfx.on path{stroke-dashoffset:0}
+.gfx.on path:nth-child(2){transition-delay:.35s} .gfx.on path:nth-child(3){transition-delay:.7s}
+.gfx circle{fill:#fff; opacity:0; transition:opacity .3s 1.2s; filter:drop-shadow(0 0 12px #FFD27A)}
+.gfx.on circle{opacity:1}
+.cite{position:absolute; transform:translate(-50%,-50%) translateY(20px); opacity:0; font:700 22px var(--sans); color:#000; background:#fff; border:3px solid #000; border-radius:18px; padding:9px 16px; box-shadow:6px 6px 0 #000; white-space:nowrap; transition:all .4s cubic-bezier(.2,1.4,.4,1)}
+.cite b{color:#B0761A}
+.cite.on{opacity:1; transform:translate(-50%,-50%)}
+.rays{position:absolute; width:1500px; height:1500px; margin:-750px 0 0 -750px; opacity:0; transition:opacity 1.2s;
+  background:repeating-conic-gradient(from 0deg, rgba(255,214,140,.0) 0deg 6deg, rgba(255,214,140,.22) 6deg 9deg);
+  -webkit-mask:radial-gradient(circle, #000 4%, transparent 62%); mask:radial-gradient(circle, #000 4%, transparent 62%); animation:spin 60s linear infinite}
+.rays.on{opacity:1}
+.term-chip{position:absolute; transform:translate(-50%,-50%) scale(.6); opacity:0; font:600 24px var(--mono); color:#7BD88F; background:rgba(0,0,0,.85); border:2px solid #7BD88F; padding:8px 16px; white-space:nowrap; transition:all .35s cubic-bezier(.2,1.5,.4,1)}
+.term-chip.on{opacity:1; transform:translate(-50%,-50%) scale(1)}
+/* phone layout for the story */
+@media (max-width:820px){
+  .acard p{display:none}
+  .acard{padding:16px 16px 14px} .acard h3{font-size:22px; margin-bottom:10px}
+  .acard .afacts div{padding:9px 9px 8px} .acard .afacts b{font-size:15px} .acard .afacts span{font-size:11.5px}
+  .acard .btns .btn{padding:8px 12px; min-height:38px; font-size:14px}
+  .subs{bottom:13vh} .subs p{font-size:17px; line-height:1.35}
+  .etitle{bottom:30vh}
+  .etitle .role{font-size:16px}
+  .vign{background:linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.2) 38%, rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 16%)}
+  .cue{right:16px}
+}
+/* lab on phones: counters sit right above the buttons and stay in view */
+@media (max-width:900px){
+  .lab-grid{display:flex; flex-direction:column; gap:12px}
+  .lab-grid .panel-c, .lab-grid .right{display:contents}
+  .lab-grid .seg{order:1; align-self:flex-start; margin:0} .lab-grid .voice{order:2; margin:0} .lab-grid .draft{order:3; margin:0}
+  .lab-grid .db{order:4; position:sticky; top:72px; z-index:6} .lab-grid .acts{order:5} .lab-grid .reset{order:6; align-self:flex-start; margin:0}
+  .lab-grid .term{order:7; min-height:0} .lab-grid .log{max-height:230px}
+  .lab-grid .db div{padding:12px} .lab-grid .db b{font-size:22px} .lab-grid .db span{font-size:12.5px; margin-top:4px}
+}
+/* cases collapse on phones */
+.case-toggle{display:none}
+@media (max-width:820px){
+  .case-toggle{display:inline-flex; margin-top:16px}
+  .case:not(.open) .facts, .case:not(.open) .tabs, .case:not(.open) .panel, .case:not(.open) .case-links{display:none}
+  .case:not(.open) .case-top{border-bottom:0}
+  .case{margin-bottom:28px}
+}
 </style>
 </head>
 <body>
@@ -447,8 +511,8 @@ section h2{text-wrap:balance}
   <section class="anime" id="story" aria-label="Аниме-история в пяти сериях: кто я и что я построил">
     <div class="stage">
 
-      <div class="scene" data-i="0" data-name="ОПЕНИНГ" data-dust="255,190,90" style="--fx:74%">
-        <div class="ashot"><img src="art/hero-1536.webp" srcset="art/hero-900.webp 900w, art/hero-1536.webp 1536w" sizes="100vw" alt="Аниме-герой с длинными чёрными волосами ночью за ноутбуком, вокруг летят потоки кода" fetchpriority="high"></div>
+      <div class="scene" data-i="0" data-name="ОПЕНИНГ" data-dust="255,190,90" style="--fx:74%" data-pan='[[0,0.74],[0.6,0.7],[1,0.68]]'>
+        <div class="ashot"><img src="art/hero-1536.webp" srcset="art/hero-900.webp 900w, art/hero-1536.webp 1536w" sizes="(max-aspect-ratio: 16/9) 190vh, 100vw" alt="Аниме-герой с длинными чёрными волосами ночью за ноутбуком, вокруг летят потоки кода" fetchpriority="high"><div class="term-chip" data-at="0.3" data-out="0.62" style="left:42%;top:80%">$ git push → задеплоено ✓</div></div>
         <div class="vign"></div>
         <div class="inner">
           <div class="etitle">
@@ -461,8 +525,8 @@ section h2{text-wrap:balance}
         <div class="subs"><p data-who="ДАМИР">Сәлем. Я Дамир, пишу бэкенд и ML.</p><p data-who="ДАМИР">Это не резюме. Это сериал о том, что я построил. Листай.</p></div>
       </div>
 
-      <div class="scene" data-i="1" data-name="QADAM BUSINESS" data-dust="255,190,90" style="--fx:62%">
-        <div class="ashot"><img src="art/bazaar-1536.webp" srcset="art/bazaar-900.webp 900w, art/bazaar-1536.webp 1536w" sizes="100vw" alt="Ночной базар: над прилавками светятся голограммы чеков с суммами в тенге, герой смотрит со спины" loading="lazy"></div>
+      <div class="scene" data-i="1" data-name="QADAM BUSINESS" data-dust="255,190,90" style="--fx:62%" data-pan='[[0,0.5],[0.2,0.15],[0.34,0.15],[0.42,0.84],[0.47,0.84],[0.52,0.42],[0.63,0.42],[0.74,0.84],[1,0.84]]'>
+        <div class="ashot"><img src="art/bazaar-1536.webp" srcset="art/bazaar-900.webp 900w, art/bazaar-1536.webp 1536w" sizes="(max-aspect-ratio: 16/9) 190vh, 100vw" alt="Ночной базар: над прилавками светятся голограммы чеков с суммами в тенге, герой смотрит со спины" loading="lazy"><div class="cubepulse" data-at="0.47" data-out="0.7" style="left:56%;top:7%"></div><div class="okchip" data-at="0.48" data-out="0.75" style="left:19%;top:33%"><i>✓</i>18 450 ₸</div><div class="okchip d1" data-at="0.48" data-out="0.75" style="left:34%;top:46%"><i>✓</i>7 320 ₸</div><div class="okchip d2" data-at="0.48" data-out="0.75" style="left:45%;top:55%"><i>✓</i>24 900 ₸</div><div class="okchip d3" data-at="0.48" data-out="0.75" style="left:71%;top:57%"><i>✓</i>12 670 ₸</div></div>
         <div class="vign"></div>
         <div class="inner">
           <div class="etitle"><span class="no">СЕРИЯ 01</span><h2>Деньги считает<br><em>сервер</em>, а не ИИ</h2></div>
@@ -477,8 +541,8 @@ section h2{text-wrap:balance}
         <div class="subs"><p data-who="АПА">Айгуль опять взяла в долг… а где моя тетрадка?</p><p data-who="ДАМИР">Апа, просто скажите это телефону.</p><p data-who="ДАМИР">Нейросеть запишет черновик, а сумму до тиына проверит сервер.</p></div>
       </div>
 
-      <div class="scene" data-i="2" data-name="SAQ BOL" data-dust="120,240,190" style="--fx:58%">
-        <div class="ashot"><img src="art/vault-1536.webp" srcset="art/vault-900.webp 900w, art/vault-1536.webp 1536w" sizes="100vw" alt="Банковское хранилище: светящийся щит со знаком паузы останавливает поток золотых монет" loading="lazy"></div>
+      <div class="scene" data-i="2" data-name="SAQ BOL" data-dust="120,240,190" style="--fx:58%" data-pan='[[0,0.3],[0.2,0.15],[0.33,0.15],[0.4,0.62],[0.47,0.62],[0.53,0.25],[1,0.28]]'>
+        <div class="ashot"><img src="art/vault-1536.webp" srcset="art/vault-900.webp 900w, art/vault-1536.webp 1536w" sizes="(max-aspect-ratio: 16/9) 190vh, 100vw" alt="Банковское хранилище: светящийся щит со знаком паузы останавливает поток золотых монет" loading="lazy"><div class="shock" data-at="0.36" data-out="0.6" style="left:60%;top:44%"></div><div class="sfx" data-at="0.36" data-out="0.52" style="left:61%;top:27%">СТОП!</div></div>
         <div class="vign"></div>
         <div class="inner">
           <div class="etitle"><span class="no">СЕРИЯ 02</span><h2>Пауза, пока<br>деньги <em>ещё здесь</em></h2></div>
@@ -493,8 +557,8 @@ section h2{text-wrap:balance}
         <div class="subs"><p data-who="ЗВОНОК">«Служба безопасности банка. Срочно переведите деньги на защищённый счёт».</p><p data-who="SAQ BOL">Перевод на паузе. Деньги всё ещё на вашем счёте.</p><p data-who="ДАМИР">Решает не одна нейросеть, а правила, граф переводов и поведение.</p></div>
       </div>
 
-      <div class="scene" data-i="3" data-name="GRAPH-RAG" data-dust="140,200,255" style="--fx:38%">
-        <div class="ashot"><img src="art/library-1536.webp" srcset="art/library-900.webp 900w, art/library-1536.webp 1536w" sizes="100vw" alt="Бесконечная библиотека: страницы соединены светящимися нитями в граф знаний, герой держит светящуюся страницу" loading="lazy"></div>
+      <div class="scene" data-i="3" data-name="GRAPH-RAG" data-dust="140,200,255" style="--fx:38%" data-pan='[[0,0.5],[0.2,0.6],[0.33,0.6],[0.4,0.42],[0.47,0.42],[0.55,0.56],[1,0.5]]'>
+        <div class="ashot"><img src="art/library-1536.webp" srcset="art/library-900.webp 900w, art/library-1536.webp 1536w" sizes="(max-aspect-ratio: 16/9) 190vh, 100vw" alt="Бесконечная библиотека: страницы соединены светящимися нитями в граф знаний, герой держит светящуюся страницу" loading="lazy"><svg class="gfx" data-at="0.47" data-out="0.8" viewBox="0 0 1536 864" aria-hidden="true"><path d="M722 505 C 760 420, 780 340, 800 300"/><path d="M800 300 C 860 220, 940 150, 1013 120"/><path d="M800 300 C 980 300, 1120 280, 1229 258"/><circle cx="800" cy="300" r="9"/><circle cx="1013" cy="120" r="12"/><circle cx="1229" cy="258" r="9"/></svg><div class="cite" data-at="0.37" data-out="0.8" style="left:53%;top:72%">цитата · <b>стр. 47</b></div></div>
         <div class="vign"></div>
         <div class="inner">
           <div class="etitle"><span class="no">СЕРИЯ 03</span><h2>Ответ <em>с цитатой</em>,<br>а не выдумка</h2></div>
@@ -509,8 +573,8 @@ section h2{text-wrap:balance}
         <div class="subs"><p data-who="ИНЖЕНЕР">Где в этих тысячах страниц ответ на мой вопрос?</p><p data-who="ДАМИР">Вот он. И страница, где это написано.</p><p data-who="ДАМИР">Поиск связан графом знаний. Качество выросло с 0,48 до 0,92.</p></div>
       </div>
 
-      <div class="scene" data-i="4" data-name="ФИНАЛ" data-dust="255,210,140" style="--fx:80%">
-        <div class="ashot"><img src="art/dawn-1536.webp" srcset="art/dawn-900.webp 900w, art/dawn-1536.webp 1536w" sizes="100vw" alt="Рассвет: герой на крыше смотрит на город и степь до горизонта" loading="lazy"></div>
+      <div class="scene" data-i="4" data-name="ФИНАЛ" data-dust="255,210,140" style="--fx:80%" data-pan='[[0,0.6],[0.3,0.62],[0.55,0.8],[1,0.82]]'>
+        <div class="ashot"><img src="art/dawn-1536.webp" srcset="art/dawn-900.webp 900w, art/dawn-1536.webp 1536w" sizes="(max-aspect-ratio: 16/9) 190vh, 100vw" alt="Рассвет: герой на крыше смотрит на город и степь до горизонта" loading="lazy"><div class="rays" data-at="0.05" style="left:62%;top:51%"></div></div>
         <div class="vign"></div>
         <div class="inner">
           <div class="etitle"><span class="no">СЕРИЯ 04 · ФИНАЛ</span><h2>Продолжение —<br><em>в вашей команде?</em></h2></div>
@@ -537,7 +601,7 @@ section h2{text-wrap:balance}
     <div class="wrap">
       <span class="mtag">ИНТЕРАКТИВНАЯ СЕРИЯ</span>
       <h2>Не верите субтитрам? Сломайте мой бэкенд сами</h2>
-      <p class="sub">Это упрощённая копия логики подтверждения продажи из моего проекта Qadam Business (2 место на хакатоне Digital Taraz). Справа — живой лог сервера и то, что попало в базу.</p>
+      <p class="sub">Это упрощённая копия логики подтверждения продажи из моего проекта Qadam Business (2 место на хакатоне Digital Taraz). Рядом — живой лог сервера и то, что попало в базу.</p>
       <div class="lab-grid">
         <div class="panel-c">
           <div class="seg" role="group" aria-label="Какой бэкенд">
@@ -1044,77 +1108,94 @@ def _parse_boolean(value: Any) -> bool:
   });
 
 
-  /* ===== ANIME STORY: scroll-driven episodes, fansub subtitles, slash cuts ===== */
+  /* ===== ANIME STORY v2: camera pans between speakers, scene effects, kinetic titles ===== */
   (function(){
     var root=document.getElementById('story'); if(!root) return;
     var scenes=[].slice.call(root.querySelectorAll('.scene')), E=scenes.length;
     var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var flash=document.getElementById('flash'), speed=document.getElementById('speed'), cue=document.getElementById('cue');
     var epNum=document.getElementById('epNum'), epName=document.getElementById('epName'), epBar=document.getElementById('epBar');
-    var T=0.16;                                   // share of a scene used for the cut into the next one
-    scenes.forEach(function(s){
-      s.ashot=s.querySelector('.ashot'); s.ttl=s.querySelector('.etitle'); s.acard=s.querySelector('.acard');
-      s.subs=[].slice.call(s.querySelectorAll('.subs p')).map(function(p){ return {el:p, full:p.textContent, who:p.getAttribute('data-who')||'', shown:-1}; });
-      s.first=s.getAttribute('data-i')==='0';
-    });
-    var mx=0, my=0, tmx=0, tmy=0;
-    addEventListener('pointermove',function(e){ tmx=e.clientX/innerWidth-.5; tmy=e.clientY/innerHeight-.5; },{passive:true});
+    var IW=1536, IH=864, T=0.16;
     function clamp(x){ return x<0?0:x>1?1:x; }
-    function win(p,a,b,fade){ return clamp(Math.min((p-a)/fade, (b-p)/fade)); }   // 0..1 inside [a,b] with soft edges
-    var g=0;
-    function measure(){ var r=root.getBoundingClientRect(), total=root.offsetHeight-innerHeight; g=clamp(-r.top/Math.max(1,total))*(E-1+0.9); }
-    addEventListener('scroll',measure,{passive:true}); addEventListener('resize',measure); measure();
+    function ease(x){ return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+    function win(p,a,b,f){ return clamp(Math.min((p-a)/f,(b-p)/f)); }
+    function track(keys,p){                     // keyframes [[p, value], ...] → eased value
+      if(p<=keys[0][0]) return keys[0][1];
+      for(var i=1;i<keys.length;i++){ if(p<=keys[i][0]){ var a=keys[i-1], b=keys[i], t=(p-a[0])/(b[0]-a[0]||1); return a[1]+(b[1]-a[1])*ease(t); } }
+      return keys[keys.length-1][1];
+    }
+    scenes.forEach(function(s){
+      s.shot=s.querySelector('.ashot'); s.ttl=s.querySelector('.etitle'); s.cardEl=s.querySelector('.acard');
+      s.first=s.getAttribute('data-i')==='0';
+      s.pan=JSON.parse(s.getAttribute('data-pan')||'[[0,0.5],[1,0.5]]');
+      s.fx=[].slice.call(s.querySelectorAll('[data-at]')).map(function(el){ return {el:el, at:+el.getAttribute('data-at'), out:+(el.getAttribute('data-out')||2)}; });
+      s.subs=[].slice.call(s.querySelectorAll('.subs p')).map(function(p){ return {el:p, full:p.textContent, who:p.getAttribute('data-who')||'', shown:-1}; });
+      // kinetic title: split the episode title into words
+      var h=s.ttl && s.ttl.querySelector('h2'); s.words=[];
+      if(h){ var parts=[]; [].slice.call(h.childNodes).forEach(function(n){
+          if(n.nodeType===3){ n.textContent.split(/(\s+)/).forEach(function(t){ if(t.trim()){ var sp=document.createElement('span'); sp.className='w'; sp.textContent=t; parts.push(sp); } else if(t) parts.push(document.createTextNode(t)); }); }
+          else if(n.nodeName==='BR'){ parts.push(n.cloneNode()); }
+          else { var w=document.createElement('span'); w.className='w'; w.appendChild(n.cloneNode(true)); parts.push(w); } });
+        h.textContent=''; parts.forEach(function(p){ h.appendChild(p); }); s.words=[].slice.call(h.querySelectorAll('.w')); }
+    });
+    var tmx=0, tmy=0, mx=0, my=0;
+    addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'){ tmx=e.clientX/innerWidth-.5; tmy=e.clientY/innerHeight-.5; } },{passive:true});
+    var g=0, gs=0, W=innerWidth, H=innerHeight;
+    function measure(){ W=innerWidth; H=innerHeight; var r=root.getBoundingClientRect(), total=root.offsetHeight-H; g=clamp(-r.top/Math.max(1,total))*(E-1+0.9); }
+    addEventListener('scroll',measure,{passive:true}); addEventListener('resize',measure); measure(); gs=g;
 
-    /* dust: drifting particles in the scene colour, pushed by the cursor */
-    var dc=document.getElementById('dust'), dx=dc.getContext('2d'), D=[], DW=0, DH=0, dpr=Math.min(devicePixelRatio||1,2);
+    /* dust */
+    var dc=document.getElementById('dust'), dx=dc.getContext('2d'), D=[], DW=0, DH=0, dpr=Math.min(devicePixelRatio||1,2), col=[255,190,90];
     function dsize(){ DW=dc.clientWidth; DH=dc.clientHeight; dc.width=DW*dpr; dc.height=DH*dpr; dx.setTransform(dpr,0,0,dpr,0,0);
-      D=[]; var n=Math.round(Math.min(140, DW*DH/9000)); for(var i=0;i<n;i++) D.push({x:Math.random()*DW, y:Math.random()*DH, r:Math.random()*1.8+.4, v:Math.random()*.35+.1, a:Math.random()*6.28}); }
+      D=[]; var n=Math.round(Math.min(120, DW*DH/9000)); for(var i=0;i<n;i++) D.push({x:Math.random()*DW, y:Math.random()*DH, r:Math.random()*1.8+.4, v:Math.random()*.35+.1, a:Math.random()*6.28}); }
     addEventListener('resize',dsize); dsize();
-    var col=[255,190,90];
 
     var visible=true; new IntersectionObserver(function(es){ visible=es[0].isIntersecting; }).observe(root);
-    var lastCut=-1;
     function frame(){
       requestAnimationFrame(frame); if(!visible) return;
+      gs += (g-gs)*(reduce?1:.14);                                  // smoothed scroll
       mx+=(tmx-mx)*.06; my+=(tmy-my)*.06;
-      var cur=Math.min(E-1, Math.floor(g));
+      var cur=Math.min(E-1, Math.floor(gs));
       for(var i=0;i<E;i++){
-        var s=scenes[i], p=g-i;                            // local time of scene i
-        var enter=i===0?1:clamp((g-(i-T))/T);              // slash-cut progress into scene i
-        var vis=(p>-T) && (p<1+T*0.01 || i===E-1) && !(i<E-1 && g>i+1);
+        var s=scenes[i], p=gs-i;
+        var enter=i===0?1:clamp((gs-(i-T))/T);
+        var vis=(p>-T) && !(i<E-1 && gs>i+1);
         s.classList.toggle('vis',vis); s.style.zIndex=i+1;
         if(!vis) continue;
-        if(i>0 && enter<1){ var x=(1-enter)*135; s.style.clipPath='polygon('+x+'% 0, 135% 0, 135% 100%, '+(x-35)+'% 100%)'; }
-        else s.style.clipPath='none';
+        if(i>0 && enter<1){ var xx=(1-enter)*135; s.style.clipPath='polygon('+xx+'% 0, 135% 0, 135% 100%, '+(xx-35)+'% 100%)'; } else s.style.clipPath='none';
         var lp=clamp(p);
-        var sc=reduce?1.04:1.16-0.12*lp + (1-enter)*0.08;
-        s.ashot.style.transform='translate3d('+(mx*-22).toFixed(1)+'px,'+(my*-16).toFixed(1)+'px,0) scale('+sc.toFixed(4)+') rotateY('+(mx*2.2).toFixed(2)+'deg) rotateX('+(my*-1.6).toFixed(2)+'deg)';
-        // title card
+        // camera: cover the screen, zoom out slowly, pan towards whoever is speaking
+        var base=Math.max(W/IW, H/IH), z=reduce?1.06:(1.16-.1*lp+(1-enter)*.08), sc=base*z;
+        var bw=IW*sc, bh=IH*sc, c=track(s.pan,lp), v=W/bw;
+        var fxp=v>=1?.5:clamp((c-v/2)/(1-v));
+        var x=-(bw-W)*fxp + mx*-18, y=-(bh-H)*.5 + my*-12;
+        s.shot.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+sc.toFixed(4)+')';
+        // title + kinetic words
         var to=s.first ? clamp(1-(lp-.5)/.12) : win(lp,.02,.26,.07);
-        s.ttl.style.opacity=to.toFixed(3); s.ttl.style.translate=(s.first?0:(1-to)*-40).toFixed(1)+'px 0';
-        s.ttl.style.pointerEvents=to>.5?'auto':'none';
-        // fansub subtitles, typed by scroll
+        s.ttl.style.opacity=to.toFixed(3); s.ttl.style.pointerEvents=to>.5?'auto':'none';
+        s.words.forEach(function(w,k){ var q=reduce?1:clamp(to*1.6-k*.14); w.style.opacity=q.toFixed(3);
+          w.style.transform='translateY('+((1-q)*46).toFixed(1)+'px) skewY('+((1-q)*7).toFixed(1)+'deg)'; });
+        // subtitles typed by scroll
         var a=s.first?.06:.22, b=s.first?.5:.6, n=s.subs.length, slot=(b-a)/n;
         s.subs.forEach(function(sb,k){
-          var st=a+k*slot, o=win(lp,st,st+slot,.025);
-          sb.el.style.opacity=o.toFixed(3);
-          var chars=Math.round(clamp((lp-st)/(slot*.55))*sb.full.length);
-          if(reduce) chars=sb.full.length;
-          if(chars!==sb.shown){ sb.shown=chars; sb.el.textContent=''; if(sb.who){ var w=document.createElement('span'); w.className='who'; w.textContent=sb.who; sb.el.appendChild(w); } sb.el.appendChild(document.createTextNode(sb.full.slice(0,chars))); }
+          var st=a+k*slot, o=win(lp,st,st+slot,.025); sb.el.style.opacity=o.toFixed(3);
+          var chars=reduce?sb.full.length:Math.round(clamp((lp-st)/(slot*.55))*sb.full.length);
+          if(chars!==sb.shown){ sb.shown=chars; sb.el.textContent='';
+            if(sb.who){ var w=document.createElement('span'); w.className='who'; w.textContent=sb.who; sb.el.appendChild(w); }
+            sb.el.appendChild(document.createTextNode(sb.full.slice(0,chars))); }
         });
+        // scene effects switch on at their moment
+        s.fx.forEach(function(f){ f.el.classList.toggle('on', lp>=f.at && lp<f.out); });
         // fact card
-        if(s.acard){ var co=i===E-1 ? clamp((lp-.58)/.08) : win(lp,.58,.85,.05);
-          s.acard.style.opacity=co.toFixed(3); s.acard.style.translate=((1-co)*60).toFixed(1)+'px 0'; s.acard.classList.toggle('on',co>.6); }
+        if(s.cardEl){ var co=i===E-1 ? clamp((lp-.58)/.08) : win(lp,.6,.86,.05);
+          s.cardEl.style.opacity=co.toFixed(3); s.cardEl.style.translate=((1-co)*(W<820?0:60)).toFixed(1)+'px '+((1-co)*(W<820?40:0)).toFixed(1)+'px'; s.cardEl.classList.toggle('on',co>.6); }
       }
-      // cut effects: flash + speed lines around each boundary
-      var nb=Math.round(g), d=Math.abs(g-(nb-T*.5)), f=(nb>0 && nb<E) ? clamp(1-d/(T*.55)) : 0;
+      var nb=Math.round(gs), d=Math.abs(gs-(nb-T*.5)), f=(nb>0 && nb<E) ? clamp(1-d/(T*.55)) : 0;
       flash.style.opacity=(reduce?0:f*.5).toFixed(3); speed.style.opacity=(reduce?0:f*.75).toFixed(3);
-      speed.style.transform='rotate('+(g*40).toFixed(1)+'deg) scale('+(1+f*.2).toFixed(3)+')';
-      // HUD
+      speed.style.transform='rotate('+(gs*40).toFixed(1)+'deg) scale('+(1+f*.2).toFixed(3)+')';
       var sc2=scenes[cur]; epNum.textContent='0'+cur+' / 0'+(E-1); epName.textContent=sc2.getAttribute('data-name');
-      epBar.style.width=(clamp(g-cur)*100).toFixed(1)+'%'; cue.style.opacity=clamp(1-g*4).toFixed(2);
+      epBar.style.width=(clamp(gs-cur)*100).toFixed(1)+'%'; cue.style.opacity=clamp(1-gs*4).toFixed(2);
       var dcol=sc2.getAttribute('data-dust').split(',').map(Number); col=col.map(function(c,k){ return c+(dcol[k]-c)*.05; });
-      // dust
       dx.clearRect(0,0,DW,DH); var px=(mx+.5)*DW, py=(my+.5)*DH;
       for(var j=0;j<D.length;j++){ var q=D[j]; if(!reduce){ q.y-=q.v; q.x+=Math.sin(q.a+=.01)*.3; }
         var ddx=q.x-px, ddy=q.y-py, dd=ddx*ddx+ddy*ddy; if(dd<16000){ var k2=(1-dd/16000)*2.2; q.x+=ddx/Math.sqrt(dd+1)*k2; q.y+=ddy/Math.sqrt(dd+1)*k2; }
@@ -1124,6 +1205,18 @@ def _parse_boolean(value: Any) -> bool:
       dx.globalAlpha=1;
     }
     requestAnimationFrame(frame);
+  })();
+
+  document.addEventListener('click',function(e){ var a=e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
+    var t=document.getElementById(a.getAttribute('href').slice(1)); if(t && t.classList.contains('case')){ t.classList.add('open'); var b=t.querySelector('.case-toggle'); if(b) b.textContent='Свернуть разбор'; } });
+  /* cases: collapsed on phones, open on demand */
+  (function(){
+    [].slice.call(document.querySelectorAll('#cases .case')).forEach(function(c){
+      var top=c.querySelector('.case-top'); if(!top) return;
+      var b=document.createElement('button'); b.type='button'; b.className='case-toggle btn btn-o btn-s'; b.textContent='Показать разбор и код';
+      b.addEventListener('click',function(){ var o=c.classList.toggle('open'); b.textContent=o?'Свернуть разбор':'Показать разбор и код'; });
+      top.appendChild(b);
+    });
   })();
 
 })();
