@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дамир Карабек — backend и ML-разработчик</title>
-<meta name="description" content="Дамир Карабек — Python backend- и ML-разработчик из Астаны. Аниме-история о моих проектах и интерактивная симуляция бэкенда, которую можно попробовать сломать прямо в браузере.">
+<meta name="description" content="Дамир Карабек — Python backend- и ML-разработчик из Астаны. Аниме-история о моих проектах и живой бэкенд на FastAPI, который можно попробовать сломать прямо из браузера.">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,48 +78,89 @@ h2{font-weight:800; font-size:clamp(34px,4.6vw,60px); line-height:1.02; letter-s
 .kyran .pupil{transition:transform .15s; transform:translate(var(--px,0px),var(--py,0px))}
 @media (max-width:600px){ .guide svg{flex-basis:64px; width:64px; height:64px} .say{font-size:16px} }
 
-/* LAB */
+/* LAB: live API */
+.lx-status{display:inline-flex; align-items:center; gap:10px; border:1px solid var(--line2); background:var(--surface); border-radius:999px; padding:8px 8px 8px 16px; font-size:15px; color:var(--muted); margin:0 0 20px; max-width:100%}
+.lx-status i{flex:0 0 9px; width:9px; height:9px; border-radius:50%; background:var(--dim)}
+.lx-status[data-s="online"] i{background:var(--ok); box-shadow:0 0 0 4px rgba(123,216,143,.18)}
+.lx-status[data-s="waking"] i, .lx-status[data-s="connecting"] i{background:var(--gold); animation:lxPulse 1.2s ease-in-out infinite}
+.lx-status[data-s="offline"] i{background:var(--red)}
+.lx-status span{padding-right:8px}
+.lx-status button{background:var(--raised); color:var(--text); border:1px solid var(--line2); border-radius:999px; font:600 14px var(--sans); padding:6px 14px; cursor:pointer}
+@keyframes lxPulse{50%{opacity:.35}}
+.lx-tele{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line2); border-radius:18px; overflow:hidden; margin-bottom:20px}
+.lx-tele div{background:var(--surface); padding:16px 18px}
+.lx-tele b{display:block; font-weight:800; font-size:clamp(22px,2.4vw,32px); line-height:1; letter-spacing:-.03em; white-space:nowrap; font-variant-numeric:tabular-nums; transition:color .3s}
+.lx-tele span{display:block; font-size:13.5px; color:var(--muted); margin-top:8px}
+.lx-tele .good{color:var(--ok)} .lx-tele .warn{color:var(--gold)} .lx-tele .bad{color:var(--red)}
+.lx-tabs{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin-bottom:16px; padding-bottom:2px}
+.lx-tabs::-webkit-scrollbar{display:none}
+.lx-tabs button{flex:0 0 auto; background:none; border:1px solid var(--line2); color:var(--muted); border-radius:12px; padding:10px 16px; font:600 15px var(--sans); cursor:pointer; text-align:left; line-height:1.25}
+.lx-tabs button small{display:block; font:500 12px var(--mono); color:var(--dim); margin-top:2px}
+.lx-tabs button[aria-selected="true"]{background:var(--text); color:#000; border-color:var(--text)} .lx-tabs button[aria-selected="true"] small{color:#555}
 .lab-grid{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:20px}
-.panel-c{border:1px solid var(--line2); border-radius:18px; background:var(--surface); padding:24px}
-.seg{display:inline-flex; border:1px solid var(--line2); border-radius:999px; padding:3px; margin-bottom:20px}
+.panel-c{border:1px solid var(--line2); border-radius:18px; background:var(--surface); padding:24px; transition:opacity .3s}
+.panel-c.waiting .acts button, .panel-c.waiting .lx-chips button, .panel-c.waiting .lx-q button{opacity:.45; cursor:not-allowed}
+.lx-lead{margin:0 0 16px; color:var(--muted); font-size:16px}
+.lx-lead b{color:var(--text); font-weight:600}
+.seg{display:inline-flex; border:1px solid var(--line2); border-radius:999px; padding:3px; margin-bottom:16px}
 .seg button{background:none; border:0; color:var(--muted); font:600 14.5px var(--sans); padding:9px 16px; border-radius:999px; cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--text); color:#000}
 .seg button.naive[aria-pressed="true"]{background:var(--red); color:#000}
-.voice{display:flex; gap:12px; align-items:flex-start; margin-bottom:16px}
-.voice .mic{flex:0 0 38px; height:38px; border-radius:50%; background:var(--gold); display:grid; place-items:center; color:#000; font-weight:700}
-.voice .bub{background:var(--raised); border:1px solid var(--line); border-radius:4px 14px 14px 14px; padding:10px 14px; font-size:16px}
-.voice .bub small{display:block; color:var(--dim); font-size:13px; margin-top:4px}
-.draft{border:1px dashed rgba(242,193,78,.6); border-radius:14px; padding:14px 16px; margin-bottom:18px}
-.draft h4{margin:0 0 8px; font:600 13px var(--mono); color:var(--gold)}
-.draft dl{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; margin:0; font-size:15.5px}
-.draft dt{color:var(--dim)} .draft dd{margin:0}
-.draft .key{font:13px var(--mono); color:var(--dim); margin-top:10px}
+.draft{border:1px dashed rgba(242,193,78,.6); border-radius:14px; padding:12px 16px; margin-bottom:16px}
+.draft dl{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; margin:0; font-size:15px}
+.draft dt{color:var(--dim)} .draft dd{margin:0; overflow-wrap:anywhere} .draft .mono{font:13px var(--mono)}
 .acts-cap{margin:0 0 8px; font:600 13px var(--mono); color:var(--dim); letter-spacing:.04em}
 .acts{display:grid; grid-template-columns:1fr 1fr; gap:8px}
 .acts button{background:var(--raised); color:var(--text); border:1px solid var(--line2); border-radius:12px; padding:12px; font:600 15px var(--sans); text-align:left; cursor:pointer; line-height:1.3}
-.acts button small{display:block; color:var(--dim); font-size:13px; font-weight:400; margin-top:3px}
+.acts button small{display:block; color:var(--dim); font:400 12.5px var(--mono); margin-top:4px}
 .acts button:hover:not(:disabled){border-color:var(--text)}
 .acts button.main{background:var(--gold); color:#000; border-color:var(--gold)} .acts button.main small{color:#3a3000}
 .acts button:disabled{opacity:.5; cursor:wait}
 .reset{margin-top:12px; background:none; border:0; color:var(--muted); font:14.5px var(--sans); cursor:pointer; text-decoration:underline; text-underline-offset:3px}
-.right{display:grid; gap:20px; grid-template-rows:auto 1fr}
-.db{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line2); border-radius:18px; overflow:hidden}
-.db div{background:var(--surface); padding:18px}
-.db b{display:block; font-weight:800; font-size:clamp(24px,2.6vw,36px); line-height:1; letter-spacing:-.03em; white-space:nowrap; transition:color .3s}
-.db span{display:block; font-size:14px; color:var(--muted); margin-top:8px}
-.db .bad b{color:var(--red)} .db .good b{color:var(--ok)}
-.term{background:#020202; border:1px solid var(--line2); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; min-height:300px}
-.log{flex:1; margin:0; padding:14px 18px; font:13.5px/1.7 var(--mono); color:#D6D3CA; overflow:auto; max-height:340px; list-style:none}
-.log li{white-space:pre-wrap; animation:logIn .25s both}
+.lx-pips{display:flex; gap:8px; margin:0 0 18px}
+.lx-pips i{width:34px; height:12px; border-radius:6px; background:var(--gold); transition:background .3s}
+.lx-pips i.off{background:var(--raised); box-shadow:inset 0 0 0 1px var(--line2)}
+.lx-fsm{display:flex; align-items:center; gap:0; list-style:none; margin:0 0 10px; padding:0; font:600 13px var(--mono)}
+.lx-fsm li{flex:1; text-align:center; padding:10px 6px; border:1px solid var(--line2); color:var(--dim); background:var(--raised)}
+.lx-fsm li:first-child{border-radius:10px 0 0 10px} .lx-fsm li:last-child{border-radius:0 10px 10px 0} .lx-fsm li+li{border-left:0}
+.lx-fsm li.on[data-s="closed"]{background:var(--ok); color:#000; border-color:var(--ok)}
+.lx-fsm li.on[data-s="open"]{background:var(--red); color:#000; border-color:var(--red)}
+.lx-fsm li.on[data-s="half_open"]{background:var(--gold); color:#000; border-color:var(--gold)}
+.lx-note{margin:0 0 16px; min-height:1.5em; font-size:14.5px; color:var(--muted)}
+.lx-ledger{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line2); border-radius:14px; overflow:hidden; margin-bottom:16px}
+.lx-ledger div{background:var(--raised); padding:12px 14px}
+.lx-ledger b{display:block; font-weight:800; font-size:24px; line-height:1; font-variant-numeric:tabular-nums}
+.lx-ledger span{display:block; font-size:13px; color:var(--muted); margin-top:6px}
+.lx-ledger .good b{color:var(--ok)} .lx-ledger .bad b{color:var(--red)}
+.lx-q{margin:0 0 16px} .lx-q label{display:block; font:600 13px var(--mono); color:var(--dim); margin-bottom:6px}
+.lx-q div{display:flex; gap:8px}
+.lx-q input{flex:1; min-width:0; background:#020202; color:var(--text); border:1px solid var(--line2); border-radius:10px; padding:9px 12px; font:14.5px var(--mono)}
+.lx-q input:focus{outline:2px solid var(--gold); outline-offset:1px}
+.lx-chips{display:flex; flex-wrap:wrap; gap:8px}
+.lx-chips button{background:var(--raised); color:var(--text); border:1px solid var(--line2); border-radius:999px; padding:7px 13px; font:500 13.5px var(--mono); cursor:pointer}
+.lx-chips button:hover{border-color:var(--text)}
+.lx-right{display:grid; gap:20px; grid-template-rows:1fr auto; min-width:0}
+.term{background:#020202; border:1px solid var(--line2); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; min-height:320px}
+.lx-log{flex:1; margin:0; padding:6px 0; list-style:none; overflow:auto; max-height:400px; font:13px/1.55 var(--mono); color:#D6D3CA}
+.lx-log li{padding:10px 18px; border-bottom:1px solid rgba(255,255,255,.06); animation:logIn .25s both}
+.lx-log li.hint{color:var(--dim); border:0}
+.lx-log .row{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+.lx-log .code{font-weight:700; padding:1px 7px; border-radius:6px; color:#000}
+.lx-log .c2{background:var(--ok)} .lx-log .c4{background:var(--gold)} .lx-log .c5{background:var(--red)} .lx-log .c0{background:var(--dim)}
+.lx-log .path{color:var(--text); overflow-wrap:anywhere}
+.lx-log .ms{margin-left:auto; color:var(--dim); white-space:nowrap}
+.lx-log .hd{color:#8CC8FF; margin-top:4px; overflow-wrap:anywhere}
+.lx-log .msg{color:var(--muted); margin-top:2px; overflow-wrap:anywhere}
 @keyframes logIn{from{opacity:0; transform:translateY(4px)}}
-.log .t{color:#8A877F} .log .ok{color:var(--ok)} .log .warn{color:var(--gold)} .log .err{color:var(--red)} .log .sql{color:#8CC8FF}
-.verdict{margin-top:20px; padding:16px 20px; border-radius:14px; font-size:17px; border:1px solid var(--line2); background:var(--surface)}
+.lx-curl{background:#020202; border:1px solid var(--line2); border-radius:18px; overflow:hidden}
+.lx-curl .win-bar button{margin-left:auto; background:var(--raised); color:var(--text); border:1px solid var(--line2); border-radius:8px; font:600 13px var(--sans); padding:5px 12px; cursor:pointer}
+.lx-curl pre{max-height:180px; font-size:12.5px; white-space:pre-wrap; overflow-wrap:anywhere}
+.verdict{margin-top:20px; padding:16px 20px; border-radius:14px; font-size:16.5px; border:1px solid var(--line2); background:var(--surface)}
 .verdict.good{border-color:rgba(123,216,143,.55)} .verdict.bad{border-color:rgba(255,122,110,.6)}
 .verdict b{font-weight:700}
 .lab-foot{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
-@media (max-width:900px){ .lab-grid{grid-template-columns:1fr} }
-@media (max-width:420px){ .acts{grid-template-columns:1fr} .db div{padding:14px} }
-
+@media (max-width:900px){ .lab-grid{grid-template-columns:1fr} .lx-tele{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:420px){ .acts{grid-template-columns:1fr} .lx-tele div{padding:12px 14px} .panel-c{padding:18px} .lx-fsm{font-size:11.5px} }
 /* window chrome (code, terminal, screenshots) */
 .win{background:#060607; border:1px solid var(--line); border-radius:14px; overflow:hidden}
 .win-bar{display:flex; align-items:center; gap:8px; padding:11px 14px; border-bottom:1px solid var(--line); background:#111113}
@@ -369,10 +410,11 @@ main > section:not(.anime) > .wrap{position:relative}
 .mtag{display:inline-block; font:800 13px var(--sans); letter-spacing:.14em; color:#000; background:var(--ink); padding:6px 13px; transform:skewX(-10deg); box-shadow:4px 4px 0 var(--gold); margin-bottom:20px}
 section h2{text-wrap:balance}
 /* panels: thick ink border + offset ghost panel */
-.panel-c, .db, .term, .verdict, .case, .cta-box, .dframe, dialog.rec, .credits{
+.panel-c, .db, .lx-tele, .term, .lx-curl, .verdict, .case, .cta-box, .dframe, dialog.rec, .credits{
   border:2px solid var(--ink)!important; border-radius:3px!important; background-color:var(--paper);
   box-shadow:9px 9px 0 -2px #060606, 9px 9px 0 0 var(--ink)!important}
 .db{gap:2px; background:var(--ink)!important} .db div{background:var(--paper)}
+.lx-tele{gap:2px; background:var(--ink)!important} .lx-tele div{background:var(--paper)}
 .case{margin-bottom:40px} .case-top{border-bottom:2px solid var(--ink)}
 .tabs{border-bottom:2px solid var(--ink)} .tabs button[aria-selected="true"]{border-bottom:4px solid var(--gold)}
 .node{border-radius:2px; border:2px solid rgba(243,241,234,.55)} .node.ai{border-color:var(--gold)} .node.db{border-color:#8CC8FF}
@@ -389,6 +431,8 @@ section h2{text-wrap:balance}
 .acts button.main{box-shadow:3px 3px 0 var(--ink)}
 .seg{border-radius:3px; border:2px solid var(--ink)} .seg button{border-radius:2px}
 .draft{border-radius:2px; border-width:2px}
+.lx-tabs button{border-radius:3px; border:2px solid rgba(243,241,234,.6)} .lx-tabs button[aria-selected="true"]{border-color:var(--ink); box-shadow:3px 3px 0 var(--gold)}
+.lx-status, .lx-chips button{border-radius:3px; border-width:2px} .lx-ledger, .lx-fsm li, .lx-q input{border-radius:2px!important}
 /* story card as a manga panel */
 .acard{background:#0A0A0A!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; border:2px solid var(--ink)!important; border-radius:3px!important;
   box-shadow:9px 9px 0 var(--gold)!important}
@@ -491,15 +535,6 @@ section h2{text-wrap:balance}
   .vign{background:linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.2) 38%, rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 16%)}
   .cue{right:16px}
 }
-/* lab on phones: counters sit right above the buttons and stay in view */
-@media (max-width:900px){
-  .lab-grid{display:flex; flex-direction:column; gap:12px}
-  .lab-grid .panel-c, .lab-grid .right{display:contents}
-  .lab-grid .seg{order:1; align-self:flex-start; margin:0} .lab-grid .voice{order:2; margin:0} .lab-grid .draft{order:3; margin:0}
-  .lab-grid .db{order:4; position:sticky; top:72px; z-index:6} .lab-grid .acts-cap{order:5; margin:4px 0 0} .lab-grid .seg-cap{order:1; margin:0} .lab-grid .acts{order:5} .lab-grid .reset{order:6; align-self:flex-start; margin:0}
-  .lab-grid .term{order:7; min-height:0} .lab-grid .log{max-height:230px}
-  .lab-grid .db div{padding:12px} .lab-grid .db b{font-size:22px} .lab-grid .db span{font-size:12.5px; margin-top:4px}
-}
 /* cases collapse on phones */
 .case-toggle{display:none}
 @media (max-width:820px){
@@ -560,7 +595,7 @@ section h2{text-wrap:balance}
             <span class="no">ОТКРЫТ К РАБОТЕ</span>
             <h1>Дамир<br>Карабек</h1>
             <p class="role">Python backend- и ML-разработчик · <b>Астана</b></p>
-            <div class="btns"><a class="btn btn-w" href="#lab">Сломать бэкенд в симуляции</a><a class="btn btn-o" href="Karabek_Damir_Resume_RU.pdf" download>Резюме PDF</a></div>
+            <div class="btns"><a class="btn btn-w" href="#lab">Сломать живой бэкенд</a><a class="btn btn-o" href="Karabek_Damir_Resume_RU.pdf" download>Резюме PDF</a></div>
           </div>
         </div>
         <div class="subs"><p data-who="ДАМИР">Сәлем. Я Дамир, пишу бэкенд и ML.</p><p data-who="ДАМИР">Это не резюме. Это сериал о том, что я построил. Листай.</p></div>
@@ -576,7 +611,7 @@ section h2{text-wrap:balance}
             <h3>Qadam Business</h3>
             <p>Голосовой учёт продаж и долгов для продавцов рынков. Я был капитаном команды и backend-лидом.</p>
             <div class="afacts"><div><b>2-е</b><span>место из всех команд</span></div><div><b>0</b><span>дублей при двойном нажатии</span></div><div><b>₸</b><span>суммы до тиына</span></div></div>
-            <div class="btns"><a class="btn btn-w btn-s" href="#lab">Симуляция в браузере</a><a class="btn btn-o btn-s" href="https://qadamx-taraz.pages.dev">Демо ↗</a><a class="btn btn-o btn-s" href="#qadam">Код</a></div>
+            <div class="btns"><a class="btn btn-w btn-s" href="#lab">Живой API в браузере</a><a class="btn btn-o btn-s" href="https://qadamx-taraz.pages.dev">Демо ↗</a><a class="btn btn-o btn-s" href="#qadam">Код</a></div>
           </aside>
         </div>
         <div class="subs"><p data-who="АПА">Айгуль опять взяла в долг… а где моя тетрадка?</p><p data-who="ДАМИР">Апа, просто скажите это телефону.</p><p data-who="ДАМИР">Нейросеть запишет черновик, а сумму до тиына проверит сервер.</p></div>
@@ -638,49 +673,97 @@ section h2{text-wrap:balance}
   </section>
 
   <!-- 1. LAB -->
-  <section id="lab">
+  <section id="lab" data-api="https://break-my-backend.onrender.com">
     <div class="wrap">
-      <span class="mtag">СИМУЛЯЦИЯ В БРАУЗЕРЕ</span>
-      <h2>Не верите субтитрам? Попробуйте сломать симуляцию моего бэкенда</h2>
-      <p class="sub">Это интерактивная симуляция, она целиком работает в вашем браузере. Запросы никуда не отправляются: «база» и «лог сервера» живут только на этой странице. Симуляция повторяет логику подтверждения продажи из моего проекта Qadam Business (2 место на хакатоне Digital Taraz). Настоящий бэкенд проверяют <a href="https://github.com/foxfordkz-cyber/qadamx-taraz/blob/main/apps/api/tests/test_ledger.py">тесты на GitHub</a>.</p>
+      <span class="mtag">ЖИВОЙ API</span>
+      <h2>Сломайте мой бэкенд. Он настоящий</h2>
+      <p class="sub">Каждая кнопка отправляет настоящий HTTP-запрос в мой сервис на FastAPI. Справа видно код ответа, заголовки и задержку, а под ними есть команда curl, чтобы атаковать сервер из своего терминала. Код и тесты лежат <a href="https://github.com/foxfordkz-cyber/break-my-backend">на GitHub</a>.</p>
+
+      <div class="lx-status" id="lxStatus" data-s="connecting" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="lxStatusText">Подключаюсь к серверу…</span><button type="button" id="lxRetry" hidden>Повторить</button></div>
+
+      <div class="lx-tele" aria-label="Живая телеметрия сервера, обновляется каждую секунду">
+        <div><b id="tReq">—</b><span>запросов принял сервер</span></div>
+        <div><b id="tErr">—</b><span>ошибок 5xx за минуту</span></div>
+        <div><b id="tP95">—</b><span>P95 задержки за минуту</span></div>
+        <div><b id="tCirc">—</b><span>ваш circuit breaker</span></div>
+      </div>
+
+      <div class="lx-tabs" role="tablist" aria-label="Сценарии атаки">
+        <button type="button" role="tab" id="lxt-rate" aria-controls="lxp-rate" aria-selected="true" data-tab="rate">Лимит запросов<small>429</small></button>
+        <button type="button" role="tab" id="lxt-breaker" aria-controls="lxp-breaker" aria-selected="false" tabindex="-1" data-tab="breaker">Сбой апстрима<small>502 · 503 · 504</small></button>
+        <button type="button" role="tab" id="lxt-pay" aria-controls="lxp-pay" aria-selected="false" tabindex="-1" data-tab="pay">Двойная оплата<small>201 · 409</small></button>
+        <button type="button" role="tab" id="lxt-query" aria-controls="lxp-query" aria-selected="false" tabindex="-1" data-tab="query">Инъекции<small>400 · 415 · 422</small></button>
+      </div>
+
       <div class="lab-grid">
-        <div class="panel-c">
-          <p class="acts-cap seg-cap" id="segCap">Режим симуляции</p>
-          <div class="seg" role="group" aria-labelledby="segCap">
-            <button type="button" id="mSafe" aria-pressed="true" aria-label="Симуляция: мой бэкенд">Мой бэкенд</button>
-            <button type="button" id="mNaive" class="naive" aria-pressed="false" aria-label="Симуляция: наивный бэкенд">Наивный бэкенд</button>
+        <div class="panel-c waiting" id="lxPanel">
+          <div role="tabpanel" id="lxp-rate" aria-labelledby="lxt-rate">
+            <p class="lx-lead">У вас корзина на <b>5 токенов</b>, она пополняется на 1 токен каждые 2 секунды. Шестой запрос подряд получит <b>429</b> и заголовок Retry-After.</p>
+            <div class="lx-pips" id="pips" role="img" aria-label="Токенов в корзине: 5 из 5"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="acts">
+              <button type="button" class="main" data-run="rate1">Один запрос<small>POST /chaos/rate-limit</small></button>
+              <button type="button" data-run="rate8">Залп из 8<small>без пауз</small></button>
+            </div>
           </div>
-          <div class="voice"><div class="mic" aria-hidden="true">●</div><div class="bub">«Айгуль взяла товар на 5 000, отдаст в пятницу»<small>продавец надиктовал на рынке</small></div></div>
-          <div class="draft">
-            <h4>ПРИМЕР ЧЕРНОВИКА ОТ ИИ, ЕЩЁ НЕ В БАЗЕ</h4>
-            <dl><dt>Клиент</dt><dd>Айгуль</dd><dt>Сумма</dt><dd>5 000 ₸</dd><dt>В долг</dt><dd>5 000 ₸, до пятницы</dd></dl>
-            <div class="key">Idempotency-Key: <span id="labKey">—</span></div>
+
+          <div role="tabpanel" id="lxp-breaker" aria-labelledby="lxt-breaker" hidden>
+            <p class="lx-lead">Апстрим за моим сервисом ненадёжен. После <b>3 ошибок подряд</b> breaker размыкается и 10 секунд сразу отвечает <b>503</b>, не нагружая апстрим. Потом он пропускает одну пробу.</p>
+            <ol class="lx-fsm" aria-label="Состояние circuit breaker"><li data-s="closed">CLOSED</li><li data-s="open">OPEN</li><li data-s="half_open">HALF_OPEN</li></ol>
+            <p class="lx-note" id="fsmNote" aria-live="polite"></p>
+            <div class="acts">
+              <button type="button" class="main" data-run="upBurst">Сломать 3 раза<small>и разомкнуть breaker</small></button>
+              <button type="button" data-run="upOk">Здоровый апстрим<small>failure_rate: 0</small></button>
+              <button type="button" data-run="upFail">Сломанный апстрим<small>failure_rate: 1 → 502</small></button>
+              <button type="button" data-run="upSlow">Медленный апстрим<small>latency 1,5 с → 504</small></button>
+            </div>
           </div>
-          <p class="acts-cap" id="actsCap">Сценарии симуляции</p>
-          <div class="acts" role="group" aria-labelledby="actsCap">
-            <button type="button" class="main" data-act="once">Подтвердить<small>симуляция обычного нажатия</small></button>
-            <button type="button" data-act="spam">Нажать 5 раз подряд<small>симуляция: нервный продавец</small></button>
-            <button type="button" data-act="flaky">Оборвать сеть<small>симуляция: ответ потерялся, приложение повторяет</small></button>
-            <button type="button" data-act="tamper">Подменить сумму<small>симуляция: тот же ключ, но 50 000 ₸</small></button>
+
+          <div role="tabpanel" id="lxp-pay" aria-labelledby="lxt-pay" hidden>
+            <div class="seg" role="group" aria-label="Версия кода оплаты">
+              <button type="button" data-guard="on" aria-pressed="true">С защитой</button>
+              <button type="button" class="naive" data-guard="off" aria-pressed="false">Наивный код</button>
+            </div>
+            <p class="lx-lead" id="payLead">Айгуль платит 5 000 ₸, продавец нервно жмёт кнопку. Один <b>Idempotency-Key</b> и блокировка на ключ дают одно списание, сколько бы запросов ни пришло.</p>
+            <div class="draft"><dl><dt>Сумма</dt><dd>5 000 ₸</dd><dt>Ключ</dt><dd class="mono" id="payKey">—</dd></dl></div>
+            <div class="lx-ledger" aria-live="polite"><div id="lChargesBox"><b id="lCharges">0</b><span>списаний в базе</span></div><div id="lTotalBox"><b id="lTotal">0 ₸</b><span>списано всего</span></div></div>
+            <div class="acts">
+              <button type="button" class="main" data-run="pay5">5 кликов разом<small>один ключ, параллельно</small></button>
+              <button type="button" data-run="pay1">Оплатить<small>POST /chaos/pay</small></button>
+              <button type="button" data-run="payRetry">Повтор после обрыва<small>тот же ключ ещё раз</small></button>
+              <button type="button" data-run="payTamper">Подменить сумму<small>тот же ключ, 50 000 ₸</small></button>
+            </div>
+            <button type="button" class="reset" data-run="payNew">Новый ключ и пустая база</button>
           </div>
-          <button type="button" class="reset" id="labReset">Перезапустить симуляцию с новым черновиком</button>
+
+          <div role="tabpanel" id="lxp-query" aria-labelledby="lxt-query" hidden>
+            <p class="lx-lead">Поиск по каталогу в SQLite. Значения передаются только как параметры, поле сортировки проверяется по списку, а модель Pydantic строгая: лишнее поле или число строкой дают <b>422</b>.</p>
+            <form class="lx-q" id="qForm"><label for="qInput">Строка поиска (поле q)</label><div><input id="qInput" value="чай" maxlength="200" autocomplete="off" spellcheck="false"><button type="submit" class="btn btn-w btn-s">Искать</button></div></form>
+            <p class="acts-cap">Готовые атаки</p>
+            <div class="lx-chips">
+              <button type="button" data-q="sqli">' OR 1=1 --</button>
+              <button type="button" data-q="union">UNION SELECT</button>
+              <button type="button" data-q="sort">DROP в сортировке</button>
+              <button type="button" data-q="type">limit строкой</button>
+              <button type="button" data-q="extra">лишнее поле</button>
+              <button type="button" data-q="broken">битый JSON</button>
+              <button type="button" data-q="plain">не JSON</button>
+            </div>
+          </div>
         </div>
 
-        <div class="right">
-          <div class="db" aria-live="polite" aria-label="Симулированная база данных">
-            <div id="dbSales"><b id="vSales">0</b><span>продаж в базе симуляции</span></div>
-            <div id="dbDebt"><b id="vDebt">0 ₸</b><span>долг Айгуль в симуляции</span></div>
-            <div><b id="vReq">0</b><span>запросов в симуляции</span></div>
-          </div>
+        <div class="lx-right">
           <div class="term">
-            <div class="win-bar"><i></i><i></i><i></i><span id="termTitle">симуляция server.log: мой бэкенд</span></div>
-            <ol class="log" id="log" aria-live="polite" aria-label="Лог симуляции"></ol>
+            <div class="win-bar"><i></i><i></i><i></i><span>ответы сервера</span></div>
+            <ol class="lx-log" id="lxLog" aria-live="polite" aria-label="Ответы сервера"><li class="hint">Нажмите кнопку слева: здесь появятся код ответа, заголовки и задержка.</li></ol>
+          </div>
+          <div class="lx-curl">
+            <div class="win-bar"><i></i><i></i><i></i><span>то же самое из терминала</span><button type="button" id="copyCurl">Копировать</button></div>
+            <pre><code id="curlCode"></code></pre>
           </div>
         </div>
       </div>
-      <div class="verdict" id="verdict">Нажмите любую кнопку слева, и справа появится лог симуляции.</div>
-      <div class="lab-foot"><a class="btn btn-w btn-s" href="https://github.com/foxfordkz-cyber/qadamx-taraz/blob/main/apps/api/tests/test_ledger.py">Настоящие тесты бэкенда ↗</a><a class="btn btn-o btn-s" href="#qadam">Настоящий код этой логики</a><a class="btn btn-o btn-s" href="https://qadamx-taraz.pages.dev">Открыть Qadam Business ↗</a><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/qadamx-taraz">Репозиторий ↗</a></div>
-
+      <div class="verdict" id="verdict" hidden></div>
+      <div class="lab-foot"><a class="btn btn-w btn-s" href="https://github.com/foxfordkz-cyber/break-my-backend">Код и тесты API ↗</a><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/break-my-backend/blob/main/docs/API.md">Контракт API ↗</a><a class="btn btn-o btn-s" id="docsLink" href="https://break-my-backend.onrender.com/docs">Swagger ↗</a><a class="btn btn-o btn-s" href="#qadam">Где эта логика в Qadam</a></div>
     </div>
   </section>
 
@@ -1030,7 +1113,7 @@ def _parse_boolean(value: Any) -> bool:
       <div><small>СЕЙЧАС</small><b>Разработчик в сети школ</b></div>
     </div>
     <ol>
-      <li><div><b>Qadam Business</b> <span>· 2 место Digital Taraz, backend-лид</span></div><a href="#lab" data-close>Симуляция бэкенда</a></li>
+      <li><div><b>Qadam Business</b> <span>· 2 место Digital Taraz, backend-лид</span></div><a href="#lab" data-close>Сломать живой бэкенд</a></li>
       <li><div><b>Saq Bol</b> <span>· антифрод по кейсу Bank CenterCredit</span></div><a href="#saqbol" data-close>Как устроено</a></li>
       <li><div><b>Graph-RAG</b> <span>· диплом, MRR@5 0,48 → 0,92</span></div><a href="#rag" data-close>Цифры</a></li>
     </ol>
@@ -1062,87 +1145,264 @@ def _parse_boolean(value: Any) -> bool:
   function cta(){ mcta.classList.toggle('show', heroEl.getBoundingClientRect().bottom<0 && contact.getBoundingClientRect().top>innerHeight*.5); }
   addEventListener('scroll',cta,{passive:true}); cta();
 
-  /* LAB: simulation of Qadam's confirm logic (idempotency key + row lock + one-time draft) */
+  /* LAB: live chaos API (break-my-backend). Every action is a real HTTP request. */
   (function(){
-    var log=document.getElementById('log'); if(!log) return;
-    var vSales=document.getElementById('vSales'), vDebt=document.getElementById('vDebt'), vReq=document.getElementById('vReq');
-    var dbSales=document.getElementById('dbSales'), dbDebt=document.getElementById('dbDebt');
-    var verdict=document.getElementById('verdict'), keyEl=document.getElementById('labKey'), title=document.getElementById('termTitle');
-    var btns=[].slice.call(document.querySelectorAll('.acts button')), mSafe=document.getElementById('mSafe'), mNaive=document.getElementById('mNaive');
-    var S, mode='safe', busy=false, t0=performance.now();
-    function fmt(n){ return n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₸'; }
-    function newKey(){ return 'sale-'+Math.random().toString(16).slice(2,8); }
-    function reset(clear){
-      S={ops:[], idem:{}, draftUsed:false, key:newKey(), req:0, locked:Promise.resolve()};
-      keyEl.textContent=S.key; if(clear!==false){ log.innerHTML=''; verdict.className='verdict'; verdict.textContent='Нажмите любую кнопку слева, и справа появится лог симуляции.'; }
-      render();
+    var root=document.getElementById('lab'); if(!root || !document.getElementById('lxLog')) return;
+    var API=(root.dataset.api||'').replace(/\/+$/,'');
+    try{ var o=new URLSearchParams(location.search).get('lab_api'); if(o && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) API=o; }catch(e){}
+    var $=function(id){ return document.getElementById(id); };
+    var logEl=$('lxLog'), panel=$('lxPanel'), statusEl=$('lxStatus'), statusText=$('lxStatusText'), retryBtn=$('lxRetry');
+    var curlEl=$('curlCode'), verdict=$('verdict');
+    var SESSION=(window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'tab-'+Math.random().toString(16).slice(2)+Date.now().toString(16);
+    var online=false, busy=false, inView=false, es=null, guard='on', payKey='';
+    if($('docsLink') && API) $('docsLink').href=API+'/docs';
+
+    function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function kzt(n){ return Number(n||0).toLocaleString('ru-RU').replace(/\s/g,' ')+' ₸'; }
+    function uuid(){ return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'k'+Math.random().toString(16).slice(2)+Date.now().toString(16); }
+    function plural(n,a,b,c){ var m=n%10, h=n%100; return n+' '+(m===1&&h!==11? a : (m>=2&&m<=4&&(h<12||h>14))? b : c); }
+    function sq(s){ return "'"+String(s).replace(/'/g,"'\\''")+"'"; }
+
+    /* ---- connection: wake the free dyno ---- */
+    function setStatus(s, text){ statusEl.dataset.s=s; statusText.textContent=text; retryBtn.hidden=(s!=='offline'); panel.classList.toggle('waiting', s!=='online'); }
+    function ping(ms){
+      var ctl=new AbortController(), t=setTimeout(function(){ ctl.abort(); }, ms), t0=performance.now();
+      return fetch(API+'/healthz',{signal:ctl.signal, cache:'no-store'}).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error(r.status); return Math.round(performance.now()-t0); });
     }
-    function ts(){ var ms=Math.round(performance.now()-t0); return ('00000'+ms).slice(-6); }
-    function line(cls,txt){ var li=document.createElement('li'); li.innerHTML='<span class="t">'+ts()+'</span>  <span class="'+cls+'">'+txt+'</span>'; log.appendChild(li); log.scrollTop=log.scrollHeight; }
-    function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
-    function debt(){ return S.ops.reduce(function(a,o){ return a+o.amount; },0); }
-    function render(){
-      var n=S.ops.length, d=debt();
-      vSales.textContent=n; vDebt.textContent=fmt(d); vReq.textContent=S.req;
-      dbSales.className=n>1?'bad':(n===1?'good':''); dbDebt.className=d>5000?'bad':(d===5000?'good':'');
-    }
-    function setVerdict(){
-      var n=S.ops.length, d=debt();
-      if(n===0){ verdict.className='verdict'; verdict.textContent='Итог симуляции: в базе пока ни одной продажи.'; return; }
-      if(n===1 && d===5000){ verdict.className='verdict good'; verdict.innerHTML='<b>Итог симуляции: одна продажа, долг 5 000 ₸.</b> Сколько бы раз ни пришёл запрос, деньги сходятся.'; return; }
-      verdict.className='verdict bad';
-      verdict.innerHTML='<b>Итог симуляции: '+n+' продаж'+(n<5?'и':'')+' вместо одной, долг '+fmt(d)+' вместо 5 000 ₸.</b> Айгуль должна больше, чем взяла. Так ведут себя бэкенды без ключа идемпотентности.';
-    }
-    async function handle(amount, tag){
-      S.req++; render();
-      var hash=String(amount);
-      line('t','POST /api/v1/operations  key='+S.key+'  amount='+amount+(tag?'  '+tag:''));
-      if(mode==='naive'){
-        await wait(260);
-        S.ops.push({amount:amount}); render();
-        line('ok','201 Created  → INSERT operation #'+S.ops.length+' ('+fmt(amount)+')');
-        return 201;
+    function connect(){
+      if(!API){ setStatus('offline','Адрес API ещё не настроен.'); return; }
+      var started=Date.now(), tick=null;
+      setStatus('connecting','Подключаюсь к серверу…');
+      function attempt(){
+        ping(5000).then(function(ms){
+          clearInterval(tick); online=true;
+          setStatus('online','Сервер онлайн, ответил за '+ms+' мс. Можно ломать.');
+          if(inView) openStream();
+        }).catch(function(){
+          var waited=Math.round((Date.now()-started)/1000);
+          if(waited>=90){ clearInterval(tick); setStatus('offline','Сервер не ответил за 90 секунд. Команды curl ниже сработают, когда он проснётся.'); return; }
+          setTimeout(attempt, 2500);
+        });
       }
-      // safe: serialize on the business row
-      var release, prev=S.locked; S.locked=new Promise(function(r){ release=r; });
-      line('sql','   SELECT … FROM business WHERE id=… FOR UPDATE'+(S.waiting++>0?'   (ждёт блокировку)':''));
-      await prev;
+      tick=setInterval(function(){
+        if(online) return;
+        var s=Math.round((Date.now()-started)/1000);
+        if(s>=3 && s<90) setStatus('waking','Бужу бесплатный сервер: без посетителей он засыпает. Обычно это 30–60 секунд, прошло '+s+' с.');
+      },1000);
+      attempt();
+    }
+    retryBtn.addEventListener('click',function(){ connect(); });
+
+    /* ---- live telemetry over SSE, only while the lab is on screen ---- */
+    function openStream(){
+      if(es || !online || !window.EventSource) return;
+      es=new EventSource(API+'/chaos/metrics/stream?session='+encodeURIComponent(SESSION));
+      es.addEventListener('metrics',function(e){ try{ tele(JSON.parse(e.data)); }catch(err){} });
+      es.onerror=function(){ /* EventSource reconnects by itself */ };
+    }
+    function closeStream(){ if(es){ es.close(); es=null; } }
+    function tele(m){
+      $('tReq').textContent=Number(m.requests_total).toLocaleString('ru-RU');
+      var e=m.status_counts? m.status_counts['5xx'] : 0, tErr=$('tErr');
+      tErr.textContent=Math.round((m.error_rate||0)*100)+'% · '+e; tErr.className=e? 'bad':'good';
+      $('tP95').textContent=m.p95_ms==null? '—' : (m.p95_ms>=1000? (m.p95_ms/1000).toFixed(1).replace('.',',')+' с' : Math.round(m.p95_ms)+' мс');
+      if(m.circuit) circuit(m.circuit);
+    }
+    function circuit(c){
+      var names={closed:'CLOSED',open:'OPEN',half_open:'HALF_OPEN'}, cls={closed:'good',open:'bad',half_open:'warn'};
+      var t=$('tCirc'); t.textContent=names[c.state]||c.state; t.className=cls[c.state]||'';
+      [].forEach.call(document.querySelectorAll('.lx-fsm li'),function(li){ li.classList.toggle('on', li.dataset.s===c.state); });
+      var note=$('fsmNote');
+      if(c.state==='open') note.textContent='Разомкнут: запросы получают 503 без вызова апстрима. Проба через '+c.retry_after_s+' с.';
+      else if(c.state==='half_open') note.textContent='Полуоткрыт: следующий запрос станет пробой. Успех замкнёт цепь, ошибка снова разомкнёт.';
+      else note.textContent='Замкнут. Ошибок подряд: '+(c.consecutive_failures||0)+' из 3.';
+    }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es2){ es2.forEach(function(x){ inView=x.isIntersecting; if(inView) openStream(); else closeStream(); }); },{rootMargin:'200px'}).observe(root);
+    } else { inView=true; }
+
+    /* ---- one real request ---- */
+    var SHOW=['retry-after','x-ratelimit-remaining','x-ratelimit-scope','x-circuit-state','idempotency-replayed'];
+    function call(method, path, opt){
+      opt=opt||{};
+      var headers={'X-Chaos-Session':SESSION}, body=opt.raw;
+      if(opt.json!==undefined){ body=JSON.stringify(opt.json); headers['Content-Type']='application/json'; }
+      if(opt.type) headers['Content-Type']=opt.type;
+      for(var k in (opt.headers||{})) headers[k]=opt.headers[k];
+      var t0=performance.now();
+      return fetch(API+path,{method:method, headers:headers, body:body, cache:'no-store'}).then(function(r){
+        var ms=Math.round(performance.now()-t0);
+        return r.text().then(function(txt){
+          var data=null; try{ data=JSON.parse(txt); }catch(e){}
+          var res={status:r.status, ms:ms, server:r.headers.get('x-response-time-ms'), h:{}, data:data, method:method, path:path};
+          SHOW.forEach(function(n){ var v=r.headers.get(n); if(v!==null) res.h[n]=v; });
+          return res;
+        });
+      }).catch(function(){
+        return {status:0, ms:Math.round(performance.now()-t0), h:{}, data:{detail:'Запрос не дошёл до сервера. Возможно, он снова уснул.'}, method:method, path:path};
+      });
+    }
+    var HN={'retry-after':'Retry-After','x-ratelimit-remaining':'X-RateLimit-Remaining','x-ratelimit-scope':'X-RateLimit-Scope','x-circuit-state':'X-Circuit-State','idempotency-replayed':'Idempotency-Replayed'};
+    function show(res, extra){
+      var first=logEl.querySelector('.hint'); if(first) first.remove();
+      var c=res.status? 'c'+String(res.status)[0] : 'c0';
+      var hd=Object.keys(res.h).map(function(k){ return HN[k]+': '+res.h[k]; }).join(' · ');
+      var msg=extra || (res.data && (res.data.detail || res.data.title)) || '';
+      var li=document.createElement('li');
+      li.innerHTML='<div class="row"><span class="code '+c+'">'+(res.status||'ERR')+'</span><span class="path">'+esc(res.method+' '+res.path)+'</span><span class="ms">'+res.ms+' мс'+(res.server? ' · сервер '+esc(res.server)+' мс':'')+'</span></div>'+
+        (hd? '<div class="hd">'+esc(hd)+'</div>':'')+(msg? '<div class="msg">'+esc(msg)+'</div>':'');
+      logEl.insertBefore(li, logEl.firstChild);
+      while(logEl.children.length>40) logEl.removeChild(logEl.lastChild);
+      if(res.status===0){ online=false; connect(); }
+      return res;
+    }
+    function say(cls, html){ verdict.hidden=false; verdict.className='verdict'+(cls? ' '+cls:''); verdict.innerHTML=html; }
+    function curl(text){ curlEl.textContent=text; }
+
+    /* ---- 1. rate limit ---- */
+    function pips(n){ var ps=document.querySelectorAll('#pips i'); [].forEach.call(ps,function(p,i){ p.classList.toggle('off', i>=n); }); $('pips').setAttribute('aria-label','Токенов в корзине: '+n+' из 5'); }
+    async function rate(n){
+      var codes=[];
+      for(var i=0;i<n;i++){
+        var r=show(await call('POST','/chaos/rate-limit'));
+        codes.push(r.status);
+        if(r.h['x-ratelimit-remaining']!==undefined) pips(+r.h['x-ratelimit-remaining']);
+      }
+      var blocked=codes.filter(function(c){ return c===429; }).length;
+      if(blocked) say('good','<b>Прошло: '+(n-blocked)+'. Получили 429: '+blocked+'.</b> Сервер сам сказал, когда приходить: смотрите Retry-After.');
+      else say('','<b>'+(n===1? 'Запрос прошёл.' : 'Все '+n+' прошли.')+'</b> Токены ещё есть, нажмите «Залп из 8».');
+      curl('for i in $(seq 1 8); do\n  curl -s -o /dev/null -w "%{http_code} " -X POST '+API+'/chaos/rate-limit\ndone; echo\n\ncurl -si -X POST '+API+'/chaos/rate-limit | grep -iE "^HTTP|retry-after|x-ratelimit"');
+    }
+
+    /* ---- 2. circuit breaker ---- */
+    async function up(knobs, times){
+      var last;
+      for(var i=0;i<(times||1);i++){
+        last=show(await call('POST','/chaos/upstream',{json:knobs}));
+        if(last.data && last.data.circuit) circuit(last.data.circuit);
+      }
+      var st=last.h['x-circuit-state'];
+      if(last.status===503) say('good','<b>Breaker разомкнут: 503 за '+last.ms+' мс, апстрим даже не вызывался.</b> Так сбой одного сервиса не тянет за собой остальные.');
+      else if(st==='open') say('good','<b>Третья ошибка подряд разомкнула breaker.</b> Следующие 10 секунд сервер будет сразу отвечать 503.');
+      else if(last.status===200) say('good','<b>Апстрим ответил, цепь замкнута.</b>');
+      else say('','<b>'+last.status+': апстрим подвёл.</b> Ещё пара таких, и breaker разомкнётся.');
+      curl("# три ошибки подряд, затем быстрый 503\nfor i in 1 2 3 4; do\n  curl -s -o /dev/null -w \"%{http_code} \" -X POST "+API+"/chaos/upstream \\\n    -H 'Content-Type: application/json' -d '"+JSON.stringify(knobs)+"'\ndone; echo\ncurl -s "+API+"/chaos/upstream/state");
+    }
+
+    /* ---- 3. idempotency ---- */
+    var BODY={amount_kzt:5000, customer:'Aigul', note:'pay on Friday'};
+    function newKey(){ payKey=uuid(); $('payKey').textContent=payKey; }
+    function ledger(l){
+      if(!l) return;
+      $('lCharges').textContent=l.charges; $('lTotal').textContent=kzt(l.total_kzt);
+      $('lChargesBox').className=l.charges>1? 'bad' : (l.charges===1? 'good':'');
+      $('lTotalBox').className=l.total_kzt>5000? 'bad' : (l.total_kzt===5000? 'good':'');
+    }
+    function payCall(body){ return call('POST','/chaos/pay'+(guard==='off'? '?guard=off':''),{json:body, headers:{'Idempotency-Key':payKey}}); }
+    function payNote(r){ var rep=r.h['idempotency-replayed']; return r.status===201? (rep==='true'? 'повтор: отдан сохранённый ответ, нового списания нет' : 'списано '+kzt(r.data && r.data.payment && r.data.payment.amount_kzt)) : null; }
+    async function pay(kind){
+      var res=[];
+      if(kind==='pay5'){
+        var ps=[]; for(var i=0;i<5;i++) ps.push(payCall(BODY));
+        res=await Promise.all(ps); res.forEach(function(r){ show(r, payNote(r)); });
+      } else if(kind==='payTamper'){
+        res=[show(await payCall({amount_kzt:50000, customer:'Aigul', note:'pay on Friday'}))];
+      } else {
+        var r=await payCall(BODY); res=[show(r, payNote(r))];
+      }
+      var last=res[res.length-1]; ledger(last.data && last.data.ledger);
+      var l=last.data && last.data.ledger;
+      if(kind==='payTamper'){
+        if(last.status===409) say('good','<b>409 Conflict: ключ уже использован с другой суммой.</b> Подмена не прошла, ничего не списано.');
+        else say('bad','<b>Наивный код молча вернул старый ответ.</b> Подмену никто не заметил, ошибки тоже нет.');
+      } else if(l){
+        if(l.charges>1) say('bad','<b>'+plural(l.charges,'списание','списания','списаний')+' вместо одного, '+kzt(l.total_kzt)+'.</b> Наивный код сначала проверяет ключ, потом ждёт оплату и только потом записывает. Параллельные клики проскакивают проверку вместе.');
+        else say('good','<b>Одно списание, '+kzt(l.total_kzt)+'.</b> Остальные запросы ждали блокировку на ключ и получили сохранённый ответ с Idempotency-Replayed: true.');
+      }
+      curl('KEY=$(uuidgen)\nfor i in 1 2 3 4 5; do\n  curl -s -o /dev/null -w "%{http_code} " -X POST "'+API+'/chaos/pay'+(guard==='off'? '?guard=off':'')+'" \\\n    -H "Idempotency-Key: $KEY" -H \'Content-Type: application/json\' \\\n    -d \'{"amount_kzt":5000,"customer":"Aigul"}\' &\ndone; wait; echo\ncurl -s '+API+'/chaos/pay/ledger');
+    }
+    async function payReset(){ await call('POST','/chaos/reset'); newKey(); ledger({charges:0,total_kzt:0}); pips(5); verdict.hidden=true; }
+    [].forEach.call(document.querySelectorAll('[data-guard]'),function(b){ b.addEventListener('click',function(){
+      if(busy) return; guard=b.dataset.guard;
+      [].forEach.call(document.querySelectorAll('[data-guard]'),function(x){ x.setAttribute('aria-pressed', x===b); });
+      $('payLead').innerHTML= guard==='on'
+        ? 'Айгуль платит 5 000 ₸, продавец нервно жмёт кнопку. Один <b>Idempotency-Key</b> и блокировка на ключ дают одно списание, сколько бы запросов ни пришло.'
+        : 'Тот же запрос, но код делает «проверил, подождал, записал» без блокировки. Это настоящая гонка на сервере, а не нарисованный лог.';
+      run('payNew');
+    }); });
+
+    /* ---- 4. validation and injection ---- */
+    var PRESETS={
+      sqli:{json:{q:"' OR 1=1 --"}},
+      union:{json:{q:"x' UNION SELECT name, sql, 1, 1 FROM sqlite_master --"}},
+      sort:{json:{q:'чай', sort:'price; DROP TABLE products'}},
+      type:{json:{q:'чай', limit:'10'}},
+      extra:{json:{q:'чай', is_admin:true}},
+      broken:{raw:'{"q": "чай",', type:'application/json'},
+      plain:{raw:'q=чай', type:'text/plain'}
+    };
+    async function query(p){
+      var r=show(await call('POST','/chaos/query',p)), d=r.data||{};
+      if(r.status===200){
+        var st=d.statement||{};
+        logEl.firstChild.insertAdjacentHTML('beforeend','<div class="hd">'+esc(st.sql)+'</div><div class="msg">params: '+esc(JSON.stringify(st.params))+' → строк: '+d.count+'</div>');
+        if(d.input_looked_like_sqli) say('good','<b>200 и 0 строк.</b> Инъекция ушла в базу как обычный текст параметра, поэтому совпадений нет. Таблица цела.');
+        else say('','<b>Найдено строк: '+d.count+'.</b> Запрос собран только из параметров «?».');
+      } else if(r.status===422){
+        var e=(d.errors||[])[0]||{};
+        say('good','<b>422: сервер отклонил тело до выполнения.</b> Поле '+esc((e.loc||[]).slice(1).join('.')||'body')+': '+esc(e.msg||'')+'.');
+      } else if(r.status===400) say('good','<b>400: это не JSON.</b> Тело отклонено до валидации.');
+      else if(r.status===415) say('good','<b>415: сервер принимает только application/json.</b>');
+      var body=p.raw!==undefined? p.raw : JSON.stringify(p.json);
+      curl('curl -s -X POST '+API+'/chaos/query \\\n  -H '+sq('Content-Type: '+(p.type||'application/json'))+' \\\n  -d '+sq(body));
+    }
+    $('qForm').addEventListener('submit',function(e){ e.preventDefault(); var q=$('qInput').value; run('query',{json:{q:q, sort:'price_asc'}}); });
+    [].forEach.call(document.querySelectorAll('[data-q]'),function(b){ b.addEventListener('click',function(){ var p=PRESETS[b.dataset.q]; if(p.json && p.json.q) $('qInput').value=p.json.q; run('query',p); }); });
+
+    /* ---- dispatcher ---- */
+    async function run(act, arg){
+      if(busy) return;
+      if(!online){ say('','Сервер ещё просыпается. Как только статус выше станет зелёным, кнопки заработают.'); return; }
+      busy=true; panel.setAttribute('aria-busy','true');
       try{
-        await wait(220);
-        var rec=S.idem[S.key];
-        if(rec){
-          if(rec.hash!==hash){ line('err','409 IDEMPOTENCY_CONFLICT  → ключ уже использован для другой суммы'); return 409; }
-          line('warn','200 OK (replay)  → такой запрос уже был, отдаю сохранённый ответ, в базу не пишу'); return 200;
-        }
-        if(S.draftUsed){ line('err','409 DRAFT_USED  → черновик уже подтверждён'); return 409; }
-        S.ops.push({amount:amount}); S.draftUsed=true; S.idem[S.key]={hash:hash}; render();
-        line('ok','201 Created  → INSERT operation #'+S.ops.length+' ('+fmt(amount)+'), ключ сохранён');
-        return 201;
-      } finally { S.waiting--; release(); }
+        if(act==='rate1') await rate(1);
+        else if(act==='rate8') await rate(8);
+        else if(act==='upOk') await up({failure_rate:0, latency_ms:80});
+        else if(act==='upFail') await up({failure_rate:1, latency_ms:80});
+        else if(act==='upSlow') await up({failure_rate:0, latency_ms:1500});
+        else if(act==='upBurst') await up({failure_rate:1, latency_ms:80}, 3);
+        else if(act==='payNew') await payReset();
+        else if(act.indexOf('pay')===0) await pay(act);
+        else if(act==='query') await query(arg);
+      } finally { busy=false; panel.removeAttribute('aria-busy'); }
     }
-    async function run(act){
-      if(busy) return; busy=true; btns.forEach(function(b){ b.disabled=true; });
-      S.waiting=0;
-      line('t','── симуляция: '+({once:'подтвердить',spam:'5 нажатий подряд',flaky:'обрыв сети',tamper:'подмена суммы'})[act]+' ──');
-      if(act==='once'){ await handle(5000); }
-      if(act==='spam'){ var ps=[]; for(var i=0;i<5;i++){ ps.push(handle(5000,'click '+(i+1))); await wait(70); } await Promise.all(ps); }
-      if(act==='flaky'){
-        await handle(5000);
-        line('err','   ✕ ответ потерялся по дороге к телефону (таймаут)');
-        await wait(450); line('t','   приложение повторяет запрос с тем же ключом…');
-        await handle(5000,'retry');
-      }
-      if(act==='tamper'){ await handle(50000,'(кто-то подменил сумму)'); }
-      render(); setVerdict();
-      busy=false; btns.forEach(function(b){ b.disabled=false; });
+    [].forEach.call(document.querySelectorAll('[data-run]'),function(b){ b.addEventListener('click',function(){ run(b.dataset.run); }); });
+
+    /* ---- tabs (WAI-ARIA tabs pattern) ---- */
+    var tabs=[].slice.call(document.querySelectorAll('.lx-tabs [role="tab"]'));
+    var CURL={
+      rate:function(){ curl('curl -si -X POST '+API+'/chaos/rate-limit | grep -iE "^HTTP|retry-after|x-ratelimit"'); },
+      breaker:function(){ curl("curl -si -X POST "+API+"/chaos/upstream \\\n  -H 'Content-Type: application/json' -d '{\"failure_rate\":1}'"); },
+      pay:function(){ curl('curl -si -X POST '+API+'/chaos/pay \\\n  -H "Idempotency-Key: $(uuidgen)" -H \'Content-Type: application/json\' \\\n  -d \'{"amount_kzt":5000,"customer":"Aigul"}\''); },
+      query:function(){ curl("curl -s -X POST "+API+"/chaos/query \\\n  -H 'Content-Type: application/json' -d '{\"q\":\"'\\''  OR 1=1 --\"}'"); }
+    };
+    function select(tab, focus){
+      tabs.forEach(function(t){ var on=t===tab; t.setAttribute('aria-selected',on); t.tabIndex=on? 0:-1; $(t.getAttribute('aria-controls')).hidden=!on; });
+      verdict.hidden=true; CURL[tab.dataset.tab](); if(focus) tab.focus();
     }
-    btns.forEach(function(b){ b.addEventListener('click',function(){ run(b.dataset.act); }); });
-    function setMode(m){ mode=m; mSafe.setAttribute('aria-pressed',m==='safe'); mNaive.setAttribute('aria-pressed',m==='naive');
-      title.textContent='симуляция server.log: '+(m==='safe'?'мой бэкенд':'наивный бэкенд'); reset(); line('t','симуляция в браузере, запросы на сервер не отправляются'); line('t','режим симуляции: '+(m==='safe'?'ключ идемпотентности + блокировка строки + одноразовый черновик':'просто INSERT на каждый запрос')); }
-    mSafe.addEventListener('click',function(){ if(!busy) setMode('safe'); });
-    mNaive.addEventListener('click',function(){ if(!busy) setMode('naive'); });
-    document.getElementById('labReset').addEventListener('click',function(){ if(!busy){ reset(); line('t','симуляция перезапущена: новый черновик, новый ключ '+S.key); } });
-    reset(); line('t','симуляция в браузере, запросы на сервер не отправляются');
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){ select(t); });
+      t.addEventListener('keydown',function(e){
+        var j= e.key==='ArrowRight'? (i+1)%tabs.length : e.key==='ArrowLeft'? (i-1+tabs.length)%tabs.length : e.key==='Home'? 0 : e.key==='End'? tabs.length-1 : -1;
+        if(j>=0){ e.preventDefault(); select(tabs[j], true); }
+      });
+    });
+    $('copyCurl').addEventListener('click',function(){
+      var b=this; if(!navigator.clipboard) return;
+      navigator.clipboard.writeText(curlEl.textContent).then(function(){ b.textContent='Скопировано'; setTimeout(function(){ b.textContent='Копировать'; },1600); });
+    });
+
+    newKey(); CURL.rate(); connect();
   })();
 
 
