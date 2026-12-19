@@ -19,35 +19,54 @@ class Scan(HTMLParser):
     def __init__(self):
         super().__init__()
         self.ids, self.links, self.rec, self.proof_go = [], [], [], []
+        self.skip_links = []
         self.depth_proof = None
         self.depth = 0
+        self.in_skip = False
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         void = tag in {"img", "meta", "link", "input", "br", "source"}
         if not void:
             self.depth += 1
+        if tag == "p" and "nojs-skip" in a.get("class", "").split():
+            self.in_skip = True
         if "id" in a:
             self.ids.append(a["id"])
             if a["id"] == "proof":
                 self.depth_proof = self.depth
         if tag == "a" and "href" in a:
             self.links.append(a["href"])
+            if self.in_skip:
+                self.skip_links.append(a["href"])
             if self.depth_proof is not None and "go" in a.get("class", "").split():
                 self.proof_go.append(a["href"])
         if "data-rec" in a:
             self.rec.append((tag, a.get("href")))
 
     def handle_endtag(self, tag):
+        if tag == "p":
+            self.in_skip = False
         if self.depth_proof is not None and self.depth == self.depth_proof:
             self.depth_proof = None
         self.depth -= 1
 
 
 def main():
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
     s = Scan()
-    s.feed((ROOT / "index.html").read_text(encoding="utf-8"))
+    s.feed(html)
     errors = []
+    # no-JS / failed-init fallback link to #proof: hidden only after a successful init
+    if s.skip_links != ["#proof"]:
+        errors.append(f"fallback .nojs-skip link to #proof missing: {s.skip_links}")
+    head = html.split("</head>", 1)[0]
+    for needle in ("classList.add('js')", "js-fail", ".nojs-skip{display:none",
+                   "html:not(.js) .nojs-skip, html.js-fail .nojs-skip{display:block}"):
+        if needle not in head:
+            errors.append(f"fallback wiring missing in <head>: {needle}")
+    if "classList.add('js-ok');\n})();\n</script>\n</body>" not in html:
+        errors.append("js-ok must be set at the very end of the main script")
     dupes = sorted({i for i in s.ids if s.ids.count(i) > 1})
     if dupes:
         errors.append(f"duplicate ids: {dupes}")

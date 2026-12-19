@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* JS state for the no-JS fallback link: .js now, .js-ok after init, .js-fail if init threw */
+(function(d){var h=d.documentElement;h.classList.add('js');function f(){if(!h.classList.contains('js-ok'))h.classList.add('js-fail');}addEventListener('error',f);d.addEventListener('DOMContentLoaded',f);})(document);
+</script>
 <style>
 :root{
   --bg:#050505; --surface:#0E0E10; --raised:#16161A; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.22);
@@ -484,6 +488,11 @@ section h2{text-wrap:balance}
 .proof-more{margin:28px 0 0; color:var(--muted); font-size:15.5px}
 @media (max-width:980px){ .proofs{grid-template-columns:1fr; max-width:680px} }
 .rec-proof{margin:-8px 0 20px; font-weight:600}
+/* fallback path to #proof on small screens when JS is off or init failed */
+.nojs-skip{display:none; margin:0; border-bottom:2px solid var(--ink); background:var(--paper)}
+.nojs-skip a{display:block; padding-top:12px; padding-bottom:12px; min-height:44px; font-weight:700; font-size:16px; line-height:1.35; color:var(--gold); text-underline-offset:4px; overflow-wrap:anywhere}
+.nojs-skip a:focus-visible{outline-offset:-3px}
+@media (max-width:900px){ html:not(.js) .nojs-skip, html.js-fail .nojs-skip{display:block} }
 .cta-box h2{font-size:clamp(36px,5.4vw,70px)}
 
 /* ===== STORY v2: image-space camera + scene effects ===== */
@@ -594,6 +603,7 @@ section h2{text-wrap:balance}
     </div>
   </div>
 </header>
+<p class="nojs-skip"><a class="wrap" href="#proof">Сразу к коду: 3 задачи и файлы на GitHub ↓</a></p>
 
 <main id="top">
   <section class="anime" id="story" aria-label="Аниме-история в пяти сериях: кто я и что я построил">
@@ -2043,6 +2053,7 @@ def _parse_boolean(value: Any) -> bool:
     });
   })();
 
+  document.documentElement.classList.add('js-ok');
 })();
 </script>
 </body>
