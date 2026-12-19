@@ -1288,7 +1288,7 @@ def _parse_boolean(value: Any) -> bool:
     termTitle.textContent='live http — '+hostDisplay;
 
     var serverReady=false, healthInFlight=null, busy=false;
-    var sseAbort=null, sseConnected=false, sseManuallyStopped=false;
+    var sseAbort=null, sseConnected=false, sseManuallyStopped=false, sseGen=0, pageHidden=false;
     var payN=5, payKey='', lastCurl='';
 
     function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1538,28 +1538,36 @@ def _parse_boolean(value: Any) -> bool:
 
     function stopSse(manual){
       if(manual) sseManuallyStopped=true;
+      sseGen++;                                   /* invalidates any pending or older stream */
       if(sseAbort){ sseAbort.abort(); sseAbort=null; }
       setSseBtn(false, 'SSE: подключить');
     }
 
     async function startSse(fromButton){
-      if(sseConnected) return;
+      if(sseConnected || pageHidden) return;
+      var gen=++sseGen;
+      function current(){ return gen===sseGen; }  /* false once stopped or superseded */
+      setSseBtn(true, 'SSE: подключаю…');
       if(fromButton){
         sseManuallyStopped=false;
         setCurl('curl -N '+shQuote(apiBase+'/chaos/metrics/stream'));
         var ok=await ensureHealthy(false);
-        if(!ok) return;
+        if(!current()) return;
+        if(!ok){ setSseBtn(false, 'SSE: подключить'); return; }
+        setCurl('curl -N '+shQuote(apiBase+'/chaos/metrics/stream'));   /* /health check replaced it */
       }
-      sseAbort=new AbortController();
+      var ctrl=new AbortController();
+      sseAbort=ctrl;
       var curl='curl -N '+shQuote(apiBase+'/chaos/metrics/stream');
-      setSseBtn(true, 'SSE: подключаю…');
       var t0=performance.now();
       try{
-        var res=await fetch(apiBase+'/chaos/metrics/stream', {signal:sseAbort.signal});
+        var res=await fetch(apiBase+'/chaos/metrics/stream', {signal:ctrl.signal});
+        if(!current()){ ctrl.abort(); return; }
         var ttfb=Math.round(performance.now()-t0);
         if(!res.ok){
           var ra=res.headers.get('Retry-After');
           var raw=await res.text();
+          if(!current()) return;
           var hdrs=ra?[{name:'Retry-After', value:ra+'s', hl:true}]:[];
           addLogEntry({
             method:'GET', path:'/chaos/metrics/stream', statusLabel:res.status+' '+(res.status===503?'Limit':'Error'),
@@ -1583,6 +1591,7 @@ def _parse_boolean(value: Any) -> bool:
         var dec=new TextDecoder(), buf='';
         while(true){
           var chunk=await reader.read();
+          if(!current()){ ctrl.abort(); return; }
           if(chunk.done) break;
           buf+=dec.decode(chunk.value, {stream:true});
           var frames=buf.split('\n\n');
@@ -1610,6 +1619,8 @@ def _parse_boolean(value: Any) -> bool:
         }
         stopSse(false);
       }catch(err){
+        if(!current()) return;                    /* late failure of a cancelled stream */
+        if(sseAbort===ctrl) sseAbort=null;
         if(err && err.name==='AbortError'){
           setSseBtn(false, 'SSE: подключить');
           return;
@@ -1861,7 +1872,8 @@ def _parse_boolean(value: Any) -> bool:
       t.addEventListener('click',function(){ if(tabPreviewCurl[t.id]) setCurl(tabPreviewCurl[t.id]()); });
     });
 
-    addEventListener('pagehide',function(){ stopSse(false); });
+    addEventListener('pagehide',function(){ pageHidden=true; stopSse(false); });
+    addEventListener('pageshow',function(){ pageHidden=false; });
     setPayKey(genPayKey());
   })();
 
