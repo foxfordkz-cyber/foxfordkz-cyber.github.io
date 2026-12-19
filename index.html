@@ -468,6 +468,22 @@ section h2{text-wrap:balance}
 .credits .gap{height:22px}
 @media (max-width:620px){ .credits dl div{grid-template-columns:1fr; gap:2px; text-align:center} .credits dt, .credits dd{text-align:center} }
 .cta-box{background:var(--paper)!important}
+/* 30 seconds → code: three proofs, works without JS */
+.proofs{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; counter-reset:pf}
+.proof{display:flex; flex-direction:column; gap:10px; border:2px solid var(--ink); background:var(--paper); padding:20px 20px 22px; box-shadow:7px 7px 0 -2px #060606, 7px 7px 0 0 var(--ink); min-width:0}
+.proof .pk{font:800 12px var(--sans); letter-spacing:.14em; color:var(--gold)}
+.proof h3{margin:0; font-size:19px; line-height:1.3; letter-spacing:-.01em}
+.proof p{margin:0; color:#DDDAD1; font-size:15.5px; line-height:1.5}
+.proof p b{color:var(--text)}
+.proof code{font:13.5px var(--mono); color:var(--gold2); overflow-wrap:anywhere}
+.proof .note{color:var(--muted); font-size:14.5px; border-left:3px solid var(--gold); padding-left:10px}
+.proof a.go{margin-top:auto; align-self:flex-start; display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; min-height:44px; padding:8px 12px; font:600 14.5px var(--mono); color:var(--text); text-decoration:none; border:2px solid var(--ink); background:#0A0A0A; box-shadow:3px 3px 0 var(--gold); overflow-wrap:anywhere}
+.proof a.go:hover{background:var(--gold); color:#000}
+.proof a.go span{color:var(--dim); font-family:var(--sans); font-weight:500}
+.proof a.go:hover span{color:#3a3000}
+.proof-more{margin:28px 0 0; color:var(--muted); font-size:15.5px}
+@media (max-width:980px){ .proofs{grid-template-columns:1fr; max-width:680px} }
+.rec-proof{margin:-8px 0 20px; font-weight:600}
 .cta-box h2{font-size:clamp(36px,5.4vw,70px)}
 
 /* ===== STORY v2: image-space camera + scene effects ===== */
@@ -566,13 +582,14 @@ section h2{text-wrap:balance}
     <a class="logo" href="#top"><span class="mono">ДК</span>Дамир Карабек</a>
     <nav aria-label="Разделы">
       <a href="#story">История</a>
+      <a href="#proof">Код</a>
       <a href="#lab">Песочница</a>
       <a href="#cases">Как устроено</a>
       <a href="#about">Досье</a>
       <a href="#contact">Контакты</a>
     </nav>
     <div class="right">
-      <button class="btn btn-o btn-s" type="button" data-rec>30 секунд обо мне</button>
+      <a class="btn btn-o btn-s" href="#proof" data-rec>30 секунд обо мне</a>
       <a class="btn btn-w btn-s" href="Karabek_Damir_Resume_RU.pdf" download>Резюме</a>
     </div>
   </div>
@@ -653,7 +670,7 @@ section h2{text-wrap:balance}
             <span class="atag">ИЩУ РАБОТУ</span>
             <h3>Junior backend / ML</h3>
             <p>Сейчас я full-stack разработчик в сети школ Zerdeli Group и веду 5+ систем. Хочу расти в сильной команде. Астана (офлайн или гибрид) или удалённо, могу выйти с февраля 2027.</p>
-            <div class="btns"><a class="btn btn-w btn-s" href="mailto:karabekdamir555@gmail.com?subject=%D0%92%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%94%D0%B0%D0%BC%D0%B8%D1%80%D0%B0">Написать мне</a><a class="btn btn-o btn-s" href="https://t.me/kayen003">Telegram</a><button class="btn btn-o btn-s" type="button" data-rec>30 секунд обо мне</button></div>
+            <div class="btns"><a class="btn btn-w btn-s" href="mailto:karabekdamir555@gmail.com?subject=%D0%92%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%94%D0%B0%D0%BC%D0%B8%D1%80%D0%B0">Написать мне</a><a class="btn btn-o btn-s" href="https://t.me/kayen003">Telegram</a><a class="btn btn-o btn-s" href="#proof" data-rec>30 секунд обо мне</a></div>
           </aside>
         </div>
         <div class="subs"><p data-who="ДАМИР">Сейчас я один веду все IT-системы сети школ.</p><p data-who="ДАМИР">Хочу расти в сильной команде. Backend или ML.</p><p data-who="ДАМИР">Продолжение следует… в вашей компании?</p></div>
@@ -664,6 +681,38 @@ section h2{text-wrap:balance}
       <div class="flash" id="flash" aria-hidden="true"></div>
       <div class="ahud" aria-hidden="true"><div class="inner"><span id="epNum">00 / 04</span><i><b id="epBar"></b></i><span id="epName">ОПЕНИНГ</span></div></div>
       <div class="cue" id="cue" aria-hidden="true">ЛИСТАЙ<i></i></div>
+    </div>
+  </section>
+
+  <!-- 1a. 30 SECONDS → CODE -->
+  <section id="proof" aria-labelledby="proofH">
+    <div class="wrap">
+      <span class="mtag">ДАМИР ЗА 30 СЕКУНД</span>
+      <h2 id="proofH">Три задачи — три файла с кодом</h2>
+      <p class="sub">Python backend и applied AI. Задача → какой механизм работает → само доказательство на GitHub. Без модалки и без ожидания сервера.</p>
+      <ol class="proofs">
+        <li class="proof">
+          <span class="pk">BACKEND · ДЕНЬГИ</span>
+          <h3>Два платежа по $80 одновременно, на балансе $100</h3>
+          <p><b>Механизм:</b> транзакция PostgreSQL с блокировкой строки кошелька — второй платёж ждёт первый, баланс не уходит в минус.</p>
+          <p class="note">Тест через <code>pg_blocking_pids</code> проверяет, что второй запрос действительно ждал блокировку, а не прошёл по удачному таймингу.</p>
+          <a class="go" href="https://github.com/foxfordkz-cyber/stripe-wallet-service/blob/main/tests/test_orders_race.py">test_orders_race.py&nbsp;↗ <span>тест гонки</span></a>
+        </li>
+        <li class="proof">
+          <span class="pk">APPLIED AI · TELEGRAM → JIRA</span>
+          <h3>Сейлз пишет о проблеме, которая уже есть в Jira</h3>
+          <p><b>Механизм:</b> до создания задачи бот ищет кандидатов в Jira по JQL и сравнивает тексты по смыслу, чтобы не плодить дубли.</p>
+          <a class="go" href="https://github.com/foxfordkz-cyber/teamtrustgate/blob/main/deduplicator.py">deduplicator.py&nbsp;↗ <span>проверка дублей</span></a>
+        </li>
+        <li class="proof">
+          <span class="pk">APPLIED AI · ОЦЕНКА</span>
+          <h3>Ловит ли статический анализатор рискованные диффы?</h3>
+          <p><b>Механизм:</b> прогон на небольшой выборке реальных диффов с разбором каждого случая, включая промахи.</p>
+          <p class="note">Выборка маленькая: это честная проверка правил на примерах, а не метрика качества модели.</p>
+          <a class="go" href="https://github.com/foxfordkz-cyber/agent-diff-guard/tree/main/evals/real">evals/real&nbsp;↗ <span>данные и разбор</span></a>
+        </li>
+      </ol>
+      <p class="proof-more">Дальше: <a href="#lab">живой сервер в песочнице</a> и <a href="#cases">разбор кейсов</a>.</p>
     </div>
   </section>
 
@@ -1146,7 +1195,7 @@ def _parse_boolean(value: Any) -> bool:
 </main>
 <footer><div class="wrap"><span>© 2026 Дамир Карабек, Астана</span><span>Сериал окончен. Спасибо за просмотр.</span></div></footer>
 
-<div class="mcta" id="mcta"><span><b>Открыт к работе</b>Backend / ML, Астана</span><button class="btn btn-o btn-s" type="button" data-rec>30 сек</button><a class="btn btn-w btn-s" href="mailto:karabekdamir555@gmail.com?subject=%D0%92%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%94%D0%B0%D0%BC%D0%B8%D1%80%D0%B0">Написать</a></div>
+<div class="mcta" id="mcta"><span><b>Открыт к работе</b>Backend / ML, Астана</span><a class="btn btn-o btn-s" href="#proof" data-rec>30 сек</a><a class="btn btn-w btn-s" href="mailto:karabekdamir555@gmail.com?subject=%D0%92%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%94%D0%B0%D0%BC%D0%B8%D1%80%D0%B0">Написать</a></div>
 
 <dialog class="rec" id="rec" aria-labelledby="recTitle">
   <div class="rec-in">
@@ -1164,6 +1213,7 @@ def _parse_boolean(value: Any) -> bool:
       <li><div><b>Saq Bol</b> <span>· антифрод по кейсу Bank CenterCredit</span></div><a href="#saqbol" data-close>Как устроено</a></li>
       <li><div><b>Graph-RAG</b> <span>· диплом, MRR@5 0,48 → 0,92</span></div><a href="#rag" data-close>Цифры</a></li>
     </ol>
+    <p class="rec-proof"><a href="#proof" data-close>Код: три задачи → механизм → файл на GitHub</a></p>
     <div class="btns">
       <a class="btn btn-w" href="Karabek_Damir_Resume_RU.pdf" download>Скачать резюме</a>
       <a class="btn btn-o" href="mailto:karabekdamir555@gmail.com">Почта</a>
@@ -1182,7 +1232,7 @@ def _parse_boolean(value: Any) -> bool:
 
   /* recruiter dialog */
   var dlg=document.getElementById('rec');
-  document.querySelectorAll('[data-rec]').forEach(function(b){ b.addEventListener('click',function(){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); }); });
+  document.querySelectorAll('[data-rec]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); }); });
   document.getElementById('recClose').addEventListener('click',function(){ dlg.close(); });
   dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
   dlg.querySelectorAll('[data-close]').forEach(function(a){ a.addEventListener('click',function(){ dlg.close(); }); });
