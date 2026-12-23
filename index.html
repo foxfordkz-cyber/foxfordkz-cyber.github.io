@@ -51,7 +51,7 @@ img{max-width:100%; display:block}
 .nav nav a:hover{color:var(--text)}
 .nav .right{display:flex; gap:8px}
 @media (max-width:900px){ .nav nav{display:none} }
-@media (max-width:480px){ .nav .right .btn-o{display:none} }
+@media (max-width:480px){ .nav .right .btn-o:not([hreflang]){display:none} }
 
 /* hero */
 .hero{position:relative; height:calc(100vh - 66px); min-height:620px; max-height:980px; overflow:hidden; background:#000}
