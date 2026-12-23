@@ -6,9 +6,15 @@
 <title>Дамир Карабек — backend и ML-разработчик</title>
 <meta name="description" content="Дамир Карабек — Python backend- и ML-разработчик из Астаны. Аниме-история о моих проектах и живой бэкенд, который можно попробовать сломать прямо на сайте.">
 <meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23050505'/%3E%3Cpath d='M7 22c4-7 11-12 22-14-4 5-5 10-4 14-5-2-10-1-18 0z' fill='%23F2C14E'/%3E%3C/svg%3E">
+<link rel="preload" as="image" imagesrcset="art/hero-900.webp 900w, art/hero-1536.webp 1536w" imagesizes="100vw" fetchpriority="high">
+<link rel="alternate" hreflang="ru" href="https://foxfordkz-cyber.github.io/">
+<link rel="alternate" hreflang="en" href="https://foxfordkz-cyber.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://foxfordkz-cyber.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#050505; --surface:#0E0E10; --raised:#16161A; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.22);
@@ -45,7 +51,7 @@ img{max-width:100%; display:block}
 .nav nav a:hover{color:var(--text)}
 .nav .right{display:flex; gap:8px}
 @media (max-width:900px){ .nav nav{display:none} }
-@media (max-width:480px){ .nav .right .btn-o{display:none} }
+@media (max-width:480px){ .nav .right .btn-o:not([hreflang]){display:none} }
 
 /* hero */
 .hero{position:relative; height:calc(100vh - 66px); min-height:620px; max-height:980px; overflow:hidden; background:#000}
@@ -97,7 +103,7 @@ h2{font-weight:800; font-size:clamp(34px,4.6vw,60px); line-height:1.02; letter-s
 .lab-pane[hidden]{display:none}
 .scen-desc{margin:0 0 14px; color:var(--muted); font-size:15px; line-height:1.5}
 .draft{border:1px dashed rgba(242,193,78,.6); border-radius:14px; padding:14px 16px; margin-bottom:16px}
-.draft h4{margin:0 0 8px; font:600 12.5px var(--mono); color:var(--gold); letter-spacing:.04em}
+.draft h3{margin:0 0 8px; font:600 12.5px var(--mono); color:var(--gold); letter-spacing:.04em}
 .draft dl{display:grid; grid-template-columns:auto 1fr; gap:5px 14px; margin:0; font-size:14.5px}
 .draft dt{color:var(--dim)} .draft dd{margin:0; font-family:var(--mono); font-size:13.5px; overflow-wrap:anywhere}
 .draft .key{font:13px var(--mono); color:var(--muted); margin-top:10px; display:flex; align-items:center; flex-wrap:wrap; gap:8px}
@@ -539,6 +545,20 @@ section h2{text-wrap:balance}
   .case{margin-bottom:28px}
 }
 
+/* real-code project cards */
+.real-code{margin-top:44px; padding-top:36px; border-top:1px solid var(--line)}
+.real-code h3{font-size:clamp(22px,2.4vw,30px); font-weight:800; margin:0 0 8px; letter-spacing:-.02em}
+.real-code .rc-sub{color:var(--muted); margin:0 0 22px; font-size:15.5px}
+.rc-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.rc-card{display:flex; flex-direction:column; gap:12px; padding:22px; border:1px solid var(--line2); border-radius:16px; background:var(--surface)}
+.rc-card h4{margin:0; font-size:20px; font-weight:800; letter-spacing:-.02em}
+.rc-card p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.55}
+.rc-card ul{margin:0; padding-left:18px; color:var(--muted); font-size:13.5px; line-height:1.55; display:grid; gap:4px}
+.rc-card .rc-links{margin-top:auto; padding-top:8px; display:flex; flex-wrap:wrap; gap:12px; font-size:14px; font-weight:600}
+.rc-card .rc-links a{text-decoration:none}
+.rc-card .rc-links a:hover{text-decoration:underline}
+@media (max-width:900px){ .rc-grid{grid-template-columns:1fr} }
+
 /* ===== phone composition: picture band on top, words below ===== */
 @media (max-width:820px){ .ahud{display:none} }
 @media (max-width:820px) and (max-aspect-ratio:13/15){
@@ -572,6 +592,7 @@ section h2{text-wrap:balance}
       <a href="#contact">Контакты</a>
     </nav>
     <div class="right">
+      <a class="btn btn-o btn-s" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
       <button class="btn btn-o btn-s" type="button" data-rec>30 секунд обо мне</button>
       <a class="btn btn-w btn-s" href="Karabek_Damir_Resume_RU.pdf" download>Резюме</a>
     </div>
@@ -583,7 +604,7 @@ section h2{text-wrap:balance}
     <div class="stage">
 
       <div class="scene" data-i="0" data-name="ОПЕНИНГ" data-dust="255,190,90" style="--fx:74%" data-pan='[[0,0.74],[0.6,0.7],[1,0.68]]'>
-        <div class="ashot"><img src="art/hero-1536.webp" srcset="art/hero-900.webp 900w, art/hero-1536.webp 1536w" sizes="(max-aspect-ratio: 16/9) 190vh, 100vw" alt="Аниме-герой с длинными чёрными волосами ночью за ноутбуком, вокруг летят потоки кода" fetchpriority="high"><div class="term-chip" data-at="0.3" data-out="0.62" style="left:42%;top:80%">$ git push → задеплоено ✓</div></div>
+        <div class="ashot"><img src="art/hero-1536.webp" srcset="art/hero-900.webp 900w, art/hero-1536.webp 1536w" sizes="100vw" width="1536" height="864" decoding="async" alt="Аниме-герой с длинными чёрными волосами ночью за ноутбуком, вокруг летят потоки кода" fetchpriority="high"><div class="term-chip" data-at="0.3" data-out="0.62" style="left:42%;top:80%">$ git push → задеплоено ✓</div></div>
         <div class="vign"></div>
         <div class="inner">
           <div class="etitle">
@@ -597,7 +618,7 @@ section h2{text-wrap:balance}
       </div>
 
       <div class="scene" data-i="1" data-name="QADAM BUSINESS" data-dust="255,190,90" style="--fx:62%" data-pan='[[0,0.5],[0.2,0.15],[0.34,0.15],[0.42,0.84],[0.47,0.84],[0.52,0.42],[0.63,0.42],[0.74,0.84],[1,0.84]]'>
-        <div class="ashot"><img src="art/bazaar-1536.webp" srcset="art/bazaar-900.webp 900w, art/bazaar-1536.webp 1536w" sizes="(max-aspect-ratio: 16/9) 190vh, 100vw" alt="Ночной базар: над прилавками светятся голограммы чеков с суммами в тенге, герой смотрит со спины" loading="lazy"><div class="cubepulse" data-at="0.47" data-out="0.7" style="left:56%;top:7%"></div><div class="okchip" data-at="0.48" data-out="0.75" style="left:19%;top:33%"><i>✓</i>18 450 ₸</div><div class="okchip d1" data-at="0.48" data-out="0.75" style="left:34%;top:46%"><i>✓</i>7 320 ₸</div><div class="okchip d2" data-at="0.48" data-out="0.75" style="left:45%;top:55%"><i>✓</i>24 900 ₸</div><div class="okchip d3" data-at="0.48" data-out="0.75" style="left:71%;top:57%"><i>✓</i>12 670 ₸</div></div>
+        <div class="ashot"><img src="art/bazaar-1536.webp" srcset="art/bazaar-900.webp 900w, art/bazaar-1536.webp 1536w" sizes="100vw" width="1536" height="864" decoding="async" alt="Ночной базар: над прилавками светятся голограммы чеков с суммами в тенге, герой смотрит со спины" loading="lazy"><div class="cubepulse" data-at="0.47" data-out="0.7" style="left:56%;top:7%"></div><div class="okchip" data-at="0.48" data-out="0.75" style="left:19%;top:33%"><i>✓</i>18 450 ₸</div><div class="okchip d1" data-at="0.48" data-out="0.75" style="left:34%;top:46%"><i>✓</i>7 320 ₸</div><div class="okchip d2" data-at="0.48" data-out="0.75" style="left:45%;top:55%"><i>✓</i>24 900 ₸</div><div class="okchip d3" data-at="0.48" data-out="0.75" style="left:71%;top:57%"><i>✓</i>12 670 ₸</div></div>
         <div class="vign"></div>
         <div class="inner">
           <div class="etitle"><span class="no">СЕРИЯ 01</span><h2>Деньги считает<br><em>сервер</em>, а не ИИ</h2></div>
@@ -613,7 +634,7 @@ section h2{text-wrap:balance}
       </div>
 
       <div class="scene" data-i="2" data-name="SAQ BOL" data-dust="120,240,190" style="--fx:58%" data-pan='[[0,0.3],[0.2,0.15],[0.33,0.15],[0.4,0.62],[0.47,0.62],[0.53,0.25],[1,0.28]]'>
-        <div class="ashot"><img src="art/vault-1536.webp" srcset="art/vault-900.webp 900w, art/vault-1536.webp 1536w" sizes="(max-aspect-ratio: 16/9) 190vh, 100vw" alt="Банковское хранилище: светящийся щит со знаком паузы останавливает поток золотых монет" loading="lazy"><div class="shock" data-at="0.36" data-out="0.6" style="left:60%;top:44%"></div><div class="sfx" data-at="0.36" data-out="0.52" style="left:61%;top:27%">СТОП!</div></div>
+        <div class="ashot"><img src="art/vault-1536.webp" srcset="art/vault-900.webp 900w, art/vault-1536.webp 1536w" sizes="100vw" width="1536" height="864" decoding="async" alt="Банковское хранилище: светящийся щит со знаком паузы останавливает поток золотых монет" loading="lazy"><div class="shock" data-at="0.36" data-out="0.6" style="left:60%;top:44%"></div><div class="sfx" data-at="0.36" data-out="0.52" style="left:61%;top:27%">СТОП!</div></div>
         <div class="vign"></div>
         <div class="inner">
           <div class="etitle"><span class="no">СЕРИЯ 02</span><h2>Пауза, пока<br>деньги <em>ещё здесь</em></h2></div>
@@ -629,7 +650,7 @@ section h2{text-wrap:balance}
       </div>
 
       <div class="scene" data-i="3" data-name="GRAPH-RAG" data-dust="140,200,255" style="--fx:38%" data-pan='[[0,0.5],[0.2,0.6],[0.33,0.6],[0.4,0.42],[0.47,0.42],[0.55,0.56],[1,0.5]]'>
-        <div class="ashot"><img src="art/library-1536.webp" srcset="art/library-900.webp 900w, art/library-1536.webp 1536w" sizes="(max-aspect-ratio: 16/9) 190vh, 100vw" alt="Бесконечная библиотека: страницы соединены светящимися нитями в граф знаний, герой держит светящуюся страницу" loading="lazy"><svg class="gfx" data-at="0.47" data-out="0.8" viewBox="0 0 1536 864" aria-hidden="true"><g class="glow"><path d="M722 505 C 760 420, 780 340, 800 300"/><path class="d1" d="M800 300 C 860 220, 940 150, 1013 120"/><path class="d2" d="M800 300 C 980 300, 1120 280, 1229 258"/></g><path d="M722 505 C 760 420, 780 340, 800 300"/><path class="d1" d="M800 300 C 860 220, 940 150, 1013 120"/><path class="d2" d="M800 300 C 980 300, 1120 280, 1229 258"/><circle cx="800" cy="300" r="9"/><circle cx="1013" cy="120" r="12"/><circle cx="1229" cy="258" r="9"/></svg><div class="cite" data-at="0.37" data-out="0.8" style="left:53%;top:72%">цитата · <b>стр. 47</b></div></div>
+        <div class="ashot"><img src="art/library-1536.webp" srcset="art/library-900.webp 900w, art/library-1536.webp 1536w" sizes="100vw" width="1536" height="864" decoding="async" alt="Бесконечная библиотека: страницы соединены светящимися нитями в граф знаний, герой держит светящуюся страницу" loading="lazy"><svg class="gfx" data-at="0.47" data-out="0.8" viewBox="0 0 1536 864" aria-hidden="true"><g class="glow"><path d="M722 505 C 760 420, 780 340, 800 300"/><path class="d1" d="M800 300 C 860 220, 940 150, 1013 120"/><path class="d2" d="M800 300 C 980 300, 1120 280, 1229 258"/></g><path d="M722 505 C 760 420, 780 340, 800 300"/><path class="d1" d="M800 300 C 860 220, 940 150, 1013 120"/><path class="d2" d="M800 300 C 980 300, 1120 280, 1229 258"/><circle cx="800" cy="300" r="9"/><circle cx="1013" cy="120" r="12"/><circle cx="1229" cy="258" r="9"/></svg><div class="cite" data-at="0.37" data-out="0.8" style="left:53%;top:72%">цитата · <b>стр. 47</b></div></div>
         <div class="vign"></div>
         <div class="inner">
           <div class="etitle"><span class="no">СЕРИЯ 03</span><h2>Ответ <em>с цитатой</em>,<br>а не выдумка</h2></div>
@@ -645,7 +666,7 @@ section h2{text-wrap:balance}
       </div>
 
       <div class="scene" data-i="4" data-name="ФИНАЛ" data-dust="255,210,140" style="--fx:80%" data-pan='[[0,0.6],[0.3,0.62],[0.55,0.8],[1,0.82]]'>
-        <div class="ashot"><img src="art/dawn-1536.webp" srcset="art/dawn-900.webp 900w, art/dawn-1536.webp 1536w" sizes="(max-aspect-ratio: 16/9) 190vh, 100vw" alt="Рассвет: герой на крыше смотрит на город и степь до горизонта" loading="lazy"><div class="rays" data-at="0.05" style="left:62%;top:51%"></div></div>
+        <div class="ashot"><img src="art/dawn-1536.webp" srcset="art/dawn-900.webp 900w, art/dawn-1536.webp 1536w" sizes="100vw" width="1536" height="864" decoding="async" alt="Рассвет: герой на крыше смотрит на город и степь до горизонта" loading="lazy"><div class="rays" data-at="0.05" style="left:62%;top:51%"></div></div>
         <div class="vign"></div>
         <div class="inner">
           <div class="etitle"><span class="no">СЕРИЯ 04 · ФИНАЛ</span><h2>Продолжение —<br><em>в вашей команде?</em></h2></div>
@@ -699,7 +720,7 @@ section h2{text-wrap:balance}
           <div class="lab-pane" role="tabpanel" id="lp-pay" aria-labelledby="lt-pay">
             <p class="scen-desc"><code>POST /chaos/pay</code> с заголовком <code>Idempotency-Key</code> и блокировкой <code>asyncio.Lock</code> по ключу. Параллельные дубли списывают один раз (<code>201</code>), остальные получают кэшированный <code>200</code>. Другая сумма с тем же ключом — <code>409 Conflict</code>.</p>
             <div class="draft">
-              <h4>ПАРАМЕТРЫ ЗАПРОСА · POST /chaos/pay</h4>
+              <h3>ПАРАМЕТРЫ ЗАПРОСА · POST /chaos/pay</h3>
               <dl>
                 <dt>Тело</dt><dd>{"amount": 5000, "currency": "KZT"}</dd>
                 <dt>Конфликт</dt><dd>{"amount": 50000, "currency": "KZT"}</dd>
@@ -726,7 +747,7 @@ section h2{text-wrap:balance}
           <div class="lab-pane" role="tabpanel" id="lp-rl" aria-labelledby="lt-rl" hidden>
             <p class="scen-desc"><code>POST /chaos/rate-limit</code> — token bucket по IP-адресу: 5 токенов в корзине, пополнение +1 токен/с. После исчерпания сервер возвращает настоящий <code>429</code> с <code>X-RateLimit-Remaining: 0</code> и <code>Retry-After</code>.</p>
             <div class="draft">
-              <h4>TOKEN BUCKET · POST /chaos/rate-limit</h4>
+              <h3>TOKEN BUCKET · POST /chaos/rate-limit</h3>
               <dl>
                 <dt>Лимит</dt><dd>5 запросов, +1 токен/с</dd>
                 <dt>Осталось</dt><dd id="rlRem">— (нажмите кнопку)</dd>
@@ -743,7 +764,7 @@ section h2{text-wrap:balance}
           <div class="lab-pane" role="tabpanel" id="lp-cb" aria-labelledby="lt-cb" hidden>
             <p class="scen-desc"><code>POST /chaos/upstream</code> — глобальный circuit breaker (<code>CLOSED → OPEN → HALF_OPEN → CLOSED</code>). 3 ошибки подряд открывают контур на 10 секунд: запросы мгновенно получают <code>503</code> без вызова апстрима.</p>
             <div class="draft">
-              <h4>CIRCUIT BREAKER · POST /chaos/upstream</h4>
+              <h3>CIRCUIT BREAKER · POST /chaos/upstream</h3>
               <dl>
                 <dt>Состояние</dt><dd id="cbState">—</dd>
                 <dt>Сбоев подряд</dt><dd id="cbFail">—</dd>
@@ -761,7 +782,7 @@ section h2{text-wrap:balance}
           <div class="lab-pane" role="tabpanel" id="lp-sql" aria-labelledby="lt-sql" hidden>
             <p class="scen-desc"><code>POST /chaos/query</code> — строгая валидация Pydantic v2 (<code>422</code>/<code>400</code>) и фиксированный параметризованный SQL по read-only SQLite. Инъекции приходят как обычная строка и возвращают 0 строк.</p>
             <div class="draft">
-              <h4>ПАРАМЕТРИЗОВАННЫЙ SQL · POST /chaos/query</h4>
+              <h3>ПАРАМЕТРИЗОВАННЫЙ SQL · POST /chaos/query</h3>
               <dl>
                 <dt>Защита</dt><dd>bound params (?) + PRAGMA query_only = ON</dd>
               </dl>
@@ -1069,6 +1090,56 @@ def _parse_boolean(value: Any) -> bool:
       <div class="case-links"><a href="https://github.com/foxfordkz-cyber/teamtrustgate">Код на GitHub ↗</a></div>
     </article>
 
+    <div class="real-code" id="repos">
+      <span class="mtag">ОТКРЫТЫЙ КОД · ЗЕЛЁНЫЙ CI</span>
+      <h3>Репозитории с кодом и тестами</h3>
+      <p class="rc-sub">Только проекты с реальным кодом, автоматическими проверками в GitHub Actions и фактами из их README.</p>
+      <div class="rc-grid">
+        <article class="rc-card">
+          <span class="chip">FastAPI · Живая лаборатория</span>
+          <h4>break-my-backend</h4>
+          <p>Небольшой FastAPI-сервис, сделанный под реальную нагрузку и атаки: настоящие коды ответов, заголовки и состояние в процессе.</p>
+          <ul>
+            <li>Эндпоинты <code>/chaos/rate-limit</code> (token bucket), <code>/chaos/upstream</code> (circuit breaker), <code>/chaos/pay</code> (<code>Idempotency-Key</code> + <code>asyncio.Lock</code>), <code>/chaos/query</code> (Pydantic v2 + параметризованный SQLite) и SSE <code>/chaos/metrics/stream</code></li>
+            <li>ASGI-мидлварь безопасности: лимит тела 8 KiB (<code>413</code>), строгий <code>application/json</code> (<code>415</code>) и security-заголовки</li>
+            <li>Подключён к живой лаборатории прямо на этой странице</li>
+          </ul>
+          <div class="rc-links">
+            <a href="https://github.com/foxfordkz-cyber/break-my-backend">Репозиторий ↗</a>
+            <a href="#lab">Открыть лабораторию</a>
+          </div>
+        </article>
+
+        <article class="rc-card">
+          <span class="chip blue">Python AST · 12 правил · SARIF</span>
+          <h4>agent-diff-guard</h4>
+          <p>Проверка pull request на типичные ошибки ИИ-агентов: читает unified diff и разбирает изменённые Python-файлы через <code>ast</code> CPython без сети, LLM и запуска проверяемого кода.</p>
+          <ul>
+            <li>12 правил (<code>ADG001</code>–<code>ADG012</code>): проглоченные исключения, блокирующий I/O в <code>async def</code>, необъявленные импорты, SQL из строк, SSRF, секреты в коде, ORM-запросы в циклах и вызовы без таймаута</li>
+            <li>Вывод в формате SARIF со ссылками на документацию правил (<code>helpUri</code>)</li>
+            <li>Отчёты только по добавленным строкам diff; зелёный GitHub Actions CI</li>
+          </ul>
+          <div class="rc-links">
+            <a href="https://github.com/foxfordkz-cyber/agent-diff-guard">Репозиторий ↗</a>
+          </div>
+        </article>
+
+        <article class="rc-card">
+          <span class="chip blue">Telegram → Jira · 51 тест</span>
+          <h4>teamtrustgate</h4>
+          <p>Бот, который превращает запросы клиентов из Telegram в Jira Cloud Story с уточнением деталей, поиском дублей и приоритетом.</p>
+          <ul>
+            <li>Провайдеры LLM: Gemini (по умолчанию, с failover на DeepSeek), DeepSeek, OpenAI и Anthropic</li>
+            <li>Детерминированный расчёт RICE в Python (<code>0.4 × reach × impact × confidence × strategy fit</code>), маппинг на приоритет Jira и хранение состояния в SQLite</li>
+            <li>51 тест на <code>pytest</code> + <code>ruff</code> в GitHub Actions на Python 3.11 и 3.12 без внешних ключей</li>
+          </ul>
+          <div class="rc-links">
+            <a href="https://github.com/foxfordkz-cyber/teamtrustgate">Репозиторий ↗</a>
+            <a href="#ttg">Разбор архитектуры</a>
+          </div>
+        </article>
+      </div>
+    </div>
 
     </div>
   </section>
@@ -1079,7 +1150,7 @@ def _parse_boolean(value: Any) -> bool:
       <span class="mtag">ДОСЬЕ ГЕРОЯ</span>
       <h2>Кто такой Дамир</h2>
       <div class="dossier">
-        <figure class="dframe"><img src="art/hero-900.webp" alt="Аниме-версия Дамира за ноутбуком" loading="lazy"><figcaption>Готово — это когда задеплоено и работает.</figcaption></figure>
+        <figure class="dframe"><img src="art/hero-900.webp" width="900" height="506" decoding="async" alt="Аниме-версия Дамира за ноутбуком" loading="lazy"><figcaption>Готово — это когда задеплоено и работает.</figcaption></figure>
         <dl class="dfacts">
           <div><dt>Имя</dt><dd><b>Дамир Карабек</b>, 20 лет, Астана</dd></div>
           <div><dt>Класс</dt><dd>Backend- и ML-разработчик на Python</dd></div>
@@ -1852,6 +1923,9 @@ def _parse_boolean(value: Any) -> bool:
     function css(el,prop,val){ var c=el._c||(el._c={}); if(c[prop]!==val){ c[prop]=val; el.style[prop]=val; } }
     function txt(el,val){ if(el._t!==val){ el._t=val; el.textContent=val; } }
 
+    var tmx=0, tmy=0, mx=0, my=0, g=0, gs=0, W=innerWidth, H=innerHeight, top0=root.getBoundingClientRect().top+scrollY, total=Math.max(1,root.offsetHeight-H);
+    var running=false, last=0, visible=true, lastCur=-1, speedReady=false;
+
     scenes.forEach(function(s,i){
       s.shot=s.querySelector('.ashot'); s.ttl=s.querySelector('.etitle'); s.cardEl=s.querySelector('.acard');
       s.first=i===0; s.style.zIndex=i+1; s.isVis=null;
@@ -1867,10 +1941,10 @@ def _parse_boolean(value: Any) -> bool:
         h.textContent=''; parts.forEach(function(p){ h.appendChild(p); }); s.words=[].slice.call(h.querySelectorAll('.w')); }
     });
 
-    /* speed lines: drawn once into a half-resolution canvas, then only rotated by the GPU */
+    /* speed lines: drawn lazily on first scene cut into a half-resolution canvas, then only rotated by the GPU */
     function drawSpeed(){
-      var w=Math.round(W*.8), h=Math.round(H*.8); if(speed.width===w && speed.height===h) return;
-      speed.width=w; speed.height=h;
+      var w=Math.round(W*.8), h=Math.round(H*.8); if(speed.width===w && speed.height===h && speedReady) return;
+      speed.width=w; speed.height=h; speedReady=true;
       var x=speed.getContext('2d'), cx=w/2, cy=h/2, R=Math.sqrt(w*w+h*h)/2;
       var gr=x.createRadialGradient(cx,cy,R*.22,cx,cy,R*.58); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(1,'rgba(255,255,255,.5)');
       x.fillStyle=gr;
@@ -1878,43 +1952,31 @@ def _parse_boolean(value: Any) -> bool:
         x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+Math.cos(a0)*R, cy+Math.sin(a0)*R); x.lineTo(cx+Math.cos(a1)*R, cy+Math.sin(a1)*R); x.closePath(); x.fill(); }
     }
 
-    /* dust: two seamless tiles per scene colour, drifting up with a CSS animation (no work per frame) */
-    var tiles={}, dustKey='';
+    /* dust: lightweight SVG tiles per scene colour (no CPU PNG encoding), applied lazily on scroll */
+    var tiles={}, dustKey='', dustEnabled=false;
     function rand(seed){ return function(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }; }
-    function makeTile(rgb,size,n,r0,r1,seed,done){
-      var q=Math.min(devicePixelRatio||1,2), c=document.createElement('canvas'); c.width=c.height=Math.round(size*q);
-      var x=c.getContext('2d'), rnd=rand(seed); x.scale(q,q);
-      for(var i=0;i<n;i++){ var px=rnd()*size, py=rnd()*size, r=(r0+rnd()*(r1-r0))*2.2, a=.3+rnd()*.5;
+    function makeSvgTile(rgb,size,n,r0,r1,seed){
+      var rnd=rand(seed), defs='<radialGradient id="g"><stop offset="0%" stop-color="rgb('+rgb+')" stop-opacity="1"/><stop offset="40%" stop-color="rgb('+rgb+')" stop-opacity=".55"/><stop offset="100%" stop-color="rgb('+rgb+')" stop-opacity="0"/></radialGradient>', out='';
+      for(var i=0;i<n;i++){ var px=rnd()*size, py=rnd()*size, r=(r0+rnd()*(r1-r0))*2.2, a=(.3+rnd()*.5).toFixed(2);
         for(var ox=-1;ox<=1;ox++) for(var oy=-1;oy<=1;oy++){ var X=px+ox*size, Y=py+oy*size; if(X<-r||Y<-r||X>size+r||Y>size+r) continue;
-          var gr=x.createRadialGradient(X,Y,0,X,Y,r); gr.addColorStop(0,'rgba('+rgb+','+a+')'); gr.addColorStop(.4,'rgba('+rgb+','+(a*.55)+')'); gr.addColorStop(1,'rgba('+rgb+',0)');
-          x.fillStyle=gr; x.beginPath(); x.arc(X,Y,r,0,6.29); x.fill(); } }
-      if(c.toBlob) c.toBlob(function(b){ done(b?URL.createObjectURL(b):c.toDataURL()); }); else done(c.toDataURL());
-    }
-    function buildTiles(rgb,cb){
-      if(tiles[rgb]){ if(tiles[rgb].urls) cb(tiles[rgb].urls); else tiles[rgb].wait.push(cb); return; }
-      var t=tiles[rgb]={wait:[cb]}, got=[], left=2;
-      function fin(k){ return function(u){ got[k]=u; if(--left===0){ t.urls=got; t.wait.forEach(function(f){ f(got); }); t.wait=[]; } }; }
-      makeTile(rgb,512,10,.4,1.1,7,fin(0)); makeTile(rgb,768,14,.8,2.1,13,fin(1));
+          out+='<circle cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="url(#g)" opacity="'+a+'"/>'; } }
+      return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><defs>'+defs+'</defs>'+out+'</svg>');
     }
     function setDust(rgb){
-      if(!dustLayers.length || rgb===dustKey) return; dustKey=rgb;
-      buildTiles(rgb,function(urls){ if(dustKey!==rgb) return; dustLayers.forEach(function(l,k){ l.style.backgroundImage='url('+urls[k]+')'; }); });
+      if(!dustLayers.length || !dustEnabled || rgb===dustKey) return; dustKey=rgb;
+      if(!tiles[rgb]) tiles[rgb]=[makeSvgTile(rgb,512,10,.4,1.1,7), makeSvgTile(rgb,768,14,.8,2.1,13)];
+      dustLayers.forEach(function(l,k){ l.style.backgroundImage='url("'+tiles[rgb][k]+'")'; });
     }
 
-    var tmx=0, tmy=0, mx=0, my=0, g=0, gs=0, W=innerWidth, H=innerHeight, top0=0, total=1;
-    var running=false, last=0, visible=true, lastCur=-1;
-    function layout(){ W=innerWidth; H=innerHeight; top0=root.getBoundingClientRect().top+scrollY; total=Math.max(1,root.offsetHeight-H); drawSpeed(); }
-    function measure(){ g=clamp((scrollY-top0)/total)*(E-1+0.9); kick(); }
+    function layout(){ W=innerWidth; H=innerHeight; top0=root.getBoundingClientRect().top+scrollY; total=Math.max(1,root.offsetHeight-H); speedReady=false; }
+    function measure(){ if(!dustEnabled && visible && scrollY>20){ dustEnabled=true; lastCur=-1; } g=clamp((scrollY-top0)/total)*(E-1+0.9); kick(); }
     function kick(){ if(!running && visible){ running=true; last=0; requestAnimationFrame(frame); } }
     addEventListener('scroll',measure,{passive:true});
     addEventListener('resize',function(){ layout(); measure(); });
     addEventListener('load',function(){ layout(); measure(); });
     addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'){ tmx=e.clientX/innerWidth-.5; tmy=e.clientY/innerHeight-.5; kick(); } },{passive:true});
     new IntersectionObserver(function(es){ visible=es[es.length-1].isIntersecting; if(visible) kick(); }).observe(root);
-    layout(); measure(); gs=g;
-    // prepare the other scene colours while the browser is idle, so a scene cut never waits for them
-    (window.requestIdleCallback||function(f){ setTimeout(f,1500); })(function(){
-      scenes.forEach(function(s){ buildTiles(s.getAttribute('data-dust'),function(){}); }); });
+    measure(); gs=g;
 
     function frame(t){
       if(!visible){ running=false; return; }
@@ -1971,7 +2033,7 @@ def _parse_boolean(value: Any) -> bool:
       var nb=Math.round(gs), d=Math.abs(gs-(nb-T*.5)), fl=(!reduce && nb>0 && nb<E) ? clamp(1-d/(T*.55)) : 0;
       css(flash,'opacity',(fl*.5).toFixed(3)); css(flash,'visibility',fl>0?'visible':'hidden');
       css(speed,'opacity',(fl*.75).toFixed(3)); css(speed,'visibility',fl>0?'visible':'hidden');
-      if(fl>0) css(speed,'transform','rotate('+(gs*40).toFixed(1)+'deg) scale('+(1+fl*.2).toFixed(3)+')');
+      if(fl>0){ drawSpeed(); css(speed,'transform','rotate('+(gs*40).toFixed(1)+'deg) scale('+(1+fl*.2).toFixed(3)+')'); }
       // episode counter and progress bar
       var sc2=scenes[cur]; txt(epNum,'0'+cur+' / 0'+(E-1)); txt(epName,sc2.getAttribute('data-name'));
       css(epBar,'transform','scaleX('+clamp(gs-cur).toFixed(3)+')');

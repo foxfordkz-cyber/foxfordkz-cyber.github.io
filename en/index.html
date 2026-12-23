@@ -1,0 +1,2062 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damir Karabek — Backend &amp; ML Developer</title>
+<meta name="description" content="Damir Karabek — Python backend and ML developer from Astana. An anime-styled story of my projects and a live backend you can try to break right on the page.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23050505'/%3E%3Cpath d='M7 22c4-7 11-12 22-14-4 5-5 10-4 14-5-2-10-1-18 0z' fill='%23F2C14E'/%3E%3C/svg%3E">
+<link rel="preload" as="image" imagesrcset="../art/hero-900.webp 900w, ../art/hero-1536.webp 1536w" imagesizes="100vw" fetchpriority="high">
+<link rel="alternate" hreflang="ru" href="https://foxfordkz-cyber.github.io/">
+<link rel="alternate" hreflang="en" href="https://foxfordkz-cyber.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://foxfordkz-cyber.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --bg:#050505; --surface:#0E0E10; --raised:#16161A; --line:rgba(255,255,255,.12); --line2:rgba(255,255,255,.22);
+  --text:#F3F1EA; --muted:#C2BFB5; --dim:#97948B;
+  --gold:#F2C14E; --gold2:#FFE7A3; --ok:#7BD88F; --red:#FF7A6E;
+  --sans:"Onest", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg); scroll-behavior:smooth; scroll-padding-top:80px}
+body{margin:0; background:var(--bg); color:var(--text); font:17px/1.6 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden}
+a{color:var(--gold)}
+a:focus-visible, button:focus-visible, input:focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:6px}
+img{max-width:100%; display:block}
+.wrap{max-width:1200px; margin:0 auto; padding:0 32px}
+@media (max-width:600px){ .wrap{padding:0 16px} body{font-size:16.5px} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+
+/* buttons */
+.btns{display:flex; flex-wrap:wrap; gap:10px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:11px 20px; border-radius:12px; font:600 15.5px var(--sans); text-decoration:none; cursor:pointer; border:1px solid transparent}
+.btn-w{background:var(--gold); color:#000}
+.btn-w:hover{background:var(--gold2)}
+.btn-o{border-color:var(--line2); color:var(--text); background:rgba(255,255,255,.03)}
+.btn-o:hover{border-color:var(--text)}
+.btn-s{min-height:40px; padding:8px 14px; font-size:14.5px; border-radius:10px}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:40; background:rgba(6,6,6,.95); border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; height:66px}
+.logo{display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:700}
+.logo svg{width:34px; height:34px}
+.nav nav{display:flex; gap:26px}
+.nav nav a{color:var(--muted); text-decoration:none; font-size:15px}
+.nav nav a:hover{color:var(--text)}
+.nav .right{display:flex; gap:8px}
+@media (max-width:900px){ .nav nav{display:none} }
+@media (max-width:480px){ .nav .right .btn-o:not([hreflang]){display:none} }
+
+/* hero */
+.hero{position:relative; height:calc(100vh - 66px); min-height:620px; max-height:980px; overflow:hidden; background:#000}
+#sky{position:absolute; inset:0; width:100%; height:100%; display:block}
+.hero-txt{position:absolute; left:0; right:0; bottom:20vh; z-index:2}
+.badge{display:inline-flex; flex-direction:column; gap:2px; border:1px solid rgba(123,216,143,.4); background:rgba(10,20,12,.75); border-radius:14px; padding:10px 16px; margin-bottom:22px}
+.badge b{display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px}
+.badge b i{width:9px; height:9px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px rgba(123,216,143,.2)}
+.badge span{font:13.5px var(--mono); color:var(--muted); padding-left:19px}
+.hero h1{margin:0; font-weight:800; font-size:clamp(40px,6vw,80px); line-height:1; letter-spacing:-.035em}
+.hero h1 small{display:block; font-size:.5em; font-weight:600; letter-spacing:-.02em; color:var(--gold); margin-top:12px}
+.hero p.lead{max-width:44ch; color:var(--muted); font-size:clamp(17px,1.6vw,20px); margin:18px 0 26px}
+.hero p.lead b{color:var(--text); font-weight:500}
+@media (max-width:700px){ .hero{height:auto; min-height:0} #sky{position:absolute} .hero-txt{position:relative; bottom:auto; padding:26vh 0 15vh} }
+
+/* section frame */
+section{padding:120px 0 0}
+h2{font-weight:800; font-size:clamp(34px,4.6vw,60px); line-height:1.02; letter-spacing:-.035em; margin:0 0 14px}
+.sub{color:var(--muted); max-width:60ch; margin:0 0 36px; font-size:18px}
+.rv{opacity:0; transform:translateY(26px); transition:opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1; transform:none}
+
+/* Қыран — the guide */
+.guide{display:flex; align-items:flex-end; gap:16px; margin:0 0 34px; max-width:760px}
+.guide svg{flex:0 0 92px; width:92px; height:92px}
+.say{position:relative; background:var(--raised); border:1px solid rgba(242,193,78,.4); border-radius:18px 18px 18px 4px; padding:14px 18px 15px; font-size:17px; line-height:1.5}
+.say small{display:block; font:600 12px var(--mono); color:var(--gold); letter-spacing:.14em; margin-bottom:4px}
+.kyran .blink{transform-box:fill-box; transform-origin:center; animation:blink 6s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)} 48%{transform:scaleY(.08)}}
+.kyran .pupil{transition:transform .15s; transform:translate(var(--px,0px),var(--py,0px))}
+@media (max-width:600px){ .guide svg{flex-basis:64px; width:64px; height:64px} .say{font-size:16px} }
+
+/* LAB: real Break My Backend API console */
+.api-bar{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 18px; margin-bottom:20px; border:1px solid var(--line2); border-radius:14px; background:var(--surface)}
+.api-stat{display:flex; align-items:center; gap:10px; min-width:0; font-size:15px}
+.api-dot{flex:0 0 10px; width:10px; height:10px; border-radius:50%; background:var(--dim)}
+.api-dot.ok{background:var(--ok); box-shadow:0 0 0 4px rgba(123,216,143,.22)}
+.api-dot.wake{background:var(--gold); box-shadow:0 0 0 4px rgba(242,193,78,.28); animation:apiPulse 1.2s ease-in-out infinite}
+.api-dot.err{background:var(--red); box-shadow:0 0 0 4px rgba(255,122,110,.25)}
+@keyframes apiPulse{0%,100%{transform:scale(1); opacity:1} 50%{transform:scale(1.35); opacity:.55}}
+.api-tools{display:flex; align-items:center; flex-wrap:wrap; gap:8px}
+.api-host{font:13px var(--mono); color:var(--muted); background:var(--raised); border:1px solid var(--line2); padding:6px 10px; border-radius:3px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.lab-grid{display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:20px; align-items:start}
+.panel-c{border:1px solid var(--line2); border-radius:18px; background:var(--surface); padding:22px}
+.lab-tabs{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; padding-bottom:14px; border-bottom:2px solid var(--line2)}
+.lab-tabs button{background:var(--raised); border:2px solid rgba(243,241,234,.45); color:var(--muted); font:700 13.5px var(--sans); padding:8px 12px; border-radius:3px; cursor:pointer; min-height:40px}
+.lab-tabs button:hover{border-color:var(--ink); color:var(--text)}
+.lab-tabs button[aria-selected="true"]{background:var(--gold); color:#000; border-color:#000; box-shadow:3px 3px 0 var(--ink)}
+.lab-pane[hidden]{display:none}
+.scen-desc{margin:0 0 14px; color:var(--muted); font-size:15px; line-height:1.5}
+.draft{border:1px dashed rgba(242,193,78,.6); border-radius:14px; padding:14px 16px; margin-bottom:16px}
+.draft h3{margin:0 0 8px; font:600 12.5px var(--mono); color:var(--gold); letter-spacing:.04em}
+.draft dl{display:grid; grid-template-columns:auto 1fr; gap:5px 14px; margin:0; font-size:14.5px}
+.draft dt{color:var(--dim)} .draft dd{margin:0; font-family:var(--mono); font-size:13.5px; overflow-wrap:anywhere}
+.draft .key{font:13px var(--mono); color:var(--muted); margin-top:10px; display:flex; align-items:center; flex-wrap:wrap; gap:8px}
+.draft .key code{color:var(--gold2); background:rgba(242,193,78,.1); padding:2px 6px; border-radius:3px}
+.n-pick{display:inline-flex; gap:4px; margin-left:4px}
+.n-pick button{background:var(--raised); color:var(--muted); border:1px solid var(--line2); border-radius:3px; font:700 12.5px var(--mono); padding:3px 9px; min-height:30px; cursor:pointer}
+.n-pick button[aria-pressed="true"]{background:var(--text); color:#000; border-color:var(--text)}
+.sql-field{margin-top:10px; display:grid; gap:6px}
+.sql-field label{font:600 12.5px var(--mono); color:var(--muted)}
+.sql-field input{width:100%; background:#050505; color:var(--text); border:2px solid var(--line2); border-radius:3px; padding:9px 12px; font:14px var(--mono); min-height:42px}
+.sql-field input:focus{border-color:var(--gold)}
+.acts{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.acts button{background:var(--raised); color:var(--text); border:1px solid var(--line2); border-radius:12px; padding:12px; font:600 14.5px var(--sans); text-align:left; cursor:pointer; line-height:1.3; min-height:56px}
+.acts button small{display:block; color:var(--dim); font-size:12.5px; font-weight:400; margin-top:3px}
+.acts button:hover:not(:disabled){border-color:var(--text)}
+.acts button.main{background:var(--gold); color:#000; border-color:var(--gold)} .acts button.main small{color:#3a3000}
+.acts button:disabled{opacity:.5; cursor:wait}
+.acts button.full{grid-column:1 / -1}
+.right{display:grid; gap:18px; grid-template-rows:auto auto auto}
+.db{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line2); border-radius:18px; overflow:hidden}
+.db div{background:var(--surface); padding:14px 12px}
+.db b{display:block; font-weight:800; font-size:clamp(18px,2vw,26px); line-height:1.1; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:color .3s}
+.db span{display:block; font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.25}
+.db .bad b{color:var(--red)} .db .good b{color:var(--ok)} .db .warn b{color:var(--gold)}
+.term{background:#020202; border:1px solid var(--line2); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; min-height:290px}
+.term .win-bar{justify-content:space-between}
+.win-left{display:flex; align-items:center; gap:8px; min-width:0}
+.win-act{background:none; border:1px solid var(--line2); color:var(--muted); font:600 12px var(--mono); padding:4px 9px; border-radius:3px; cursor:pointer; flex:0 0 auto; min-height:30px}
+.win-act:hover{color:var(--text); border-color:var(--text)}
+.log{flex:1; margin:0; padding:12px 14px; font:13px/1.55 var(--mono); color:#D6D3CA; overflow:auto; max-height:360px; list-style:none}
+.log li{padding:8px 0; border-bottom:1px solid rgba(255,255,255,.08); animation:logIn .2s both}
+.log li:last-child{border-bottom:0}
+.log .row-top{display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px}
+.log .st{font-weight:700; padding:1px 6px; border-radius:3px; font-size:12px}
+.log .st.ok{background:rgba(123,216,143,.16); color:var(--ok); border:1px solid rgba(123,216,143,.45)}
+.log .st.warn{background:rgba(242,193,78,.16); color:var(--gold); border:1px solid rgba(242,193,78,.45)}
+.log .st.err{background:rgba(255,122,110,.16); color:var(--red); border:1px solid rgba(255,122,110,.5)}
+.log .lat{color:var(--dim); font-size:12px}
+.log .hdrs{display:flex; flex-wrap:wrap; gap:5px; margin-top:5px}
+.log .hdr{font-size:11.5px; color:#E6E2D8; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); padding:1px 6px; border-radius:3px}
+.log .hdr.hl{border-color:rgba(242,193,78,.55); color:var(--gold2)}
+.log .body{margin-top:4px; color:#B9B5AC; font-size:12.5px; white-space:pre-wrap; overflow-wrap:anywhere}
+.log .curl-mini{margin-left:auto; background:none; border:1px solid var(--line2); color:var(--muted); font:600 11.5px var(--mono); padding:2px 7px; border-radius:3px; cursor:pointer; min-height:26px}
+.log .curl-mini:hover{color:var(--gold); border-color:var(--gold)}
+@keyframes logIn{from{opacity:0; transform:translateY(4px)}}
+.log .t{color:#8A877F} .log .ok{color:var(--ok)} .log .warn{color:var(--gold)} .log .err{color:var(--red)} .log .sql{color:#8CC8FF}
+.curl-box{background:#060607; border:1px solid var(--line2); overflow:hidden}
+.curl-box .win-bar{justify-content:space-between}
+.curl-box pre{margin:0; padding:12px 14px; font:12.5px/1.55 var(--mono); color:#E6E2D8; white-space:pre-wrap; overflow-wrap:anywhere; max-height:150px; overflow:auto}
+.verdict{margin-top:20px; padding:16px 20px; border-radius:14px; font-size:16px; border:1px solid var(--line2); background:var(--surface); line-height:1.5}
+.verdict.good{border-color:rgba(123,216,143,.55)} .verdict.bad{border-color:rgba(255,122,110,.6)} .verdict.warn{border-color:rgba(242,193,78,.6)}
+.verdict b{font-weight:700}
+.lab-foot{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+@media (max-width:960px){ .lab-grid{grid-template-columns:1fr} }
+@media (max-width:600px){ .db{grid-template-columns:1fr 1fr} }
+@media (max-width:480px){ .acts{grid-template-columns:1fr} .api-bar{padding:12px 14px} .panel-c{padding:16px} }
+
+/* window chrome (code, terminal, screenshots) */
+.win{background:#060607; border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.win-bar{display:flex; align-items:center; gap:8px; padding:11px 14px; border-bottom:1px solid var(--line); background:#111113}
+.win-bar i{width:10px; height:10px; border-radius:50%; background:#2C2C31}
+.win-bar span{margin-left:8px; font:13px var(--mono); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+pre{margin:0; padding:18px 20px; overflow:auto; font:13.5px/1.65 var(--mono); color:#D6D3CA; tab-size:4}
+.k{color:#C9A0FF} .s{color:#B9E28C} .c{color:#77746D; font-style:italic} .n{color:#F2C14E} .f{color:#8CC8FF} .p{color:#FF9E7A}
+
+/* projects grid */
+.cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+.card{display:flex; flex-direction:column; border:1px solid var(--line); border-radius:20px; background:var(--surface); overflow:hidden; transition:border-color .3s, transform .3s}
+.card:hover{border-color:rgba(242,193,78,.5); transform:translateY(-3px)}
+.card .media{aspect-ratio:16/10; background:#111; overflow:hidden; border-bottom:1px solid var(--line)}
+.card .media img{width:100%; height:100%; object-fit:cover; object-position:top}
+.card .media.phones-m{display:flex; align-items:center; justify-content:center; gap:14px; padding:18px; background:radial-gradient(circle at 50% 40%, #222226, #0d0d0f)}
+.card .media.phones-m img{width:auto; height:100%; object-fit:contain; border-radius:16px}
+.card .body{padding:22px 24px 24px; display:flex; flex-direction:column; flex:1}
+.tag{align-self:flex-start; font:600 13px var(--mono); color:#000; background:var(--gold); border-radius:6px; padding:3px 9px; margin-bottom:12px}
+.tag.alt{background:transparent; color:var(--gold); border:1px solid rgba(242,193,78,.5)}
+.card h3{margin:0 0 8px; font-size:26px; letter-spacing:-.02em; font-weight:800}
+.card p{margin:0 0 18px; color:var(--muted)}
+.card .btns{margin-top:auto}
+.more{margin-top:28px; border-top:1px solid var(--line)}
+.more a{display:grid; grid-template-columns:minmax(0,220px) 1fr auto; gap:16px; align-items:baseline; padding:16px 4px; border-bottom:1px solid var(--line); color:var(--text); text-decoration:none}
+.more a:hover{background:rgba(255,255,255,.03)}
+.more a b{font-weight:700} .more a span{color:var(--muted)} .more a em{font-style:normal; color:var(--gold); font-weight:600; white-space:nowrap}
+@media (max-width:820px){ .cards{grid-template-columns:1fr} .more a{grid-template-columns:1fr; gap:2px} }
+
+/* cases */
+.case{border:1px solid var(--line); border-radius:20px; background:var(--surface); margin-bottom:24px; overflow:hidden; scroll-margin-top:90px}
+.case-top{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; padding:34px 34px 26px}
+.chip{display:inline-block; font:600 13px var(--mono); padding:4px 11px; border-radius:6px; background:var(--gold); color:#000}
+.chip.blue{background:transparent; color:var(--gold); border:1px solid rgba(242,193,78,.5)}
+.case h3{font-weight:800; font-size:clamp(26px,3vw,36px); line-height:1.05; letter-spacing:-.03em; margin:14px 0 10px}
+.case .one{color:var(--muted); font-size:17.5px; margin:0}
+.facts{display:grid; gap:14px; align-content:start; margin:0}
+.fact{display:grid; grid-template-columns:110px 1fr; gap:14px; font-size:16px; padding-bottom:14px; border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0; padding-bottom:0}
+.fact dt{color:var(--dim); font-weight:600}
+.fact dd{margin:0; color:#DDDAD1}
+.fact dd b{color:var(--text)}
+.tabs{display:flex; gap:4px; padding:0 34px; border-bottom:1px solid var(--line); overflow-x:auto}
+.tabs button{background:none; border:0; color:var(--muted); font:600 15.5px var(--sans); padding:13px 14px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--text); border-bottom-color:var(--gold)}
+.panel{padding:28px 34px 34px}
+.panel[hidden]{display:none}
+.case-links{display:flex; flex-wrap:wrap; gap:18px; padding:0 34px 28px; font-weight:600; font-size:15.5px}
+.arch{display:flex; align-items:stretch; overflow-x:auto; padding:6px 2px 10px}
+.node{flex:1 0 150px; min-width:150px; background:var(--raised); border:1px solid var(--line2); border-radius:12px; padding:14px 14px 12px}
+.node small{display:block; font:12px var(--mono); color:var(--dim); margin-bottom:6px}
+.node b{display:block; font-size:15.5px; margin-bottom:4px}
+.node span{display:block; font-size:14px; color:var(--muted); line-height:1.45}
+.node.ai{border-color:rgba(242,193,78,.55)} .node.ai small{color:var(--gold)}
+.node.db{border-color:rgba(140,200,255,.45)} .node.db small{color:#8CC8FF}
+.stack-col{flex:1 0 170px; min-width:170px; display:grid; gap:8px}
+.stack-col .node{min-width:0}
+.arr{flex:0 0 34px; position:relative; align-self:center; height:2px; background:linear-gradient(90deg, var(--line2), var(--gold))}
+.arr::after{content:""; position:absolute; right:-1px; top:-4px; border:5px solid transparent; border-left:7px solid var(--gold)}
+.arch-note{color:var(--muted); font-size:16px; margin:18px 0 0; max-width:80ch}
+.arch-note b{color:var(--text)}
+.shot{border:1px solid var(--line2); border-radius:12px; overflow:hidden; max-width:980px}
+.shot img{width:100%; height:auto; background:#fff}
+.phones{display:flex; gap:20px; justify-content:center; flex-wrap:wrap}
+.phones figure{margin:0; width:190px}
+.phones img{width:100%; height:auto; border-radius:24px; border:1px solid var(--line2); background:#fff}
+.phones figcaption{font-size:14px; color:var(--muted); margin-top:10px; text-align:center}
+.bars{display:grid; gap:24px; max-width:760px}
+.bar-row b{display:block; margin-bottom:8px; font-size:16px}
+.bar-row .pair{display:grid; grid-template-columns:120px minmax(0,1fr) 76px; align-items:center; gap:12px; font-size:14.5px; color:var(--muted); margin-bottom:6px}
+.eval{max-width:760px} .eval + .eval{margin-top:30px; padding-top:26px; border-top:1px solid var(--line)}
+.eval h4{margin:0 0 6px; font-size:17px; font-weight:700}
+.eval-meta{margin:0 0 18px; font:13px/1.55 var(--mono); color:var(--dim)}
+.eval-note{margin:16px 0 0; color:var(--muted); font-size:15.5px; max-width:72ch}
+.eval h4 + .eval-note{margin-top:0}
+.node.graph-opt{border-style:dashed}
+@media (max-width:420px){ .bar-row .pair{grid-template-columns:88px minmax(0,1fr) 64px; gap:8px; font-size:13.5px} .pair .v{font-size:13px} }
+.track{height:10px; border-radius:6px; background:var(--raised); overflow:hidden}
+.fill{height:100%; border-radius:6px; background:var(--dim); width:0; transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.fill.new{background:linear-gradient(90deg, var(--gold), var(--gold2))}
+.pair .v{color:var(--text); font:500 14px var(--mono); text-align:right}
+@media (max-width:820px){
+  .case-top{grid-template-columns:1fr; gap:22px; padding:24px 20px 20px}
+  .tabs{padding:0 10px} .panel{padding:22px 16px 26px} .case-links{padding:0 20px 24px}
+  .fact{grid-template-columns:1fr; gap:2px}
+}
+@media (max-width:700px){
+  .arch{flex-direction:column}
+  .node, .stack-col{flex:none; min-width:0}
+  .arr{flex:0 0 26px; width:2px; height:26px; align-self:center; background:linear-gradient(var(--line2), var(--gold))}
+  .arr::after{right:auto; left:-4px; top:auto; bottom:-1px; border:5px solid transparent; border-top:7px solid var(--gold)}
+}
+@media (max-width:520px){ .phones figure{width:calc(50% - 10px)} }
+
+/* about */
+.about{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:56px}
+.about .big{font-size:clamp(21px,2.2vw,27px); line-height:1.4; margin:0 0 18px}
+.about .big em{font-style:normal; color:var(--gold)}
+.about p{color:var(--muted); margin:0 0 16px}
+.rules{margin-top:24px; border-top:1px solid var(--line)}
+.rules div{display:grid; grid-template-columns:48px 1fr; padding:14px 0; border-bottom:1px solid var(--line)}
+.rules b{font:600 14px var(--mono); color:var(--gold); padding-top:2px}
+.tl{list-style:none; margin:0; padding:0; position:relative}
+.tl::before{content:""; position:absolute; left:6px; top:8px; bottom:8px; width:2px; background:linear-gradient(var(--line2), var(--gold) 85%)}
+.tl li{position:relative; padding:0 0 24px 36px}
+.tl li::before{content:""; position:absolute; left:0; top:7px; width:14px; height:14px; border-radius:50%; background:var(--bg); border:2px solid var(--text)}
+.tl li.hl::before{background:var(--gold); border-color:var(--gold)}
+.tl li.next::before{border-style:dashed; border-color:var(--ok)}
+.tl time{display:block; font:13px var(--mono); color:var(--dim)}
+.tl b{display:block; font-size:17px; margin:2px 0}
+.tl span{color:var(--muted); font-size:15.5px}
+.nums{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:18px; overflow:hidden; margin-top:56px}
+.num{background:var(--surface); padding:24px 22px}
+.num b{display:block; font-weight:800; font-size:clamp(30px,3.6vw,46px); line-height:1; letter-spacing:-.03em}
+.num b em{font-style:normal; color:var(--gold)}
+.num span{display:block; color:var(--muted); font-size:15px; margin-top:10px}
+.skills{display:flex; flex-wrap:wrap; gap:8px; margin-top:28px}
+.skills span{font:13.5px var(--mono); border:1px solid var(--line2); border-radius:999px; padding:5px 12px; color:#DDDAD1}
+@media (max-width:900px){ .about{grid-template-columns:1fr; gap:40px} .nums{grid-template-columns:1fr 1fr} }
+
+/* contact */
+.contact{padding:130px 0 90px}
+.cta-box{border:1px solid rgba(242,193,78,.45); border-radius:24px; padding:clamp(26px,5vw,56px); background:radial-gradient(120% 140% at 100% 0%, rgba(242,193,78,.12), transparent 60%), var(--surface)}
+.cta-box h2{font-size:clamp(38px,6vw,76px)}
+.cta-box p{color:var(--muted); font-size:18px; max-width:56ch; margin:0 0 26px}
+.clist{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:30px}
+.clist a{display:block; border:1px solid var(--line2); border-radius:14px; padding:14px 16px; text-decoration:none; color:var(--text); background:rgba(0,0,0,.3)}
+.clist a:hover{border-color:var(--gold)}
+.clist small{display:block; color:var(--dim); font:12.5px var(--mono); margin-bottom:4px}
+.clist span{font-weight:600; overflow-wrap:anywhere}
+@media (max-width:900px){ .clist{grid-template-columns:1fr 1fr} }
+@media (max-width:480px){ .clist{grid-template-columns:1fr} }
+footer{color:var(--dim); font-size:14px; padding:24px 0 40px; border-top:1px solid var(--line)}
+footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+/* recruiter dialog */
+dialog.rec{width:min(700px,calc(100vw - 24px)); max-height:calc(100vh - 24px); padding:0; border:1px solid rgba(242,193,78,.5); border-radius:20px; background:#0D0D0F; color:var(--text); overflow:auto}
+dialog.rec::backdrop{background:rgba(0,0,0,.75); backdrop-filter:blur(6px)}
+.rec-in{padding:28px 30px}
+.rec-top{display:flex; gap:16px; align-items:center}
+.rec-top svg{width:70px; height:70px; flex:0 0 70px}
+.rec-top h3{margin:0; font-size:28px; letter-spacing:-.02em}
+.rec-top p{margin:2px 0 0; color:var(--muted)}
+.rec-x{margin-left:auto; align-self:flex-start; background:none; border:1px solid var(--line2); color:var(--text); width:40px; height:40px; border-radius:50%; font-size:18px; cursor:pointer; flex:0 0 auto}
+.rec-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:22px 0}
+.rec-grid div{background:#121215; padding:14px 16px}
+.rec-grid small{display:block; font:12px var(--mono); color:var(--dim); margin-bottom:4px}
+.rec-grid b{font-size:15.5px}
+.rec ol{margin:0 0 22px; padding:0; list-style:none}
+.rec ol li{display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:11px 0; border-top:1px solid var(--line)}
+.rec ol li span{color:var(--muted); font-size:15px}
+.rec ol li a{font-weight:600; white-space:nowrap}
+@media (max-width:600px){ .rec-in{padding:22px 18px} .rec-grid{grid-template-columns:1fr} .rec ol li{flex-direction:column; gap:2px} }
+
+/* mobile bottom bar */
+.mcta{position:fixed; left:10px; right:10px; bottom:10px; z-index:50; display:none; align-items:center; gap:8px; background:rgba(18,18,20,.97); border:1px solid var(--line2); border-radius:16px; padding:8px 8px 8px 14px; transform:translateY(140%); transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mcta.show{transform:none}
+.mcta span{flex:1; font-size:14px; color:var(--muted); line-height:1.25}
+.mcta span b{display:block; color:var(--text)}
+@media (max-width:820px){ .mcta{display:flex} footer{padding-bottom:100px} }
+/* ===== ANIME STORY ===== */
+.anime{position:relative; height:1350vh; background:#000; padding:0!important}
+.anime .stage{position:sticky; top:0; height:100vh; overflow:hidden; background:#000}
+.scene{position:absolute; inset:0; visibility:hidden; --fx:60%}
+.scene.vis{visibility:visible}
+.ashot{position:absolute; inset:-4%; will-change:transform}
+.ashot img{width:100%; height:100%; object-fit:cover; object-position:var(--fx) 50%; display:block}
+.vign{position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 42%, rgba(0,0,0,0) 62%),
+             linear-gradient(0deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,0) 34%),
+             linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 18%)}
+.scene .inner{position:absolute; inset:0; max-width:1240px; margin:0 auto; padding:0 32px}
+/* episode title card */
+.etitle{position:absolute; left:32px; top:50%; transform:translateY(-50%); max-width:820px; opacity:0; will-change:opacity, transform}
+.etitle .no{display:inline-flex; align-items:center; gap:10px; font:700 14px var(--mono); color:#000; background:var(--gold); padding:5px 12px; letter-spacing:.14em; transform:skewX(-10deg)}
+.etitle h2{margin:18px 0 0; font:800 clamp(38px,5.2vw,80px)/.95 var(--sans); letter-spacing:-.035em; color:#fff; text-transform:uppercase;
+  text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.etitle h2 em{font-style:normal; color:var(--gold)}
+.etitle h1{margin:18px 0 10px; font:800 clamp(56px,8.6vw,132px)/.88 var(--sans); letter-spacing:-.045em; color:#fff; text-transform:uppercase; text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.etitle .role{font-size:clamp(17px,1.7vw,21px); color:#E8E4DA; margin:0 0 24px}
+.etitle .role b{color:var(--gold)}
+/* fansub subtitles */
+.subs{position:absolute; left:0; right:0; bottom:10vh; text-align:center; padding:0 24px; pointer-events:none}
+.subs p{position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:min(980px, calc(100% - 48px)); margin:0; opacity:0;
+  font:700 clamp(19px,2.1vw,30px)/1.3 var(--sans); color:#FFE45C; letter-spacing:.005em;
+  text-shadow:-2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 2px 0 #000, 0 -2px 0 #000, 2px 0 0 #000, -2px 0 0 #000, 0 6px 18px rgba(0,0,0,.7)}
+.subs p .who{color:#fff}
+.subs p .caret{display:inline-block; width:.5em; color:#FFE45C}
+/* fact card */
+.acard{position:absolute; right:32px; top:50%; width:min(420px, 38vw); transform:translateY(-50%); opacity:0; pointer-events:none;
+  background:rgba(8,8,12,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.16); border-radius:20px; padding:24px 24px 22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.acard{will-change:opacity, translate}
+.acard.on{pointer-events:auto}
+.acard .atag{display:inline-block; font:700 12.5px var(--mono); letter-spacing:.08em; color:#000; background:var(--gold); border-radius:6px; padding:3px 9px; margin-bottom:12px}
+.acard h3{margin:0 0 8px; font-size:28px; letter-spacing:-.02em; font-weight:800}
+.acard p{margin:0 0 16px; color:#D9D5CB; font-size:15.5px}
+.acard .afacts{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:rgba(255,255,255,.12); border-radius:12px; overflow:hidden; margin-bottom:18px}
+.acard .afacts div{background:rgba(14,14,18,.95); padding:12px 12px 11px}
+.acard .afacts b{display:block; font-size:19px; font-weight:800; letter-spacing:-.02em; color:#fff; white-space:nowrap}
+.acard .afacts span{display:block; font-size:12.5px; color:#A9A59C; margin-top:4px; line-height:1.3}
+.acard .btns{gap:8px}
+/* overlays */
+/* dust: two tiles drifting up, moved by the GPU only */
+.dust{position:absolute; inset:0; z-index:20; pointer-events:none; overflow:hidden}
+.dust i{position:absolute; left:0; right:0; top:0; height:calc(100% + 512px); background-size:512px 512px; will-change:transform; animation:dustA 60s linear infinite}
+.dust i + i{height:calc(100% + 768px); background-size:768px 768px; animation:dustB 34s linear infinite, twinkle 4.5s ease-in-out infinite alternate}
+@keyframes dustA{to{transform:translate3d(0,-512px,0)}}
+@keyframes dustB{to{transform:translate3d(0,-768px,0)}}
+@keyframes twinkle{from{opacity:.45} to{opacity:1}}
+.speed{position:absolute; left:-30%; top:-30%; width:160%; height:160%; z-index:21; pointer-events:none; opacity:0; visibility:hidden; will-change:transform, opacity}
+.flash{position:absolute; inset:0; z-index:22; background:#fff; opacity:0; visibility:hidden; pointer-events:none; will-change:opacity}
+.ahud{position:absolute; left:0; right:0; top:84px; z-index:23; pointer-events:none}
+.ahud .inner{max-width:1240px; margin:0 auto; padding:0 32px; display:flex; align-items:center; gap:14px; font:600 12.5px var(--mono); letter-spacing:.14em; color:#fff}
+.ahud #epName{color:rgba(255,255,255,.7)}
+.ahud i{flex:0 0 120px; height:2px; background:rgba(255,255,255,.25); position:relative; border-radius:2px}
+.ahud i b{position:absolute; left:0; top:0; bottom:0; width:100%; background:var(--gold); border-radius:2px; transform-origin:0 50%; transform:scaleX(0)}
+.cue{position:absolute; right:32px; bottom:24px; z-index:23; font:600 12px var(--mono); letter-spacing:.2em; color:rgba(255,255,255,.75); display:flex; flex-direction:column; align-items:center; gap:6px}
+.cue i{width:1px; height:26px; background:linear-gradient(#fff, transparent); animation:cue 1.6s infinite}
+@keyframes cue{0%{transform:scaleY(0); transform-origin:top} 50%{transform:scaleY(1); transform-origin:top} 51%{transform-origin:bottom} 100%{transform:scaleY(0); transform-origin:bottom}}
+@media (max-width:820px){
+  .vign{background:linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,0) 70%), linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 20%)}
+  .etitle{left:16px; right:16px; top:auto; bottom:26vh; transform:none; max-width:none}
+  .etitle h1{font-size:54px} .etitle h2{font-size:38px}
+  .subs{bottom:12vh} .subs p{font-size:18px}
+  .acard{left:12px; right:12px; top:auto; bottom:12px; width:auto; transform:none; padding:18px 18px 16px}
+  .acard h3{font-size:23px} .acard p{font-size:14.5px; margin-bottom:12px} .acard .afacts b{font-size:16px}
+  .ahud{top:76px} .ahud .inner{padding:0 16px} .ahud i{flex-basis:70px}
+}
+@media (prefers-reduced-motion: reduce){ .speed{display:none} }
+/* fallback without JS */
+.anime.flat{height:auto} .anime.flat .stage{position:relative; height:auto; overflow:visible} .anime.flat .scene{position:relative; visibility:visible; height:100vh; margin-bottom:2px}
+.anime.flat .etitle, .anime.flat .acard, .anime.flat .subs p{opacity:1} .anime.flat .speed, .anime.flat .flash, .anime.flat .ahud, .anime.flat .cue{display:none}
+
+.logo .mono{display:grid; place-items:center; width:34px; height:34px; border:1px solid var(--line2); border-radius:9px; font:700 13px var(--mono); color:var(--gold)}
+.more .mrow{display:grid; grid-template-columns:minmax(0,220px) 1fr auto; gap:16px; align-items:baseline; padding:16px 4px; border-bottom:1px solid var(--line)}
+.more .mrow b{font-weight:700} .more .mrow span{color:var(--muted)} .more .mrow em{font-style:normal; color:var(--dim); font-weight:600; white-space:nowrap}
+@media (max-width:820px){ .more .mrow{grid-template-columns:1fr; gap:2px} }
+
+/* ===== MANGA LANGUAGE: one visual system under the anime story ===== */
+:root{--ink:#F3F1EA; --paper:#0A0A0A}
+body{background:#060606}
+main > section:not(.anime){position:relative}
+main > section:not(.anime)::before{content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.075) 1px, transparent 1.4px); background-size:7px 7px;
+  -webkit-mask:linear-gradient(180deg,#000 0,transparent 420px); mask:linear-gradient(180deg,#000 0,transparent 420px)}
+main > section:not(.anime) > .wrap{position:relative}
+.mtag{display:inline-block; font:800 13px var(--sans); letter-spacing:.14em; color:#000; background:var(--ink); padding:6px 13px; transform:skewX(-10deg); box-shadow:4px 4px 0 var(--gold); margin-bottom:20px}
+section h2{text-wrap:balance}
+/* panels: thick ink border + offset ghost panel */
+.api-bar, .panel-c, .db, .term, .curl-box, .verdict, .case, .cta-box, .dframe, dialog.rec, .credits{
+  border:2px solid var(--ink)!important; border-radius:3px!important; background-color:var(--paper);
+  box-shadow:9px 9px 0 -2px #060606, 9px 9px 0 0 var(--ink)!important}
+.verdict.good{border-color:var(--ok)!important} .verdict.bad{border-color:var(--red)!important} .verdict.warn{border-color:var(--gold)!important}
+.db{gap:2px; background:var(--ink)!important} .db div{background:var(--paper)}
+.case{margin-bottom:40px} .case-top{border-bottom:2px solid var(--ink)}
+.tabs{border-bottom:2px solid var(--ink)} .tabs button[aria-selected="true"]{border-bottom:4px solid var(--gold)}
+.node{border-radius:2px; border:2px solid rgba(243,241,234,.55)} .node.ai{border-color:var(--gold)} .node.db{border-color:#8CC8FF}
+.win{border-radius:2px; border:2px solid rgba(243,241,234,.4)}
+.chip{border-radius:0; transform:skewX(-8deg)}
+/* buttons: hard comic shadow, press feedback */
+.btn{border-radius:3px; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); transition:transform .1s, box-shadow .1s}
+.btn-w{background:var(--gold); color:#000; border-color:#000; box-shadow:4px 4px 0 var(--ink)}
+.btn-o{background:#0A0A0A}
+.btn:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink)}
+.nav .btn{box-shadow:3px 3px 0 var(--ink)}
+.acts button{border-radius:3px; border:2px solid rgba(243,241,234,.6); box-shadow:3px 3px 0 rgba(243,241,234,.6)}
+.acts button.main{box-shadow:3px 3px 0 var(--ink)}
+.draft{border-radius:2px; border-width:2px}
+/* story card as a manga panel */
+.acard{background:#0A0A0A!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; border:2px solid var(--ink)!important; border-radius:3px!important;
+  box-shadow:9px 9px 0 var(--gold)!important}
+.acard::after{content:""; position:absolute; right:-2px; top:-2px; width:90px; height:90px; pointer-events:none;
+  background-image:radial-gradient(rgba(242,193,78,.55) 1.2px, transparent 1.6px); background-size:6px 6px;
+  -webkit-mask:linear-gradient(225deg,#000,transparent 70%); mask:linear-gradient(225deg,#000,transparent 70%)}
+.acard .atag{border-radius:0; background:var(--ink); transform:skewX(-10deg)}
+.acard .afacts{background:var(--ink); border-radius:0; gap:2px}
+.acard .afacts div{background:#0A0A0A}
+.etitle .no{box-shadow:4px 4px 0 #000}
+.subs p .who{display:inline-block; margin-right:.35em; font-size:.62em; letter-spacing:.12em; color:#fff; vertical-align:.18em; padding:2px 8px; background:#000; border:2px solid #fff; transform:skewX(-10deg); text-shadow:none}
+/* dossier */
+.dossier{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:56px; align-items:start; margin-top:12px}
+.dframe{margin:0; position:relative; overflow:visible; padding:0}
+.dframe img{width:100%; aspect-ratio:4/5; object-fit:cover; object-position:78% 30%; display:block}
+.dframe figcaption{position:absolute; left:-18px; bottom:26px; max-width:78%; background:#fff; color:#000; font:700 17px/1.35 var(--sans); padding:12px 16px; border:2px solid #000; border-radius:16px; box-shadow:5px 5px 0 #000}
+.dframe figcaption::after{content:""; position:absolute; right:38px; top:-14px; border:12px solid transparent; border-bottom-color:#fff; border-top:0}
+.dfacts{margin:0; border-top:2px solid var(--ink)}
+.dfacts div{display:grid; grid-template-columns:130px 1fr; gap:16px; padding:13px 0; border-bottom:1px solid rgba(243,241,234,.18)}
+.dfacts dt{font:800 13px var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--gold); padding-top:3px}
+.dfacts dd{margin:0; font-size:17px; color:#E6E2D8}
+.dfacts dd b{color:#fff}
+.prev{margin:70px 0 20px; font-size:22px; font-weight:800; letter-spacing:-.01em}
+.eplist{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
+.eplist li{border:2px solid rgba(243,241,234,.5); padding:14px 14px 16px; background:#0A0A0A; position:relative}
+.eplist li time{display:block; font:800 12px var(--sans); letter-spacing:.12em; color:var(--gold); margin-bottom:8px}
+.eplist li b{display:block; font-size:16px; margin-bottom:4px}
+.eplist li span{color:var(--muted); font-size:14.5px; line-height:1.4}
+.eplist li.next{border-style:dashed; border-color:var(--gold)}
+@media (max-width:900px){ .dossier{grid-template-columns:1fr; gap:40px} .eplist{grid-template-columns:1fr 1fr} .dframe figcaption{left:10px} }
+@media (max-width:520px){ .eplist{grid-template-columns:1fr} .dfacts div{grid-template-columns:1fr; gap:2px} }
+/* end credits */
+.credits{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px); text-align:center; margin-bottom:56px}
+.credits .ctitle{font:800 13px var(--sans); letter-spacing:.3em; color:var(--gold); margin:0 0 30px}
+.credits dl{margin:0 auto; max-width:820px; display:grid; gap:4px}
+.credits dl div{display:grid; grid-template-columns:1fr 1fr; gap:28px; padding:7px 0; align-items:baseline}
+.credits dt{text-align:right; font:600 13px var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.credits dd{margin:0; text-align:left; font-size:18px; font-weight:600; color:#fff}
+.credits dd.star{font-size:clamp(26px,3vw,36px); font-weight:800; letter-spacing:-.02em}
+.credits dd small{display:block; font-size:14.5px; font-weight:400; color:var(--muted)}
+.credits dd a{color:#fff; text-decoration-color:var(--gold); text-underline-offset:4px}
+.credits .gap{height:22px}
+@media (max-width:620px){ .credits dl div{grid-template-columns:1fr; gap:2px; text-align:center} .credits dt, .credits dd{text-align:center} }
+.cta-box{background:var(--paper)!important}
+.cta-box h2{font-size:clamp(36px,5.4vw,70px)}
+
+/* ===== STORY v2: image-space camera + scene effects ===== */
+.ashot{position:absolute; left:0; top:0; right:auto; bottom:auto; inset:auto; width:1536px; height:864px; transform-origin:0 0; will-change:transform}
+.ashot img{position:absolute; inset:0; width:100%; height:100%; object-fit:fill}
+.etitle h2 .w{display:inline-block; will-change:transform, opacity}
+/* scene effects live in image coordinates (1536 × 864) */
+.fxl{position:absolute; pointer-events:none}
+.okchip{position:absolute; transform:translate(-50%,-50%) scale(.4); opacity:0; white-space:nowrap; font:800 22px var(--sans); color:#fff; background:#0A0A0A; border:3px solid #fff; padding:6px 12px; box-shadow:5px 5px 0 #000; transition:transform .45s cubic-bezier(.2,1.6,.4,1), opacity .25s}
+.okchip i{font-style:normal; color:#7BD88F; margin-right:6px}
+.okchip.on{opacity:1; transform:translate(-50%,-50%) scale(1)}
+.okchip.d1{transition-delay:.12s} .okchip.d2{transition-delay:.24s} .okchip.d3{transition-delay:.36s}
+.cubepulse{position:absolute; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; border:4px solid rgba(140,220,255,.9); opacity:0}
+.cubepulse.on{animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.3); opacity:1} 100%{transform:scale(2.6); opacity:0}}
+.sfx{position:absolute; transform:translate(-50%,-50%) rotate(-9deg) skewX(-12deg) scale(1.7); opacity:0; font:900 96px/1 var(--sans); letter-spacing:-.02em; color:#fff;
+  -webkit-text-stroke:7px #000; paint-order:stroke fill; text-shadow:7px 7px 0 #F2C14E; transition:transform .28s cubic-bezier(.2,1.8,.4,1), opacity .12s}
+.sfx.on{opacity:1; transform:translate(-50%,-50%) rotate(-9deg) skewX(-12deg) scale(1); animation:shake .4s .25s}
+@keyframes shake{20%{translate:-8px 0} 40%{translate:7px 0} 60%{translate:-5px 0} 80%{translate:3px 0}}
+/* shock ring: drawn at its final size with a gradient (no blurred shadow), so the GPU rasterises it once and only scales it */
+.shock{position:absolute; width:680px; height:680px; margin:-340px 0 0 -340px; border-radius:50%; opacity:0;
+  background:radial-gradient(circle closest-side, rgba(120,255,210,0) 70%, rgba(120,255,210,.3) 80%, rgba(120,255,210,.95) 90%, rgba(120,255,210,.35) 95%, rgba(120,255,210,0) 100%)}
+.shock.on{animation:ringS 1.1s ease-out infinite}
+@keyframes ringS{0%{transform:scale(.12); opacity:1} 100%{transform:scale(1); opacity:0}}
+.gfx{position:absolute; left:0; top:0; width:1536px; height:864px; overflow:visible}
+.gfx path{fill:none; stroke:#FFD27A; stroke-width:5; stroke-linecap:round; stroke-dasharray:900; stroke-dashoffset:900; transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1)}
+.gfx.on path{stroke-dashoffset:0}
+/* the wide glow is not animated (animating it re-rasterised the whole picture): it lights up once the line is drawn */
+.gfx .glow path{stroke:rgba(255,190,90,.3); stroke-width:18; stroke-dasharray:none; stroke-dashoffset:0; opacity:0; transition:none}
+.gfx.on .glow path{opacity:1; transition:opacity 0s 1.9s}
+.gfx.on path.d1{transition-delay:.35s} .gfx.on path.d2{transition-delay:.7s}
+.gfx circle{fill:#fff; stroke:rgba(255,210,122,.38); stroke-width:16; opacity:0; transition:opacity .3s 1.2s}
+.gfx.on circle{opacity:1}
+.cite{position:absolute; transform:translate(-50%,-50%) translateY(20px); opacity:0; font:700 22px var(--sans); color:#000; background:#fff; border:3px solid #000; border-radius:18px; padding:9px 16px; box-shadow:6px 6px 0 #000; white-space:nowrap; transition:all .4s cubic-bezier(.2,1.4,.4,1)}
+.cite b{color:#B0761A}
+.cite.on{opacity:1; transform:translate(-50%,-50%)}
+/* sun rays: they spin inside a fixed mask that fades out before the hero, so no stripes on his back */
+.rays{position:absolute; width:1100px; height:1100px; margin:-550px 0 0 -550px; opacity:0; transition:opacity 1.2s; overflow:hidden;
+  -webkit-mask:radial-gradient(circle, #000 3%, transparent 42%), linear-gradient(90deg, #000 40%, transparent 56%); -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle, #000 3%, transparent 42%), linear-gradient(90deg, #000 40%, transparent 56%); mask-composite:intersect}
+.rays::before{content:""; position:absolute; inset:0; background:repeating-conic-gradient(from 0deg, rgba(255,214,140,0) 0deg 6deg, rgba(255,214,140,.24) 6deg 9deg); animation:rspin 80s linear infinite}
+@keyframes rspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .rays::before{animation:none} }
+.rays.on{opacity:1}
+.term-chip{position:absolute; transform:translate(-50%,-50%) scale(.6); opacity:0; font:600 24px var(--mono); color:#7BD88F; background:rgba(0,0,0,.85); border:2px solid #7BD88F; padding:8px 16px; white-space:nowrap; transition:all .35s cubic-bezier(.2,1.5,.4,1)}
+.term-chip.on{opacity:1; transform:translate(-50%,-50%) scale(1)}
+/* phone layout for the story */
+@media (max-width:820px){
+  .acard p{display:none}
+  .acard{padding:16px 16px 14px} .acard h3{font-size:22px; margin-bottom:10px}
+  .acard .afacts div{padding:9px 9px 8px} .acard .afacts b{font-size:15px} .acard .afacts span{font-size:11.5px}
+  .acard .btns .btn{padding:8px 12px; min-height:38px; font-size:14px}
+  .subs{bottom:13vh} .subs p{font-size:17px; line-height:1.35}
+  .etitle{bottom:30vh}
+  .etitle .role{font-size:16px}
+  .vign{background:linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.2) 38%, rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 16%)}
+  .cue{right:16px}
+}
+/* lab on phones: clean vertical stack */
+@media (max-width:960px){
+  .lab-grid .log{max-height:260px}
+}
+/* cases collapse on phones */
+.case-toggle{display:none}
+@media (max-width:820px){
+  .case-toggle{display:inline-flex; margin-top:16px}
+  .case:not(.open) .facts, .case:not(.open) .tabs, .case:not(.open) .panel, .case:not(.open) .case-links{display:none}
+  .case:not(.open) .case-top{border-bottom:0}
+  .case{margin-bottom:28px}
+}
+
+/* real-code project cards */
+.real-code{margin-top:44px; padding-top:36px; border-top:1px solid var(--line)}
+.real-code h3{font-size:clamp(22px,2.4vw,30px); font-weight:800; margin:0 0 8px; letter-spacing:-.02em}
+.real-code .rc-sub{color:var(--muted); margin:0 0 22px; font-size:15.5px}
+.rc-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.rc-card{display:flex; flex-direction:column; gap:12px; padding:22px; border:1px solid var(--line2); border-radius:16px; background:var(--surface)}
+.rc-card h4{margin:0; font-size:20px; font-weight:800; letter-spacing:-.02em}
+.rc-card p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.55}
+.rc-card ul{margin:0; padding-left:18px; color:var(--muted); font-size:13.5px; line-height:1.55; display:grid; gap:4px}
+.rc-card .rc-links{margin-top:auto; padding-top:8px; display:flex; flex-wrap:wrap; gap:12px; font-size:14px; font-weight:600}
+.rc-card .rc-links a{text-decoration:none}
+.rc-card .rc-links a:hover{text-decoration:underline}
+@media (max-width:900px){ .rc-grid{grid-template-columns:1fr} }
+
+/* ===== phone composition: picture band on top, words below ===== */
+@media (max-width:820px){ .ahud{display:none} }
+@media (max-width:820px) and (max-aspect-ratio:13/15){
+  .vign{background:linear-gradient(180deg, rgba(0,0,0,.55) 0, rgba(0,0,0,0) 13%, rgba(0,0,0,0) 46%, rgba(0,0,0,.92) 62%, #000 70%)!important}
+  .etitle{left:18px; right:18px; top:auto; bottom:calc(env(safe-area-inset-bottom) + 34px); transform:none}
+  .etitle h1{font-size:clamp(42px,12.5vw,58px); margin:14px 0 8px}
+  .etitle h2{font-size:clamp(30px,9vw,40px)}
+  .etitle .role{font-size:16px; margin-bottom:18px}
+  .etitle .btns{flex-wrap:nowrap} .etitle .btns .btn{padding:11px 14px; font-size:15px}
+  .subs{top:calc(52px + min(60vh,125vw) + 6px); bottom:auto} .subs p{top:0; bottom:auto; font-size:18px; width:calc(100% - 36px)}
+  .term-chip{left:73%!important; top:83%!important}
+  .ahud{display:block; top:auto; bottom:calc(env(safe-area-inset-bottom) + 24px)} .ahud .inner{padding:0 18px; font-size:11.5px} .ahud i{flex:1 1 auto}
+  .acard{bottom:calc(env(safe-area-inset-bottom) + 14px)}
+  .cue{right:auto; left:18px; top:calc(52px + min(60vh,125vw) - 30px); bottom:auto; flex-direction:row; gap:10px; font-size:11px}
+  .cue i{width:26px; height:1px; background:linear-gradient(90deg,#fff,transparent); animation-name:cuex}
+}
+@keyframes cuex{0%{transform:scaleX(0); transform-origin:left} 50%{transform:scaleX(1); transform-origin:left} 51%{transform-origin:right} 100%{transform:scaleX(0); transform-origin:right}}
+</style>
+</head>
+<body>
+
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mono">DK</span>Damir Karabek</a>
+    <nav aria-label="Sections">
+      <a href="#story">Story</a>
+      <a href="#lab">Live Lab</a>
+      <a href="#cases">Under the Hood</a>
+      <a href="#about">Dossier</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="right">
+      <a class="btn btn-o btn-s" href="../" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
+      <button class="btn btn-o btn-s" type="button" data-rec>30-Second Summary</button>
+      <a class="btn btn-w btn-s" href="../Karabek_Damir_Resume_EN.pdf" download>Resume</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="anime" id="story" aria-label="Five-episode anime story: who I am and what I built">
+    <div class="stage">
+
+      <div class="scene" data-i="0" data-name="OPENING" data-dust="255,190,90" style="--fx:74%" data-pan='[[0,0.74],[0.6,0.7],[1,0.68]]'>
+        <div class="ashot"><img src="../art/hero-1536.webp" srcset="../art/hero-900.webp 900w, ../art/hero-1536.webp 1536w" sizes="100vw" width="1536" height="864" decoding="async" alt="Anime character with long black hair working at a laptop at night with streams of code around" fetchpriority="high"><div class="term-chip" data-at="0.3" data-out="0.62" style="left:42%;top:80%">$ git push → deployed ✓</div></div>
+        <div class="vign"></div>
+        <div class="inner">
+          <div class="etitle">
+            <span class="no">OPEN TO WORK</span>
+            <h1>Damir<br>Karabek</h1>
+            <p class="role">Python Backend &amp; ML Developer · <b>Astana</b></p>
+            <div class="btns"><a class="btn btn-w" href="#lab">Break My Backend</a><a class="btn btn-o" href="../Karabek_Damir_Resume_EN.pdf" download>Resume PDF</a></div>
+          </div>
+        </div>
+        <div class="subs"><p data-who="DAMIR">Salem. I'm Damir, I build backend and ML systems.</p><p data-who="DAMIR">This isn't a resume. It's a short series about what I built. Scroll.</p></div>
+      </div>
+
+      <div class="scene" data-i="1" data-name="QADAM BUSINESS" data-dust="255,190,90" style="--fx:62%" data-pan='[[0,0.5],[0.2,0.15],[0.34,0.15],[0.42,0.84],[0.47,0.84],[0.52,0.42],[0.63,0.42],[0.74,0.84],[1,0.84]]'>
+        <div class="ashot"><img src="../art/bazaar-1536.webp" srcset="../art/bazaar-900.webp 900w, ../art/bazaar-1536.webp 1536w" sizes="100vw" width="1536" height="864" decoding="async" alt="Night bazaar: glowing receipt holograms with tenge amounts float above stalls as the protagonist looks on" loading="lazy"><div class="cubepulse" data-at="0.47" data-out="0.7" style="left:56%;top:7%"></div><div class="okchip" data-at="0.48" data-out="0.75" style="left:19%;top:33%"><i>✓</i>18 450 ₸</div><div class="okchip d1" data-at="0.48" data-out="0.75" style="left:34%;top:46%"><i>✓</i>7 320 ₸</div><div class="okchip d2" data-at="0.48" data-out="0.75" style="left:45%;top:55%"><i>✓</i>24 900 ₸</div><div class="okchip d3" data-at="0.48" data-out="0.75" style="left:71%;top:57%"><i>✓</i>12 670 ₸</div></div>
+        <div class="vign"></div>
+        <div class="inner">
+          <div class="etitle"><span class="no">EPISODE 01</span><h2>The <em>server</em> counts<br>money, not AI</h2></div>
+          <aside class="acard">
+            <span class="atag">2ND PLACE · DIGITAL TARAZ</span>
+            <h3>Qadam Business</h3>
+            <p>Voice-first sales and customer debt ledger for market vendors. I was team captain and backend lead.</p>
+            <div class="afacts"><div><b>2nd</b><span>place overall</span></div><div><b>0</b><span>duplicates on double-tap</span></div><div><b>₸</b><span>exact to the tiyn</span></div></div>
+            <div class="btns"><a class="btn btn-w btn-s" href="#lab">Live API Lab</a><a class="btn btn-o btn-s" href="https://qadamx-taraz.pages.dev">Demo ↗</a><a class="btn btn-o btn-s" href="#qadam">Code</a></div>
+          </aside>
+        </div>
+        <div class="subs"><p data-who="VENDOR">Aigul bought on credit again… where did my notebook go?</p><p data-who="DAMIR">Just say it into your phone.</p><p data-who="DAMIR">The model writes a draft, and the server verifies every tiyn.</p></div>
+      </div>
+
+      <div class="scene" data-i="2" data-name="SAQ BOL" data-dust="120,240,190" style="--fx:58%" data-pan='[[0,0.3],[0.2,0.15],[0.33,0.15],[0.4,0.62],[0.47,0.62],[0.53,0.25],[1,0.28]]'>
+        <div class="ashot"><img src="../art/vault-1536.webp" srcset="../art/vault-900.webp 900w, ../art/vault-1536.webp 1536w" sizes="100vw" width="1536" height="864" decoding="async" alt="Bank vault: a glowing shield with a pause symbol stops a stream of gold coins" loading="lazy"><div class="shock" data-at="0.36" data-out="0.6" style="left:60%;top:44%"></div><div class="sfx" data-at="0.36" data-out="0.52" style="left:61%;top:27%">STOP!</div></div>
+        <div class="vign"></div>
+        <div class="inner">
+          <div class="etitle"><span class="no">EPISODE 02</span><h2>Pause while the<br>money is <em>still here</em></h2></div>
+          <aside class="acard">
+            <span class="atag">BANK CENTERCREDIT CASE</span>
+            <h3>Saq Bol</h3>
+            <p>Anti-fraud for bank transfers: if someone is being coached by phone scammers, the transfer pauses and the bank receives a case card.</p>
+            <div class="afacts"><div><b>3</b><span>signals: rules, graph, behavior</span></div><div><b>15 min</b><span>pause to verify</span></div><div><b>2</b><span>views: client and bank analyst</span></div></div>
+            <div class="btns"><a class="btn btn-o btn-s" href="#saqbol">Under the Hood</a><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/qadamxbcc">Code ↗</a></div>
+          </aside>
+        </div>
+        <div class="subs"><p data-who="CALLER">"Bank security calling. Transfer your money to a protected account right now."</p><p data-who="SAQ BOL">Transfer paused. Your money is still in your account.</p><p data-who="DAMIR">Not a single black-box model — rules, transfer graph, and behavioral signals together.</p></div>
+      </div>
+
+      <div class="scene" data-i="3" data-name="GRAPH-RAG" data-dust="140,200,255" style="--fx:38%" data-pan='[[0,0.5],[0.2,0.6],[0.33,0.6],[0.4,0.42],[0.47,0.42],[0.55,0.56],[1,0.5]]'>
+        <div class="ashot"><img src="../art/library-1536.webp" srcset="../art/library-900.webp 900w, ../art/library-1536.webp 1536w" sizes="100vw" width="1536" height="864" decoding="async" alt="Infinite library: pages connected by glowing threads into a knowledge graph as the protagonist holds a lit page" loading="lazy"><svg class="gfx" data-at="0.47" data-out="0.8" viewBox="0 0 1536 864" aria-hidden="true"><g class="glow"><path d="M722 505 C 760 420, 780 340, 800 300"/><path class="d1" d="M800 300 C 860 220, 940 150, 1013 120"/><path class="d2" d="M800 300 C 980 300, 1120 280, 1229 258"/></g><path d="M722 505 C 760 420, 780 340, 800 300"/><path class="d1" d="M800 300 C 860 220, 940 150, 1013 120"/><path class="d2" d="M800 300 C 980 300, 1120 280, 1229 258"/><circle cx="800" cy="300" r="9"/><circle cx="1013" cy="120" r="12"/><circle cx="1229" cy="258" r="9"/></svg><div class="cite" data-at="0.37" data-out="0.8" style="left:53%;top:72%">citation · <b>p. 47</b></div></div>
+        <div class="vign"></div>
+        <div class="inner">
+          <div class="etitle"><span class="no">EPISODE 03</span><h2>Answers <em>with citations</em>,<br>not guesses</h2></div>
+          <aside class="acard">
+            <span class="atag">THESIS PROJECT</span>
+            <h3>Graph-RAG</h3>
+            <p>Search over technical documentation: lexical + semantic hybrid retrieval, with a separate knowledge graph. Every answer cites the source page.</p>
+            <div class="afacts"><div><b>0.92</b><span>MRR@5, up from 0.48</span></div><div><b>15/16</b><span>RU → EN queries</span></div><div><b>10×</b><span>faster on GPU</span></div></div>
+            <div class="btns"><a class="btn btn-o btn-s" href="#rag">Architecture &amp; Numbers</a></div>
+          </aside>
+        </div>
+        <div class="subs"><p data-who="ENGINEER">Where in these thousands of pages is the answer to my question?</p><p data-who="DAMIR">Right here — and the exact page it comes from.</p><p data-who="DAMIR">Hybrid retrieval raised pilot MRR@5 from 0.48 to 0.92.</p></div>
+      </div>
+
+      <div class="scene" data-i="4" data-name="FINALE" data-dust="255,210,140" style="--fx:80%" data-pan='[[0,0.6],[0.3,0.62],[0.55,0.8],[1,0.82]]'>
+        <div class="ashot"><img src="../art/dawn-1536.webp" srcset="../art/dawn-900.webp 900w, ../art/dawn-1536.webp 1536w" sizes="100vw" width="1536" height="864" decoding="async" alt="Dawn: protagonist on a rooftop looking out over the city and steppe to the horizon" loading="lazy"><div class="rays" data-at="0.05" style="left:62%;top:51%"></div></div>
+        <div class="vign"></div>
+        <div class="inner">
+          <div class="etitle"><span class="no">EPISODE 04 · FINALE</span><h2>To be continued —<br><em>on your team?</em></h2></div>
+          <aside class="acard">
+            <span class="atag">LOOKING FOR A ROLE</span>
+            <h3>Junior backend / ML</h3>
+            <p>Currently I'm the full-stack developer at Zerdeli Group (a school network), maintaining 5+ systems. Looking to grow in a strong team — Astana (on-site or hybrid) or remote, available from February 2027.</p>
+            <div class="btns"><a class="btn btn-w btn-s" href="mailto:karabekdamir555@gmail.com?subject=Role%20for%20Damir%20Karabek">Email me</a><a class="btn btn-o btn-s" href="https://t.me/kayen003">Telegram</a><button class="btn btn-o btn-s" type="button" data-rec>30-Second Summary</button></div>
+          </aside>
+        </div>
+        <div class="subs"><p data-who="DAMIR">Right now I maintain all IT systems for a school network solo.</p><p data-who="DAMIR">I want to grow in a strong engineering team. Backend or ML.</p><p data-who="DAMIR">To be continued… at your company?</p></div>
+      </div>
+
+      <div class="dust" id="dust" aria-hidden="true"><i></i><i></i></div>
+      <canvas class="speed" id="speed" aria-hidden="true"></canvas>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+      <div class="ahud" aria-hidden="true"><div class="inner"><span id="epNum">00 / 04</span><i><b id="epBar"></b></i><span id="epName">OPENING</span></div></div>
+      <div class="cue" id="cue" aria-hidden="true">SCROLL<i></i></div>
+    </div>
+  </section>
+
+  <!-- 1. LAB -->
+  <section id="lab">
+    <div class="wrap">
+      <span class="mtag">LIVE FASTAPI SERVER</span>
+      <h2>Don't trust the subtitles? Break my backend yourself</h2>
+      <p class="sub">No browser simulation here — every button sends a real HTTP request to <b>break-my-backend</b> (FastAPI). Status codes, headers, latencies, and SSE metrics come straight from the server, and any request can be reproduced with <code>curl</code>.</p>
+
+      <div class="api-bar" aria-live="polite">
+        <div class="api-stat">
+          <span class="api-dot" id="apiDot" aria-hidden="true"></span>
+          <span id="apiStatText">Server not checked yet — the first action will call <code>GET /health</code></span>
+        </div>
+        <div class="api-tools">
+          <span class="api-host" id="apiHostLabel"></span>
+          <button type="button" class="btn btn-o btn-s" id="btnHealth">Check /health</button>
+          <button type="button" class="btn btn-o btn-s" id="btnSse" aria-pressed="false">SSE: connect</button>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="panel-c">
+          <div class="lab-tabs" role="tablist" aria-label="API stress scenarios">
+            <button type="button" role="tab" id="lt-pay" aria-selected="true" aria-controls="lp-pay">Idempotency</button>
+            <button type="button" role="tab" id="lt-rl" aria-selected="false" aria-controls="lp-rl" tabindex="-1">Rate Limit</button>
+            <button type="button" role="tab" id="lt-cb" aria-selected="false" aria-controls="lp-cb" tabindex="-1">Circuit Breaker</button>
+            <button type="button" role="tab" id="lt-sql" aria-selected="false" aria-controls="lp-sql" tabindex="-1">SQL &amp; Validation</button>
+          </div>
+
+          <!-- TAB 1: PAY / IDEMPOTENCY -->
+          <div class="lab-pane" role="tabpanel" id="lp-pay" aria-labelledby="lt-pay">
+            <p class="scen-desc"><code>POST /chaos/pay</code> with an <code>Idempotency-Key</code> header and per-key <code>asyncio.Lock</code>. Concurrent duplicates charge once (<code>201</code>); the rest receive the cached <code>200</code>. A different amount with the same key returns <code>409 Conflict</code>.</p>
+            <div class="draft">
+              <h3>REQUEST PARAMS · POST /chaos/pay</h3>
+              <dl>
+                <dt>Payload</dt><dd>{"amount": 5000, "currency": "KZT"}</dd>
+                <dt>Conflict</dt><dd>{"amount": 50000, "currency": "KZT"}</dd>
+              </dl>
+              <div class="key">
+                <span>Idempotency-Key:</span> <code id="payKey">—</code>
+                <span>Requests N:</span>
+                <span class="n-pick" role="group" aria-label="Number of concurrent requests">
+                  <button type="button" data-n="3" aria-pressed="false">3</button>
+                  <button type="button" data-n="5" aria-pressed="true">5</button>
+                  <button type="button" data-n="10" aria-pressed="false">10</button>
+                </span>
+              </div>
+            </div>
+            <div class="acts">
+              <button type="button" class="main" data-act="pay-burst"><span id="payBurstLabel">5 concurrent requests</span><small>1× 201 Created + replays 200 OK</small></button>
+              <button type="button" data-act="pay-conflict">Tamper amount (50,000 ₸)<small>same key, different payload → 409</small></button>
+              <button type="button" data-act="pay-once">1 request (5,000 ₸)<small>first 201, repeat 200 Replay</small></button>
+              <button type="button" id="payNewKey">New Idempotency-Key<small>start with a fresh key</small></button>
+            </div>
+          </div>
+
+          <!-- TAB 2: RATE LIMIT -->
+          <div class="lab-pane" role="tabpanel" id="lp-rl" aria-labelledby="lt-rl" hidden>
+            <p class="scen-desc"><code>POST /chaos/rate-limit</code> — per-IP token bucket: 5-token capacity, +1 token/s refill. Once exhausted, the server returns a real <code>429</code> with <code>X-RateLimit-Remaining: 0</code> and <code>Retry-After</code>.</p>
+            <div class="draft">
+              <h3>TOKEN BUCKET · POST /chaos/rate-limit</h3>
+              <dl>
+                <dt>Limit</dt><dd>5 requests, +1 token/s</dd>
+                <dt>Remaining</dt><dd id="rlRem">— (click a button)</dd>
+                <dt>Your IP on server</dt><dd id="rlIp">—</dd>
+              </dl>
+            </div>
+            <div class="acts">
+              <button type="button" class="main" data-act="rl-burst">Burst of 7 requests<small>5× 200, then 429 + Retry-After</small></button>
+              <button type="button" data-act="rl-once">1 request<small>check remaining tokens &amp; refill</small></button>
+            </div>
+          </div>
+
+          <!-- TAB 3: CIRCUIT BREAKER -->
+          <div class="lab-pane" role="tabpanel" id="lp-cb" aria-labelledby="lt-cb" hidden>
+            <p class="scen-desc"><code>POST /chaos/upstream</code> — global circuit breaker (<code>CLOSED → OPEN → HALF_OPEN → CLOSED</code>). 3 consecutive failures open the circuit for 10 seconds: requests immediately get <code>503</code> without calling the upstream.</p>
+            <div class="draft">
+              <h3>CIRCUIT BREAKER · POST /chaos/upstream</h3>
+              <dl>
+                <dt>State</dt><dd id="cbState">—</dd>
+                <dt>Consecutive failures</dt><dd id="cbFail">—</dd>
+                <dt>Transitions</dt><dd id="cbTrans">—</dd>
+              </dl>
+            </div>
+            <div class="acts">
+              <button type="button" class="main" data-act="cb-trip">4 consecutive failures (fail: true)<small>502 × 3 → 503 fail-fast + Retry-After</small></button>
+              <button type="button" data-act="cb-fail">1 failure (fail: true)<small>move closer to opening circuit</small></button>
+              <button type="button" class="full" data-act="cb-ok">Success / probe call (fail: false)<small>after 10s transitions HALF_OPEN → CLOSED (200 OK)</small></button>
+            </div>
+          </div>
+
+          <!-- TAB 4: SAFE SQL -->
+          <div class="lab-pane" role="tabpanel" id="lp-sql" aria-labelledby="lt-sql" hidden>
+            <p class="scen-desc"><code>POST /chaos/query</code> — strict Pydantic v2 validation (<code>422</code>/<code>400</code>) and fixed parameterized SQL over read-only SQLite. Injections are bound as plain text and return 0 rows.</p>
+            <div class="draft">
+              <h3>PARAMETERIZED SQL · POST /chaos/query</h3>
+              <dl>
+                <dt>Protection</dt><dd>bound params (?) + PRAGMA query_only = ON</dd>
+              </dl>
+              <div class="sql-field">
+                <label for="sqlName">Value for name field (try your own injection):</label>
+                <input id="sqlName" type="text" value="' OR 1=1 --" maxlength="100" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <div class="acts">
+              <button type="button" class="main" data-act="sql-inject">SQL injection<small>' OR 1=1 -- → 200, 0 rows</small></button>
+              <button type="button" data-act="sql-custom">Run with input above<small>search catalog (e.g. cable)</small></button>
+              <button type="button" data-act="sql-400">min_price &gt; max_price<small>business-rule error → 400</small></button>
+              <button type="button" data-act="sql-422">Invalid schema (limit: 999)<small>Pydantic v2 validation → 422</small></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="db" aria-live="polite" aria-label="Live server metrics via SSE">
+            <div><b id="mPay">—</b><span>payments charged</span></div>
+            <div id="mBreakerBox"><b id="mBreaker">—</b><span>circuit breaker</span></div>
+            <div><b id="mKeys">—</b><span>RL / Idem keys</span></div>
+            <div><b id="mStreams">—</b><span>SSE streams</span></div>
+          </div>
+
+          <div class="term">
+            <div class="win-bar">
+              <div class="win-left"><i></i><i></i><i></i><span id="termTitle">live http — break-my-backend</span></div>
+              <button type="button" class="win-act" id="btnClearLog">Clear</button>
+            </div>
+            <ol class="log" id="log" aria-live="polite"></ol>
+          </div>
+
+          <div class="curl-box">
+            <div class="win-bar">
+              <div class="win-left"><i></i><i></i><i></i><span>Reproduce in terminal (curl)</span></div>
+              <button type="button" class="win-act" id="btnCopyCurl">Copy curl</button>
+            </div>
+            <pre><code id="curlCmd"></code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="verdict" id="verdict" aria-live="polite">Click any button on the left — I will check <code>GET /health</code> first, then send a real request to the server and show the status, headers, and latency.</div>
+      <div class="lab-foot">
+        <a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/break-my-backend">break-my-backend source ↗</a>
+        <a class="btn btn-o btn-s" href="#qadam">Idempotency in Qadam Business</a>
+        <a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/qadamx-taraz">Qadam repo ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CASES -->
+  <section id="cases">
+    <div class="wrap">
+      <span class="mtag">BEHIND THE SCENES</span>
+      <h2>How it works under the hood</h2>
+      <p class="sub">Problem, my role, architecture, and code.</p>
+    <!-- QADAM -->
+    <article class="case" id="qadam">
+      <div class="case-top">
+        <div>
+          <span class="chip">2nd place · Digital Taraz, Astana Hub</span>
+          <h3>Qadam Business</h3>
+          <p class="one">A market vendor speaks a sentence, and the system turns it into a recorded sale and customer balance.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Problem</dt><dd>Market vendors in Taraz track customer credit in paper notebooks and lose money.</dd></div>
+          <div class="fact"><dt>My role</dt><dd><b>Team captain &amp; backend lead.</b> API, database, ledger logic, deployment.</dd></div>
+          <div class="fact"><dt>Hard part</dt><dd>AI can mishear an amount and mobile networks can send a request twice. Balances must still always add up.</dd></div>
+          <div class="fact"><dt>Stack</dt><dd>FastAPI, PostgreSQL, SQLAlchemy, React + TS, Flutter, OpenAI</dd></div>
+        </dl>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Qadam Business">
+        <button role="tab" aria-selected="true" aria-controls="q1" id="q1t">Architecture</button>
+        <button role="tab" aria-selected="false" aria-controls="q2" id="q2t" tabindex="-1">Code</button>
+        <button role="tab" aria-selected="false" aria-controls="q3" id="q3t" tabindex="-1">Interface</button>
+      </div>
+      <div class="panel" role="tabpanel" id="q1" aria-labelledby="q1t">
+        <div class="arch">
+          <div class="node"><small>client</small><b>Vendor phone</b><span>React / Flutter, voice capture</span></div><div class="arr"></div>
+          <div class="node ai"><small>ai</small><b>Transcription &amp; draft</b><span>Model extracts customer, amount, and credit. Proposal only</span></div><div class="arr"></div>
+          <div class="node"><small>api</small><b>FastAPI</b><span>Validates draft, permissions, expiry, and idempotency key</span></div><div class="arr"></div>
+          <div class="node db"><small>db</small><b>PostgreSQL</b><span>Append-only ledger in integer tiyns, FOR UPDATE locks</span></div>
+        </div>
+        <p class="arch-note"><b>Why:</b> the model never writes to the database. Balances are derived by summing ledger entries rather than mutating a stored number, so one bug cannot corrupt totals. Reversals append a compensating entry; history is never erased.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="q2" aria-labelledby="q2t" hidden>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>apps/api/app/services/ledger.py — excerpt</span></div>
+<pre><code class="py">def write_operation(session, business_id, user_id, key, payload, reverse_id=None):
+    # Serialize financial writes per business: no two confirmations race.
+    session.execute(select(Business.id).where(Business.id == business_id).with_for_update()).one()
+    digest = hashlib.sha256(json.dumps(normalized, sort_keys=True).encode()).hexdigest()
+
+    previous = session.get(IdempotencyRecord, (business_id, key))
+    if previous:
+        if previous.request_hash != digest:
+            raise APIError(409, "IDEMPOTENCY_CONFLICT", "Key was used for another request")
+        return schemas.OperationResponse.model_validate(previous.response_json)
+
+    if draft is not None:
+        if draft.consumed_operation_id is not None:
+            raise APIError(409, "DRAFT_USED", "Draft was already confirmed")
+        if draft.expires_at &lt;= session.scalar(select(func.clock_timestamp())):
+            raise APIError(409, "DRAFT_EXPIRED", "Draft expired; use manual input")</code></pre>
+        </div>
+        <p class="arch-note"><b>What happens here:</b> if a vendor taps Confirm twice or the network retries, the second call returns the cached result instead of creating a duplicate sale. A draft cannot be confirmed twice, and an expired draft is rejected.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="q3" aria-labelledby="q3t" hidden>
+        <div class="shot"><div class="win-bar"><i></i><i></i><i></i><span>qadamx-taraz.pages.dev</span></div><img src="../img/qadam.webp" alt="Vendor home screen in Qadam Business" loading="lazy" width="960" height="600"></div>
+      </div>
+      <div class="case-links"><a href="https://qadamx-taraz.pages.dev">Open app ↗</a><a href="https://qadamx-taraz.onrender.com/docs">Swagger API ↗</a><a href="https://github.com/foxfordkz-cyber/qadamx-taraz">Source on GitHub ↗</a></div>
+    </article>
+
+    <!-- SAQ BOL -->
+    <article class="case" id="saqbol">
+      <div class="case-top">
+        <div>
+          <span class="chip blue">ITU Hackathon · Bank CenterCredit case</span>
+          <h3>Saq Bol</h3>
+          <p class="one">Anti-fraud that pauses a transfer to a scammer while the money is still in the customer account.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Problem</dt><dd>Callers pressure people to move money to a "safe account." The bank usually finds out too late.</dd></div>
+          <div class="fact"><dt>Solution</dt><dd>The transfer pauses. The customer gets a clear warning and the bank analyst receives a structured case card.</dd></div>
+          <div class="fact"><dt>Hard part</dt><dd>Not confusing a money mule with a family pooling money for a gift. False positives are costly too.</dd></div>
+          <div class="fact"><dt>Stack</dt><dd>Python, FastAPI, PostgreSQL, Alembic, Android, transfer graph</dd></div>
+        </dl>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Saq Bol">
+        <button role="tab" aria-selected="true" aria-controls="s1" id="s1t">Architecture</button>
+        <button role="tab" aria-selected="false" aria-controls="s2" id="s2t" tabindex="-1">Code</button>
+        <button role="tab" aria-selected="false" aria-controls="s3" id="s3t" tabindex="-1">Client view</button>
+      </div>
+      <div class="panel" role="tabpanel" id="s1" aria-labelledby="s1t">
+        <div class="arch">
+          <div class="node"><small>client</small><b>In-app transfer</b><span>Amount, recipient, active phone call</span></div><div class="arr"></div>
+          <div class="stack-col">
+            <div class="node"><small>rules</small><b>Rules</b><span>New recipient, high amount</span></div>
+            <div class="node db"><small>graph</small><b>Transfer graph</b><span>Transit accounts, shared devices</span></div>
+            <div class="node"><small>behavior</small><b>Behavior</b><span>Active call, pasted account details</span></div>
+          </div><div class="arr"></div>
+          <div class="node ai"><small>decision</small><b>Transfer pause</b><span>Funds stay in account, customer sees the reason</span></div><div class="arr"></div>
+          <div class="node"><small>people</small><b>SOC &amp; trusted contact</b><span>Bank analyst and trusted family contact</span></div>
+        </div>
+        <p class="arch-note"><b>Why:</b> one model is not enough. Decisions combine independent signals, each explainable to both the bank analyst and the customer.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="s2" aria-labelledby="s2t" hidden>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>backend/app/services/graph.py — excerpt</span></div>
+<pre><code class="py">@dataclass(frozen=True, slots=True)
+class GraphMetrics:
+    in_degree: int
+    out_degree: int
+    in_weight: float
+    out_weight: float
+    shared_device_accounts: int
+    flagged: bool
+
+    @property
+    def is_transit(self) -> bool:
+        """Forwards most of what it receives from several senders."""
+        return self.in_degree >= TRANSIT_MIN_SENDERS and self.transit_ratio >= TRANSIT_RATIO
+
+    @property
+    def suspected_mule(self) -> bool:
+        """Fan-in and shared devices can describe a family collection. A mule label
+        requires independent money movement or a reviewed account flag."""
+        return self.flagged or self.is_transit</code></pre>
+        </div>
+        <p class="arch-note"><b>What happens here:</b> an account is flagged as a suspected mule only if it forwards almost everything it receives from multiple senders, or was already flagged by an analyst. Many incoming transfers alone could be a family collection and is not blocked.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="s3" aria-labelledby="s3t" hidden>
+        <div class="phones">
+          <figure><img src="../img/saqbol-1.png" alt="450,000 KZT transfer during a phone call" loading="lazy" width="560" height="1146"><figcaption>Transfer during a phone call</figcaption></figure>
+          <figure><img src="../img/saqbol-2.png" alt="Transfer paused" loading="lazy" width="560" height="1144"><figcaption>Paused: money stays in account</figcaption></figure>
+          <figure><img src="../img/saqbol-3.png" alt="The bank is not calling you right now" loading="lazy" width="560" height="1144"><figcaption>"The bank is not calling you"</figcaption></figure>
+          <figure><img src="../img/saqbol-5.png" alt="Funds remained in the account" loading="lazy" width="560" height="1146"><figcaption>450,000 ₸ stayed in the account</figcaption></figure>
+        </div>
+      </div>
+      <div class="case-links"><a href="https://github.com/foxfordkz-cyber/qadamxbcc">Code &amp; demo on GitHub ↗</a></div>
+    </article>
+
+    <!-- RAG -->
+    <article class="case" id="rag">
+      <div class="case-top">
+        <div>
+          <span class="chip blue">Thesis Project · 2026 – present</span>
+          <h3>Graph-RAG for Technical Documentation</h3>
+          <p class="one">Ask in Russian — get an answer from English technical docs with the exact citation and page number.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Problem</dt><dd>Keyword search misses meaning, while a plain LLM invents answers without sources.</dd></div>
+          <div class="fact"><dt>Solution</dt><dd>Hybrid lexical + semantic retrieval, a separate relationship graph, and answers linked to source pages.</dd></div>
+          <div class="fact"><dt>Result</dt><dd>Pilot hybrid retrieval: <b>MRR@5 0.48 → 0.92</b>, Russian queries on English docs <b>4/16 → 15/16</b>. Graph evaluated separately. PDF parsing <b>~10× faster</b> on GPU.</dd></div>
+          <div class="fact"><dt>Stack</dt><dd>Python, FastAPI, Qdrant, Neo4j, BGE-M3, PyTorch/CUDA, Docling, Next.js</dd></div>
+        </dl>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Graph-RAG">
+        <button role="tab" aria-selected="true" aria-controls="r1" id="r1t">Architecture</button>
+        <button role="tab" aria-selected="false" aria-controls="r2" id="r2t" tabindex="-1">Numbers</button>
+        <button role="tab" aria-selected="false" aria-controls="r3" id="r3t" tabindex="-1">Interface</button>
+      </div>
+      <div class="panel" role="tabpanel" id="r1" aria-labelledby="r1t">
+        <div class="arch">
+          <div class="node"><small>ingest</small><b>PDF → Docling</b><span>GPU parsing: text, tables, pages</span></div><div class="arr"></div>
+          <div class="stack-col">
+            <div class="node"><small>lexical</small><b>BM25</b><span>Keyword search</span></div>
+            <div class="node db"><small>vector</small><b>BGE-M3 + Qdrant</b><span>Semantic search, RU ↔ EN</span></div>
+            <div class="node db graph-opt"><small>graph · separate branch</small><b>Neo4j</b><span>Entity → relation → citation. Evaluated separately</span></div>
+          </div><div class="arr"></div>
+          <div class="node"><small>fusion</small><b>RRF + reranker</b><span>Fuse ranked lists, promote top chunks</span></div><div class="arr"></div>
+          <div class="node ai"><small>llm</small><b>Cited answer</b><span>Grounded only in retrieved chunks with page links</span></div>
+        </div>
+        <p class="arch-note"><b>Why:</b> lexical search catches exact terms while dense vectors bridge languages. Hybrid retrieval merges both lists via RRF and a reranker promotes the best passages. The cross-section knowledge graph is a separate branch evaluated in its own ablation and excluded from the hybrid retrieval numbers.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="r2" aria-labelledby="r2t" hidden>
+        <section class="eval" aria-labelledby="ragHybridH">
+          <h4 id="ragHybridH">Hybrid retrieval: OpenTelemetry documentation pilot</h4>
+          <p class="eval-meta">20 public documents · 16 tasks, each phrased in English and Russian · preliminary annotations, not yet independently audited · measured on CPU</p>
+          <div class="bars">
+            <div class="bar-row"><b>Retrieval quality, MRR@5 (higher is better)</b>
+              <div class="pair"><span>BM25</span><div class="track"><div class="fill" data-w="48"></div></div><span class="v">0.48</span></div>
+              <div class="pair"><span>RRF</span><div class="track"><div class="fill new" data-w="80"></div></div><span class="v">0.80</span></div>
+              <div class="pair"><span>RRF + reranker</span><div class="track"><div class="fill new" data-w="92"></div></div><span class="v">0.92</span></div></div>
+            <div class="bar-row"><b>Russian queries on English docs: all required citations in top 5, out of 16</b>
+              <div class="pair"><span>BM25</span><div class="track"><div class="fill" data-w="25"></div></div><span class="v">4/16</span></div>
+              <div class="pair"><span>Hybrid</span><div class="track"><div class="fill new" data-w="94"></div></div><span class="v">15/16</span></div></div>
+            <div class="bar-row"><b>Median search latency on CPU (lower is better)</b>
+              <div class="pair"><span>RRF</span><div class="track"><div class="fill new" data-w="7"></div></div><span class="v">547 ms</span></div>
+              <div class="pair"><span>RRF + reranker</span><div class="track"><div class="fill" data-w="100"></div></div><span class="v">7997 ms</span></div></div>
+          </div>
+          <p class="eval-note">Metrics measure whether the required citations appear in the top 5 passages, not LLM answer accuracy. Latency is the sum of stages per query on shared CPU, not HTTP latency. Reranking improves ranking order, but median latency increases from 0.55 s to 8 s.</p>
+        </section>
+        <section class="eval" aria-labelledby="ragGraphH">
+          <h4 id="ragGraphH">Knowledge graph: separate ablation</h4>
+          <p class="eval-note">The numbers above cover hybrid retrieval only (BM25, BGE-M3, RRF, and reranker). Neo4j is not included in them and is not credited for that gain. In a separate 32-query ablation, adding the graph branch to hybrid retrieval reduced MRR@5 from 0.82 to 0.72, and gating it to relationship queries only gave 0.81. Its role is different: showing service dependencies with a citation on every edge.</p>
+        </section>
+        <section class="eval" aria-labelledby="ragPdfH">
+          <h4 id="ragPdfH">PDF Parsing</h4>
+          <div class="bars">
+            <div class="bar-row"><b>9-page PDF ingestion (lower is better)</b>
+              <div class="pair"><span>CPU</span><div class="track"><div class="fill" data-w="100"></div></div><span class="v">47 s</span></div>
+              <div class="pair"><span>GPU</span><div class="track"><div class="fill new" data-w="10"></div></div><span class="v">4.6 s</span></div></div>
+          </div>
+        </section>
+      </div>
+      <div class="panel" role="tabpanel" id="r3" aria-labelledby="r3t" hidden>
+        <div class="shot"><div class="win-bar"><i></i><i></i><i></i><span>Graph-RAG Studio</span></div><img src="../img/rag-2.png" alt="Answer with explanation and source citation" loading="lazy" width="1280" height="720"></div>
+      </div>
+    </article>
+
+    <!-- TEAMTRUSTGATE -->
+    <article class="case" id="ttg">
+      <div class="case-top">
+        <div>
+          <span class="chip blue">TrustMe Internship · July 2026</span>
+          <h3>TeamTrustGate</h3>
+          <p class="one">An LLM agent that turns sales messages in Telegram into structured, prioritized Jira tickets.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Problem</dt><dd>Sales messages to the product team are unstructured, tickets get duplicated, and urgent requests get lost.</dd></div>
+          <div class="fact"><dt>Solution</dt><dd>The bot extracts client, risk, and deadline, asks clarifying questions, checks for duplicates, and computes RICE priority.</dd></div>
+          <div class="fact"><dt>Hard part</dt><dd>LLMs return "7", "yes", or "false" as strings. Deterministic code must normalize them instead of trusting raw output.</dd></div>
+          <div class="fact"><dt>Stack</dt><dd>Python, python-telegram-bot, Gemini / OpenAI / Anthropic, Jira REST, SQLite</dd></div>
+        </dl>
+      </div>
+      <div class="tabs" role="tablist" aria-label="TeamTrustGate">
+        <button role="tab" aria-selected="true" aria-controls="t1" id="t1t">Architecture</button>
+        <button role="tab" aria-selected="false" aria-controls="t2" id="t2t" tabindex="-1">Code</button>
+      </div>
+      <div class="panel" role="tabpanel" id="t1" aria-labelledby="t1t">
+        <div class="arch">
+          <div class="node"><small>input</small><b>Telegram</b><span>Sales writes in plain text</span></div><div class="arr"></div>
+          <div class="node ai"><small>llm</small><b>Extraction</b><span>Issue, client, risk, deadline; asks follow-up if confidence &lt; 0.7</span></div><div class="arr"></div>
+          <div class="node db"><small>dedup</small><b>Deduplication</b><span>JQL + semantic matching</span></div><div class="arr"></div>
+          <div class="node"><small>score</small><b>RICE in code</b><span>LLM numbers clamped and normalized</span></div><div class="arr"></div>
+          <div class="node"><small>output</small><b>Jira + SLA</b><span>Preview, confirmation, alerts</span></div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="t2" aria-labelledby="t2t" hidden>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>scorer.py — excerpt</span></div>
+<pre><code class="py">def _normalize_reach(value: float) -> float:
+    """Snap Reach to an allowed value: 1, 5, or 10.
+    Protects against raw LLM outputs like 3, 7, or 20."""
+    value = _clamp(value, 1.0, 10.0)
+    return min(VALID_REACH_VALUES, key=lambda allowed: abs(allowed - value))
+
+
+def _parse_boolean(value: Any) -> bool:
+    """Note: Python bool("false") returns True,
+    so string booleans must be parsed explicitly."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return value.strip().lower() in {"true", "1", "yes", "да"}
+    if isinstance(value, (int, float)):
+        return value != 0
+    return False</code></pre>
+        </div>
+        <p class="arch-note"><b>What happens here:</b> the LLM proposes estimates, but deterministic code computes the final priority — clamping numbers to allowed tiers and parsing string booleans safely.</p>
+      </div>
+      <div class="case-links"><a href="https://github.com/foxfordkz-cyber/teamtrustgate">Source on GitHub ↗</a></div>
+    </article>
+
+    <div class="real-code" id="repos">
+      <span class="mtag">OPEN SOURCE · GREEN CI</span>
+      <h3>Repositories with code and tests</h3>
+      <p class="rc-sub">Working code, automated checks in GitHub Actions, and facts taken from each README.</p>
+      <div class="rc-grid">
+        <article class="rc-card">
+          <span class="chip">FastAPI · Live lab</span>
+          <h4>break-my-backend</h4>
+          <p>A small FastAPI service built to be overloaded and attacked: real status codes, headers and in-process state.</p>
+          <ul>
+            <li><code>/chaos/rate-limit</code> (token bucket), <code>/chaos/upstream</code> (circuit breaker), <code>/chaos/pay</code> (<code>Idempotency-Key</code> + <code>asyncio.Lock</code>), <code>/chaos/query</code> (Pydantic v2 + parameterized SQLite) and an SSE stream at <code>/chaos/metrics/stream</code></li>
+            <li>ASGI security middleware: 8 KiB body limit (<code>413</code>), strict <code>application/json</code> (<code>415</code>) and security headers</li>
+            <li>Powers the live lab on this page</li>
+          </ul>
+          <div class="rc-links">
+            <a href="https://github.com/foxfordkz-cyber/break-my-backend">Repository ↗</a>
+            <a href="#lab">Open the lab</a>
+          </div>
+        </article>
+
+        <article class="rc-card">
+          <span class="chip blue">Python AST · 12 rules · SARIF</span>
+          <h4>agent-diff-guard</h4>
+          <p>Checks pull requests for mistakes AI agents often make. It reads the unified diff and parses changed Python files with CPython's <code>ast</code>: no network, no LLM, and it never runs the code it checks.</p>
+          <ul>
+            <li>12 rules (<code>ADG001</code>–<code>ADG012</code>): swallowed exceptions, blocking I/O in <code>async def</code>, undeclared imports, string-built SQL, SSRF, hardcoded secrets, ORM queries in loops and calls without a timeout</li>
+            <li>SARIF output with links to the rule docs (<code>helpUri</code>)</li>
+            <li>Reports added lines only; green GitHub Actions CI</li>
+          </ul>
+          <div class="rc-links">
+            <a href="https://github.com/foxfordkz-cyber/agent-diff-guard">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="rc-card">
+          <span class="chip blue">Telegram → Jira · 51 tests</span>
+          <h4>teamtrustgate</h4>
+          <p>A bot that turns client requests from Telegram into Jira Cloud stories, with follow-up questions, duplicate search and a priority.</p>
+          <ul>
+            <li>LLM providers: Gemini (default, fails over to DeepSeek), DeepSeek, OpenAI and Anthropic</li>
+            <li>Deterministic RICE score in Python (<code>0.4 × reach × impact × confidence × strategy fit</code>), mapped to Jira priority, with state kept in SQLite</li>
+            <li>51 <code>pytest</code> tests + <code>ruff</code> in GitHub Actions on Python 3.11 and 3.12, with no external keys</li>
+          </ul>
+          <div class="rc-links">
+            <a href="https://github.com/foxfordkz-cyber/teamtrustgate">Repository ↗</a>
+            <a href="#ttg">Architecture</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+
+    </div>
+  </section>
+
+  <!-- 4. DOSSIER -->
+  <section id="about">
+    <div class="wrap">
+      <span class="mtag">CHARACTER DOSSIER</span>
+      <h2>Who is Damir</h2>
+      <div class="dossier">
+        <figure class="dframe"><img src="../art/hero-900.webp" width="900" height="506" decoding="async" alt="Anime portrait of Damir at a laptop" loading="lazy"><figcaption>Done means deployed and working.</figcaption></figure>
+        <dl class="dfacts">
+          <div><dt>Name</dt><dd><b>Damir Karabek</b>, 20, Astana</dd></div>
+          <div><dt>Class</dt><dd>Python Backend &amp; ML Developer</dd></div>
+          <div><dt>Current</dt><dd>Solo developer at Zerdeli Group (school network): maintaining 5+ systems from stakeholder talks to deployment</dd></div>
+          <div><dt>Education</dt><dd>L.N. Gumilyov Eurasian National University, AI Technologies, 3rd year, GPA 3.6</dd></div>
+          <div><dt>Toolkit</dt><dd>Python, FastAPI, PostgreSQL, Redis, Docker · PyTorch, Qdrant, Neo4j</dd></div>
+          <div><dt>Code</dt><dd>AI proposes, the server verifies. I work with AI coding assistants, but own the architecture and verification myself.</dd></div>
+          <div><dt>Languages</dt><dd>қазақша, русский, English</dd></div>
+          <div><dt>Quest</dt><dd>Join a strong team as a Junior Backend or ML Engineer</dd></div>
+        </dl>
+      </div>
+      <h3 class="prev">Previous Episodes</h3>
+      <ol class="eplist">
+        <li><time>JULY 2026</time><b>TrustMe Internship</b><span>LLM bot: Telegram to Jira</span></li>
+        <li><time>SEPTEMBER 2026</time><b>Zerdeli Group</b><span>Solo engineer across all school systems</span></li>
+        <li><time>OCTOBER 2026</time><b>2nd Place, Digital Taraz</b><span>Captain &amp; backend lead for Qadam</span></li>
+        <li><time>OCT – NOV 2026</time><b>BCC &amp; ForteBank Cases</b><span>Anti-fraud, requirements, checkout CV</span></li>
+        <li class="next"><time>FEBRUARY 2027</time><b>Next Episode</b><span>On your team?</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. END CREDITS -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="credits">
+        <p class="ctitle">END CREDITS</p>
+        <dl>
+          <div><dt>Starring</dt><dd class="star">Damir Karabek</dd></div>
+          <div><dt>Backend</dt><dd>Python · FastAPI · PostgreSQL · Redis</dd></div>
+          <div><dt>ML &amp; Search</dt><dd>PyTorch · Qdrant · Neo4j · OpenCV</dd></div>
+          <div class="gap"></div>
+          <div><dt>Episode 01</dt><dd>Qadam Business<small>2nd place, Digital Taraz</small></dd></div>
+          <div><dt>Episode 02</dt><dd>Saq Bol<small>Bank CenterCredit case</small></dd></div>
+          <div><dt>Episode 03</dt><dd>Graph-RAG<small>thesis project</small></dd></div>
+          <div class="gap"></div>
+          <div><dt>Also featuring</dt><dd>BusQazaq<small>bus booking with overbooking protection</small></dd></div>
+          <div><dt></dt><dd>Kassa Sentinel<small>ForteBank Datathon, detector mAP50 0.10 → 0.79</small></dd></div>
+          <div><dt></dt><dd>DalaSearch<small>trilingual search, 6 models benchmarked</small></dd></div>
+          <div><dt></dt><dd><a href="#ttg">TeamTrustGate</a><small>TrustMe internship, Telegram → Jira bot</small></dd></div>
+          <div><dt></dt><dd><a href="https://green-pavlodar-mock.pages.dev">Green Pavlodar</a><small>urban greenery project for city administration</small></dd></div>
+          <div><dt></dt><dd><a href="https://foxfordkz-cyber.github.io/qarzhy/">Family Budget</a><small>in-browser classifier, 86%</small></dd></div>
+          <div><dt></dt><dd><a href="https://reqlens-studio.onrender.com">BCC Review</a><small>AI software requirements review</small></dd></div>
+          <div><dt></dt><dd><a href="https://github.com/foxfordkz-cyber/otar-android">Otar</a><small>Android app, Kotlin</small></dd></div>
+          <div class="gap"></div>
+          <div><dt>Filmed in</dt><dd>Astana, 2026</dd></div>
+          <div><dt>Illustrations</dt><dd>anime-styled protagonist<small>AI-generated from prompt descriptions</small></dd></div>
+        </dl>
+      </div>
+      <div class="cta-box">
+        <span class="mtag">POST-CREDITS</span>
+        <h2>To be continued — on your team?</h2>
+        <p>Looking for a role: Junior Python Backend Developer or ML Engineer (search, RAG, applied AI). Astana (on-site or hybrid) or remote, available from February 2027. I reply the same day.</p>
+        <div class="btns"><a class="btn btn-w" href="mailto:karabekdamir555@gmail.com?subject=Role%20for%20Damir%20Karabek">Email me</a><a class="btn btn-o" href="https://t.me/kayen003">Telegram</a><a class="btn btn-o" href="../Karabek_Damir_Resume_RU.pdf" download>Resume (RU)</a><a class="btn btn-o" href="../Karabek_Damir_Resume_KZ.pdf" download>Resume (KZ)</a><a class="btn btn-o" href="../Karabek_Damir_Resume_EN.pdf" download>Resume (EN)</a></div>
+        <div class="clist">
+          <a href="mailto:karabekdamir555@gmail.com"><small>Email</small><span>karabekdamir555@gmail.com</span></a>
+          <a href="https://t.me/kayen003"><small>Telegram</small><span>@kayen003</span></a>
+          <a href="https://www.linkedin.com/in/damir-karabek/"><small>LinkedIn</small><span>Damir Karabek</span></a>
+          <a href="https://github.com/foxfordkz-cyber"><small>GitHub</small><span>foxfordkz-cyber</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Damir Karabek, Astana</span><span>End of series. Thanks for watching.</span></div></footer>
+
+<div class="mcta" id="mcta"><span><b>Open to work</b>Backend / ML, Astana</span><button class="btn btn-o btn-s" type="button" data-rec>30 sec</button><a class="btn btn-w btn-s" href="mailto:karabekdamir555@gmail.com?subject=Role%20for%20Damir%20Karabek">Email</a></div>
+
+<dialog class="rec" id="rec" aria-labelledby="recTitle">
+  <div class="rec-in">
+    <div class="rec-top">
+      <div><h3 id="recTitle">Damir in 30 Seconds</h3><p>Python Backend Developer, 3rd-year ENU student, Astana</p></div>
+      <button class="rec-x" type="button" id="recClose" aria-label="Close">✕</button>
+    </div>
+    <div class="rec-grid">
+      <div><small>ROLE</small><b>Junior Backend / ML</b></div>
+      <div><small>FORMAT</small><b>Astana (on-site/hybrid) or remote</b></div>
+      <div><small>NOW</small><b>Developer at a school network</b></div>
+    </div>
+    <ol>
+      <li><div><b>Qadam Business</b> <span>· 2nd place Digital Taraz, backend lead</span></div><a href="#lab" data-close>Live Backend Lab</a></li>
+      <li><div><b>Saq Bol</b> <span>· anti-fraud for Bank CenterCredit case</span></div><a href="#saqbol" data-close>Under the Hood</a></li>
+      <li><div><b>Graph-RAG</b> <span>· thesis, MRR@5 0.48 → 0.92</span></div><a href="#rag" data-close>Numbers</a></li>
+    </ol>
+    <div class="btns">
+      <a class="btn btn-w" href="../Karabek_Damir_Resume_EN.pdf" download>Download Resume</a>
+      <a class="btn btn-o" href="mailto:karabekdamir555@gmail.com">Email</a>
+      <a class="btn btn-o" href="https://t.me/kayen003">Telegram</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ if(reduce) el.classList.add('in'); else io.observe(el); });
+
+  /* recruiter dialog */
+  var dlg=document.getElementById('rec');
+  document.querySelectorAll('[data-rec]').forEach(function(b){ b.addEventListener('click',function(){ if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); }); });
+  document.getElementById('recClose').addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  dlg.querySelectorAll('[data-close]').forEach(function(a){ a.addEventListener('click',function(){ dlg.close(); }); });
+
+  /* mobile bottom bar */
+  var mcta=document.getElementById('mcta'), heroEl=document.getElementById('story'), contact=document.getElementById('contact');
+  function cta(){ mcta.classList.toggle('show', heroEl.getBoundingClientRect().bottom<0 && contact.getBoundingClientRect().top>innerHeight*.5); }
+  addEventListener('scroll',cta,{passive:true}); cta();
+
+  /* LAB: real HTTP client for foxfordkz-cyber/break-my-backend (no in-browser simulation) */
+  (function(){
+    /* === Single API base URL constant (from render.yaml: name "break-my-backend") ===
+       Update this URL once the final Render deployment hostname is confirmed.
+       For local testing you can override via query param: ?api=http://localhost:8000 */
+    var CHAOS_API_BASE = 'https://break-my-backend.onrender.com';
+
+    var logEl=document.getElementById('log'); if(!logEl) return;
+    var apiBase=(function(){
+      try{
+        var q=new URLSearchParams(location.search).get('api');
+        if(q && /^https?:\/\/[^/\s]+/i.test(q)) return q.replace(/\/+$/,'');
+      }catch(e){}
+      return CHAOS_API_BASE.replace(/\/+$/,'');
+    })();
+
+    var apiDot=document.getElementById('apiDot'), apiStatText=document.getElementById('apiStatText');
+    var apiHostLabel=document.getElementById('apiHostLabel'), termTitle=document.getElementById('termTitle');
+    var btnHealth=document.getElementById('btnHealth'), btnSse=document.getElementById('btnSse');
+    var btnClearLog=document.getElementById('btnClearLog'), btnCopyCurl=document.getElementById('btnCopyCurl');
+    var curlCmdEl=document.getElementById('curlCmd'), verdict=document.getElementById('verdict');
+    var payKeyEl=document.getElementById('payKey'), payBurstLabel=document.getElementById('payBurstLabel');
+    var rlRemEl=document.getElementById('rlRem'), rlIpEl=document.getElementById('rlIp');
+    var cbStateEl=document.getElementById('cbState'), cbFailEl=document.getElementById('cbFail'), cbTransEl=document.getElementById('cbTrans');
+    var sqlNameEl=document.getElementById('sqlName');
+    var mPay=document.getElementById('mPay'), mBreaker=document.getElementById('mBreaker'), mBreakerBox=document.getElementById('mBreakerBox');
+    var mKeys=document.getElementById('mKeys'), mStreams=document.getElementById('mStreams');
+    var actBtns=[].slice.call(document.querySelectorAll('#lab [data-act]'));
+    var nBtns=[].slice.call(document.querySelectorAll('#lab .n-pick button'));
+    var labTabs=[].slice.call(document.querySelectorAll('#lab .lab-tabs [role="tab"]'));
+
+    var hostDisplay=apiBase.replace(/^https?:\/\//,'');
+    apiHostLabel.textContent=hostDisplay;
+    termTitle.textContent='live http — '+hostDisplay;
+
+    var serverReady=false, healthInFlight=null, busy=false;
+    var sseAbort=null, sseConnected=false, sseManuallyStopped=false;
+    var payN=5, payKey='', lastCurl='';
+
+    function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function shQuote(s){ return "'"+String(s).replace(/'/g,"'\\''")+"'"; }
+    function nowTime(){
+      var d=new Date();
+      return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);
+    }
+    function genPayKey(){
+      var rnd='';
+      if(window.crypto && crypto.getRandomValues){
+        var b=new Uint8Array(6); crypto.getRandomValues(b);
+        for(var i=0;i<b.length;i++) rnd+=('0'+b[i].toString(16)).slice(-2);
+      } else {
+        rnd=Math.random().toString(16).slice(2,10)+Date.now().toString(16).slice(-4);
+      }
+      return 'pay-'+rnd; // 16 chars, safely inside API's 8..64 limit
+    }
+    function setPayKey(k){
+      payKey=k; payKeyEl.textContent=k;
+      setCurl(buildCurl('POST','/chaos/pay',{'Idempotency-Key':payKey,'Content-Type':'application/json'},{amount:5000,currency:'KZT'}));
+    }
+    function buildCurl(method, path, headers, bodyObj){
+      var parts=['curl -i'];
+      if(method!=='GET') parts.push('-X '+method);
+      parts.push(shQuote(apiBase+path));
+      if(headers){
+        Object.keys(headers).forEach(function(k){ parts.push('-H '+shQuote(k+': '+headers[k])); });
+      }
+      if(bodyObj!==undefined){
+        parts.push('-d '+shQuote(JSON.stringify(bodyObj)));
+      }
+      return parts.join(' \\\n  ');
+    }
+    function buildPayBurstCurl(n, key){
+      var single='curl -s -o /dev/null -w "%{http_code} " -X POST '+shQuote(apiBase+'/chaos/pay')+
+        ' -H '+shQuote('Idempotency-Key: '+key)+' -H \'Content-Type: application/json\' -d \'{"amount":5000,"currency":"KZT"}\'';
+      return 'for i in $(seq 1 '+n+'); do\n  '+single+' &\ndone; wait; echo';
+    }
+    function setCurl(cmd){ lastCurl=cmd; curlCmdEl.textContent=cmd; }
+    function copyText(text, btn){
+      function done(){
+        if(!btn) return;
+        var orig=btn.dataset.origLabel||btn.textContent;
+        btn.dataset.origLabel=orig;
+        btn.textContent='Copied ✓';
+        setTimeout(function(){ btn.textContent=orig; },1400);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text,done); });
+      } else { fallbackCopy(text,done); }
+    }
+    function fallbackCopy(text, cb){
+      var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); cb();
+    }
+
+    function setApiStatus(kind, html){
+      apiDot.className='api-dot'+(kind?' '+kind:'');
+      apiStatText.innerHTML=html;
+    }
+    function setVerdict(kind, html){
+      verdict.className='verdict'+(kind?' '+kind:'');
+      verdict.innerHTML=html;
+    }
+    function setBusy(on){
+      busy=on;
+      actBtns.forEach(function(b){ b.disabled=on; });
+      btnHealth.disabled=on;
+    }
+
+    function addLogEntry(opts){
+      var li=document.createElement('li');
+      var top=document.createElement('div'); top.className='row-top';
+
+      var tSpan=document.createElement('span'); tSpan.className='t'; tSpan.textContent=nowTime(); top.appendChild(tSpan);
+      var mSpan=document.createElement('span'); mSpan.textContent=opts.method+' '+opts.path+(opts.tag?' ('+opts.tag+')':''); top.appendChild(mSpan);
+
+      var stSpan=document.createElement('span');
+      stSpan.className='st '+(opts.stClass||'ok');
+      stSpan.textContent=opts.statusLabel;
+      top.appendChild(stSpan);
+
+      if(opts.latencyMs!==undefined){
+        var lSpan=document.createElement('span'); lSpan.className='lat'; lSpan.textContent=opts.latencyMs+' ms'; top.appendChild(lSpan);
+      }
+
+      if(opts.curl){
+        var cBtn=document.createElement('button'); cBtn.type='button'; cBtn.className='curl-mini';
+        cBtn.textContent='curl'; cBtn.setAttribute('aria-label','Copy curl for this request');
+        cBtn.addEventListener('click',function(){ setCurl(opts.curl); copyText(opts.curl,cBtn); });
+        top.appendChild(cBtn);
+      }
+      li.appendChild(top);
+
+      if(opts.headers && opts.headers.length){
+        var hDiv=document.createElement('div'); hDiv.className='hdrs';
+        opts.headers.forEach(function(h){
+          var chip=document.createElement('span');
+          chip.className='hdr'+(h.hl?' hl':'');
+          chip.textContent=h.name+': '+h.value;
+          hDiv.appendChild(chip);
+        });
+        li.appendChild(hDiv);
+      }
+      if(opts.bodyText){
+        var bDiv=document.createElement('div'); bDiv.className='body'; bDiv.textContent=opts.bodyText; li.appendChild(bDiv);
+      }
+
+      logEl.appendChild(li);
+      logEl.scrollTop=logEl.scrollHeight;
+    }
+
+    function describeFetchError(err){
+      if(err && err.name==='AbortError'){
+        return 'Request timed out waiting for '+apiBase+'. The server did not respond in time.';
+      }
+      var originHint=(location.protocol==='file:' || location.hostname==='127.0.0.1')
+        ? ' This page is opened from '+location.origin+' — server CORS only allows https://foxfordkz-cyber.github.io and http://localhost:*.'
+        : ' Possible network issue, server downtime, or CORS block.';
+      return 'Network / CORS error calling '+apiBase+'.'+originHint+' Results are never faked.';
+    }
+
+    async function fetchJson(method, path, headers, bodyObj, opts){
+      opts=opts||{};
+      var curl=buildCurl(method,path,headers,bodyObj);
+      if(!opts.keepCurl) setCurl(curl);
+      var ctrl=new AbortController();
+      var timeoutMs=opts.timeoutMs||25000;
+      var timer=setTimeout(function(){ ctrl.abort(); }, timeoutMs);
+      var t0=performance.now();
+      try{
+        var init={method:method, signal:ctrl.signal};
+        if(headers) init.headers=headers;
+        if(bodyObj!==undefined) init.body=JSON.stringify(bodyObj);
+        var res=await fetch(apiBase+path, init);
+        var latency=Math.round(performance.now()-t0);
+        clearTimeout(timer);
+
+        var raw=await res.text();
+        var data=null;
+        try{ data=raw?JSON.parse(raw):null; }catch(e){ data=raw; }
+
+        var relHeaders=[];
+        var rl=res.headers.get('X-RateLimit-Remaining');
+        var ra=res.headers.get('Retry-After');
+        var ir=res.headers.get('Idempotent-Replayed');
+        if(headers && headers['Idempotency-Key']) relHeaders.push({name:'Idempotency-Key', value:headers['Idempotency-Key']});
+        if(ir!==null) relHeaders.push({name:'Idempotent-Replayed', value:ir, hl:true});
+        if(rl!==null) relHeaders.push({name:'X-RateLimit-Remaining', value:rl, hl:rl==='0'});
+        if(ra!==null) relHeaders.push({name:'Retry-After', value:ra+'s', hl:true});
+
+        return {ok:res.ok, status:res.status, data:data, latency:latency, headers:{rl:rl, ra:ra, ir:ir}, relHeaders:relHeaders, curl:curl, error:null};
+      }catch(err){
+        clearTimeout(timer);
+        var latencyErr=Math.round(performance.now()-t0);
+        serverReady=false;
+        var msg=describeFetchError(err);
+        addLogEntry({
+          method:method, path:path, tag:opts.tag,
+          statusLabel:(err && err.name==='AbortError')?'TIMEOUT':'NETWORK / CORS',
+          stClass:'err', latencyMs:latencyErr, bodyText:msg, curl:curl
+        });
+        setApiStatus('err', 'Network / CORS error: <b>'+escHtml(hostDisplay)+'</b> unreachable');
+        setVerdict('bad', '<b>Request did not reach the server.</b> '+escHtml(msg));
+        return {ok:false, status:0, data:null, latency:latencyErr, headers:{}, relHeaders:[], curl:curl, error:err, errorMessage:msg};
+      }
+    }
+
+    /* Cold-start aware /health check before actions */
+    async function ensureHealthy(force){
+      if(serverReady && !force) return true;
+      if(healthInFlight) return healthInFlight;
+
+      healthInFlight=(async function(){
+        var start=Date.now(), coldShown=false, tickId=null;
+        setApiStatus('wake', 'Checking <code>GET /health</code>…');
+        var slowTimer=setTimeout(function(){
+          coldShown=true;
+          function paint(){
+            var sec=Math.max(1, Math.round((Date.now()-start)/1000));
+            setApiStatus('wake', 'Waking free-tier server (~30–50 s)… <b>'+sec+' s</b>');
+            setVerdict('warn', '<b>Server cold start (~30–50 s).</b> The free Render container sleeps when idle — waiting for a real <code>GET /health</code> response ('+sec+' s), then running your request.');
+          }
+          paint();
+          tickId=setInterval(paint, 1000);
+        }, 1500);
+
+        var r=await fetchJson('GET','/health',null,undefined,{timeoutMs:75000, keepCurl:false});
+        clearTimeout(slowTimer);
+        if(tickId) clearInterval(tickId);
+
+        if(r.error){
+          healthInFlight=null;
+          return false;
+        }
+        if(r.ok){
+          serverReady=true;
+          addLogEntry({
+            method:'GET', path:'/health', statusLabel:r.status+' OK', stClass:'ok',
+            latencyMs:r.latency, bodyText:JSON.stringify(r.data)+(coldShown?' (after cold start)':''), curl:r.curl
+          });
+          setApiStatus('ok', 'Server online · <code>GET /health</code> 200 · '+r.latency+' ms');
+          if(force){
+            setVerdict('good', '<b>Server responded <code>200 OK</code> in '+r.latency+' ms.</b> Ready to run scenarios or connect SSE metrics.');
+          }
+          if(!sseConnected && !sseManuallyStopped){ startSse(); }
+          healthInFlight=null;
+          return true;
+        }
+        serverReady=false;
+        addLogEntry({
+          method:'GET', path:'/health', statusLabel:'HTTP '+r.status, stClass:'err',
+          latencyMs:r.latency, bodyText:typeof r.data==='string'?r.data:JSON.stringify(r.data), curl:r.curl
+        });
+        setApiStatus('err', '<code>GET /health</code> returned HTTP '+r.status);
+        setVerdict('bad', '<b>Server not ready:</b> <code>GET /health</code> returned status '+r.status+'.');
+        healthInFlight=null;
+        return false;
+      })();
+
+      return healthInFlight;
+    }
+
+    /* Live SSE stream via fetch() so we see real status (200 vs 503 + Retry-After) and clean 60s TTL bye */
+    function updateMetricsUI(snap){
+      if(!snap || typeof snap!=='object') return;
+      if(snap.payments_executed!==undefined) mPay.textContent=String(snap.payments_executed);
+      if(snap.breaker_state!==undefined){
+        var st=String(snap.breaker_state);
+        mBreaker.textContent=st.toUpperCase();
+        mBreakerBox.className=st==='closed'?'good':(st==='open'?'bad':'warn');
+      }
+      if(snap.rate_limit_keys!==undefined && snap.idempotency_keys!==undefined){
+        mKeys.textContent=snap.rate_limit_keys+' / '+snap.idempotency_keys;
+      }
+      if(snap.open_streams!==undefined) mStreams.textContent=String(snap.open_streams);
+    }
+
+    function setSseBtn(connected, label){
+      sseConnected=connected;
+      btnSse.setAttribute('aria-pressed', connected?'true':'false');
+      btnSse.textContent=label||(connected?'SSE: stop':'SSE: connect');
+    }
+
+    function stopSse(manual){
+      if(manual) sseManuallyStopped=true;
+      if(sseAbort){ sseAbort.abort(); sseAbort=null; }
+      setSseBtn(false, 'SSE: connect');
+    }
+
+    async function startSse(fromButton){
+      if(sseConnected) return;
+      if(fromButton){
+        sseManuallyStopped=false;
+        setCurl('curl -N '+shQuote(apiBase+'/chaos/metrics/stream'));
+        var ok=await ensureHealthy(false);
+        if(!ok) return;
+      }
+      sseAbort=new AbortController();
+      var curl='curl -N '+shQuote(apiBase+'/chaos/metrics/stream');
+      setSseBtn(true, 'SSE: connecting…');
+      var t0=performance.now();
+      try{
+        var res=await fetch(apiBase+'/chaos/metrics/stream', {signal:sseAbort.signal});
+        var ttfb=Math.round(performance.now()-t0);
+        if(!res.ok){
+          var ra=res.headers.get('Retry-After');
+          var raw=await res.text();
+          var hdrs=ra?[{name:'Retry-After', value:ra+'s', hl:true}]:[];
+          addLogEntry({
+            method:'GET', path:'/chaos/metrics/stream', statusLabel:res.status+' '+(res.status===503?'Limit':'Error'),
+            stClass:'err', latencyMs:ttfb, headers:hdrs, bodyText:raw, curl:curl
+          });
+          setSseBtn(false, 'SSE: connect');
+          setVerdict('bad', '<b>SSE rejected by server ('+res.status+').</b>'+(ra?' <code>Retry-After: '+escHtml(ra)+'s</code> (limit: 20 concurrent streams).':''));
+          return;
+        }
+        setSseBtn(true, 'SSE: live · stop');
+        addLogEntry({
+          method:'GET', path:'/chaos/metrics/stream', statusLabel:'200 SSE', stClass:'ok',
+          latencyMs:ttfb, bodyText:'Metrics stream opened (server TTL 60 s)', curl:curl
+        });
+
+        var reader=res.body && res.body.getReader ? res.body.getReader() : null;
+        if(!reader){
+          setSseBtn(false, 'SSE: unsupported');
+          return;
+        }
+        var dec=new TextDecoder(), buf='';
+        while(true){
+          var chunk=await reader.read();
+          if(chunk.done) break;
+          buf+=dec.decode(chunk.value, {stream:true});
+          var frames=buf.split('\n\n');
+          buf=frames.pop();
+          for(var i=0;i<frames.length;i++){
+            var lines=frames[i].split('\n'), ev='message', dataStr='';
+            for(var j=0;j<lines.length;j++){
+              if(lines[j].indexOf('event:')===0) ev=lines[j].slice(6).trim();
+              else if(lines[j].indexOf('data:')===0) dataStr+=lines[j].slice(5).trim();
+            }
+            if(!dataStr) continue;
+            try{
+              var parsed=JSON.parse(dataStr);
+              if(ev==='metrics') updateMetricsUI(parsed);
+              if(ev==='bye'){
+                addLogEntry({
+                  method:'SSE', path:'/chaos/metrics/stream', statusLabel:'event: bye', stClass:'warn',
+                  bodyText:'Server closed the stream after TTL (60 s) so idle tabs do not hold slots indefinitely.', curl:curl
+                });
+                stopSse(false);
+                return;
+              }
+            }catch(e){}
+          }
+        }
+        stopSse(false);
+      }catch(err){
+        if(err && err.name==='AbortError'){
+          setSseBtn(false, 'SSE: connect');
+          return;
+        }
+        setSseBtn(false, 'SSE: connect');
+        addLogEntry({
+          method:'GET', path:'/chaos/metrics/stream', statusLabel:'SSE ERR', stClass:'err',
+          latencyMs:Math.round(performance.now()-t0), bodyText:describeFetchError(err), curl:curl
+        });
+      }
+    }
+
+    function statusClass(code, isReplay){
+      if(isReplay) return 'warn';
+      if(code>=200 && code<300) return 'ok';
+      if(code===400 || code===409 || code===422 || code===429) return 'warn';
+      return 'err';
+    }
+
+    function updateBreakerUI(b){
+      if(!b) return;
+      cbStateEl.textContent=String(b.state||'—').toUpperCase();
+      cbFailEl.textContent=String(b.failures!==undefined?b.failures:'—');
+      if(Array.isArray(b.transitions) && b.transitions.length){
+        cbTransEl.textContent=b.transitions.slice(-4).map(function(tr){ return tr.from+'→'+tr.to; }).join(', ');
+      } else {
+        cbTransEl.textContent='no transitions yet';
+      }
+      updateMetricsUI({breaker_state:b.state});
+    }
+
+    async function runPayOnce(amount, tag){
+      var payload={amount:amount, currency:'KZT'};
+      var r=await fetchJson('POST','/chaos/pay',{'Content-Type':'application/json','Idempotency-Key':payKey},payload,{tag:tag});
+      if(r.error) return r;
+      var replayed=r.headers.ir==='true' || (r.data && r.data.replayed===true);
+      var lbl=r.status===201?'201 Created':(r.status===200 && replayed?'200 Replay':(r.status===409?'409 Conflict':'HTTP '+r.status));
+      var hdrs=r.relHeaders.slice();
+      if(r.status===409) hdrs.push({name:'Idempotency', value:'conflict (payload mismatch)', hl:true});
+      var bodyText=r.data && r.data.payment_id
+        ? 'payment_id='+r.data.payment_id+'  amount='+r.data.amount+' '+r.data.currency+'  replayed='+r.data.replayed
+        : JSON.stringify(r.data);
+      addLogEntry({method:'POST', path:'/chaos/pay', tag:tag, statusLabel:lbl, stClass:statusClass(r.status,replayed), latencyMs:r.latency, headers:hdrs, bodyText:bodyText, curl:r.curl});
+      return r;
+    }
+
+    async function runRateLimitOnce(tag){
+      var r=await fetchJson('POST','/chaos/rate-limit',null,undefined,{tag:tag});
+      if(r.error) return r;
+      var lbl=r.status===429?'429 Too Many Requests':(r.status+' OK');
+      if(r.headers.rl!==null) rlRemEl.textContent=r.headers.rl+(r.data && r.data.capacity?' / '+r.data.capacity:'');
+      if(r.data && r.data.client_ip) rlIpEl.textContent=r.data.client_ip;
+      addLogEntry({method:'POST', path:'/chaos/rate-limit', tag:tag, statusLabel:lbl, stClass:statusClass(r.status,false), latencyMs:r.latency, headers:r.relHeaders, bodyText:JSON.stringify(r.data), curl:r.curl});
+      return r;
+    }
+
+    async function runUpstreamOnce(fail, tag){
+      var r=await fetchJson('POST','/chaos/upstream',{'Content-Type':'application/json'},{fail:fail},{tag:tag});
+      if(r.error) return r;
+      if(r.data && r.data.breaker) updateBreakerUI(r.data.breaker);
+      var lbl=r.status===200?'200 OK':(r.status===502?'502 Upstream Failed':(r.status===503?'503 Circuit Open':'HTTP '+r.status));
+      var summary=r.data && r.data.breaker
+        ? (r.data.detail||('upstream='+r.data.upstream))+' · breaker='+r.data.breaker.state+' (failures='+r.data.breaker.failures+')'
+        : JSON.stringify(r.data);
+      addLogEntry({method:'POST', path:'/chaos/upstream', tag:tag, statusLabel:lbl, stClass:statusClass(r.status,false), latencyMs:r.latency, headers:r.relHeaders, bodyText:summary, curl:r.curl});
+      return r;
+    }
+
+    async function runQuery(payload, tag){
+      var r=await fetchJson('POST','/chaos/query',{'Content-Type':'application/json'},payload,{tag:tag});
+      if(r.error) return r;
+      var lbl=r.status===200?'200 OK':(r.status===400?'400 Bad Request':(r.status===422?'422 Unprocessable':'HTTP '+r.status));
+      var bodyText='';
+      if(r.status===200 && r.data){
+        bodyText='rows='+r.data.rows.length+'  params='+JSON.stringify(r.data.params)+'\nsql: '+r.data.sql+
+          (r.data.rows.length?'\n'+r.data.rows.map(function(row){ return '#'+row.id+' '+row.name+' — '+row.price+' ₸'; }).join('; '):'\n(0 rows — injection treated as plain text)');
+      } else {
+        bodyText=JSON.stringify(r.data);
+      }
+      addLogEntry({method:'POST', path:'/chaos/query', tag:tag, statusLabel:lbl, stClass:statusClass(r.status,false), latencyMs:r.latency, headers:r.relHeaders, bodyText:bodyText, curl:r.curl});
+      return r;
+    }
+
+    async function handleAction(act){
+      if(busy) return;
+      setBusy(true);
+      try{
+        var ready=await ensureHealthy(false);
+        if(!ready) return;
+
+        if(act==='pay-burst'){
+          var n=payN, keyUsed=payKey;
+          var promises=[];
+          for(var i=0;i<n;i++) promises.push(runPayOnce(5000, '#'+(i+1)+'/'+n));
+          var results=await Promise.all(promises);
+          setCurl(buildPayBurstCurl(n, keyUsed));
+          var okRes=results.filter(function(x){ return !x.error; });
+          if(!okRes.length) return;
+          var created=okRes.filter(function(x){ return x.status===201; }).length;
+          var replayed=okRes.filter(function(x){ return x.status===200 && (x.headers.ir==='true' || (x.data && x.data.replayed)); }).length;
+          var conflicts=okRes.filter(function(x){ return x.status===409; }).length;
+          var ids={}; okRes.forEach(function(x){ if(x.data && x.data.payment_id) ids[x.data.payment_id]=1; });
+          var idList=Object.keys(ids);
+          if(created===1 && replayed===n-1){
+            setVerdict('good', '<b>Exactly 1 charge out of '+n+' concurrent requests.</b> Server returned <code>1× 201 Created</code> (<code>Idempotent-Replayed: false</code>) and <code>'+replayed+'× 200 OK</code> (<code>Idempotent-Replayed: true</code>) with the same <code>payment_id: '+escHtml(idList[0]||'')+'</code>. Now click "Tamper amount (50,000 ₸)" to see <code>409 Conflict</code>.');
+          } else if(created===0 && replayed===n){
+            setVerdict('warn', '<b>All '+n+' requests returned <code>200 Replay</code></b> (<code>payment_id: '+escHtml(idList[0]||'')+'</code>) — key <code>'+escHtml(keyUsed)+'</code> was already used. Click "New Idempotency-Key" to start fresh, or "Tamper amount" to trigger <code>409</code>.');
+          } else {
+            setVerdict(conflicts?'warn':'', '<b>Batch result ('+n+' requests):</b> 201='+created+', 200 replay='+replayed+(conflicts?', 409='+conflicts:'')+'.');
+          }
+        }
+
+        if(act==='pay-conflict'){
+          var r=await runPayOnce(50000, 'conflict');
+          if(!r.error){
+            if(r.status===409){
+              setVerdict('good', '<b>409 Conflict — server caught the tampered payload.</b> Key <code>'+escHtml(payKey)+'</code> is already bound to 5,000 KZT, so the 50,000 KZT request was rejected without charging.');
+            } else if(r.status===201){
+              setVerdict('warn', '<b>201 Created (50,000 KZT)</b> — this key was fresh. Now click "5 concurrent requests" (5,000 KZT) with the same key to get <code>409 Conflict</code>.');
+            }
+          }
+        }
+
+        if(act==='pay-once'){
+          var r1=await runPayOnce(5000, 'single');
+          if(!r1.error){
+            if(r1.status===201){
+              setVerdict('good', '<b>201 Created</b> (<code>Idempotent-Replayed: false</code>) in '+r1.latency+' ms. Click again to receive <code>200 Replay</code> with the same <code>payment_id</code>.');
+            } else if(r1.status===200){
+              setVerdict('good', '<b>200 OK (Replay)</b> (<code>Idempotent-Replayed: true</code>) in '+r1.latency+' ms — retry did not create a new charge.');
+            } else if(r1.status===409){
+              setVerdict('warn', '<b>409 Conflict</b> — key <code>'+escHtml(payKey)+'</code> is already bound to another amount.');
+            }
+          }
+        }
+
+        if(act==='rl-burst'){
+          var c200=0, c429=0, lastRa=null;
+          for(var j=0;j<7;j++){
+            var rr=await runRateLimitOnce('#'+(j+1)+'/7');
+            if(rr.error) return;
+            if(rr.status===200) c200++;
+            if(rr.status===429){ c429++; lastRa=rr.headers.ra; }
+          }
+          setVerdict(c429>0?'good':'warn', '<b>Token bucket in action:</b> out of 7 requests, <code>'+c200+'× 200 OK</code> passed and <code>'+c429+'× 429 Too Many Requests</code> were rejected'+(lastRa?' with <code>Retry-After: '+escHtml(lastRa)+'s</code>':'')+'. Wait 1–5 s and send 1 request — tokens refill at +1/s.');
+        }
+
+        if(act==='rl-once'){
+          var ro=await runRateLimitOnce('single');
+          if(!ro.error){
+            if(ro.status===200){
+              setVerdict('good', '<b>200 OK</b> in '+ro.latency+' ms · <code>X-RateLimit-Remaining: '+escHtml(ro.headers.rl)+'</code>.');
+            } else if(ro.status===429){
+              setVerdict('warn', '<b>429 Too Many Requests</b> · <code>X-RateLimit-Remaining: 0</code>, <code>Retry-After: '+escHtml(ro.headers.ra||'1')+'s</code>.');
+            }
+          }
+        }
+
+        if(act==='cb-trip'){
+          var c502=0, c503=0, raCb=null;
+          for(var k=0;k<4;k++){
+            var rc=await runUpstreamOnce(true, '#'+(k+1)+'/4');
+            if(rc.error) return;
+            if(rc.status===502) c502++;
+            if(rc.status===503){ c503++; raCb=rc.headers.ra; }
+          }
+          setVerdict(c503>0?'good':'warn', '<b>Circuit breaker tripped:</b> <code>'+c502+'× 502</code> (upstream failure), then <code>'+c503+'× 503 Circuit Open</code> (fail-fast without calling upstream'+(raCb?', <code>Retry-After: '+escHtml(raCb)+'s</code>':'')+'). Wait 10 s and click "Success / probe call".');
+        }
+
+        if(act==='cb-fail'){
+          var rf=await runUpstreamOnce(true, 'fail');
+          if(!rf.error){
+            setVerdict(rf.status===503?'warn':'', '<b>HTTP '+rf.status+'</b> in '+rf.latency+' ms · circuit state: <code>'+escHtml(rf.data && rf.data.breaker ? rf.data.breaker.state : '?')+'</code>'+(rf.headers.ra?' · <code>Retry-After: '+escHtml(rf.headers.ra)+'s</code>':'')+'.');
+          }
+        }
+
+        if(act==='cb-ok'){
+          var rok=await runUpstreamOnce(false, 'probe');
+          if(!rok.error){
+            if(rok.status===200){
+              setVerdict('good', '<b>200 OK</b> in '+rok.latency+' ms — upstream responded, circuit is <code>CLOSED</code>.');
+            } else if(rok.status===503){
+              setVerdict('warn', '<b>503 Circuit Open</b> — 10 s cooldown has not elapsed yet (<code>Retry-After: '+escHtml(rok.headers.ra||'?')+'s</code>). Upstream was not called.');
+            }
+          }
+        }
+
+        if(act==='sql-inject'){
+          var inj="' OR 1=1 --";
+          sqlNameEl.value=inj;
+          var rq=await runQuery({name:inj, min_price:0, max_price:1000000, limit:10}, 'sqli');
+          if(!rq.error && rq.status===200){
+            setVerdict('good', '<b>Injection neutralized (200 OK, '+rq.data.rows.length+' rows).</b> String <code>'+escHtml(inj)+'</code> was passed to SQLite as a bound <code>?</code> parameter, not SQL syntax.');
+          }
+        }
+
+        if(act==='sql-custom'){
+          var val=(sqlNameEl.value||'').trim()||'cable';
+          var rqc=await runQuery({name:val, min_price:0, max_price:1000000, limit:10}, 'search');
+          if(!rqc.error && rqc.status===200){
+            setVerdict('good', '<b>200 OK in '+rqc.latency+' ms:</b> rows found: '+rqc.data.rows.length+'. SQL query is fixed; only parameters were passed.');
+          }
+        }
+
+        if(act==='sql-400'){
+          var rq400=await runQuery({name:'cable', min_price:50000, max_price:1000, limit:10}, 'bad-range');
+          if(!rq400.error){
+            setVerdict('good', '<b>400 Bad Request</b> — business-rule check caught the invalid range (<code>min_price &gt; max_price</code>) before querying SQLite.');
+          }
+        }
+
+        if(act==='sql-422'){
+          var rq422=await runQuery({name:'cable', limit:999, extra_field:'unexpected'}, 'bad-schema');
+          if(!rq422.error){
+            setVerdict('good', '<b>422 Unprocessable Entity</b> — Pydantic v2 rejected <code>limit: 999</code> and the unexpected field (<code>extra="forbid"</code>).');
+          }
+        }
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    actBtns.forEach(function(b){ b.addEventListener('click',function(){ handleAction(b.dataset.act); }); });
+    nBtns.forEach(function(b){
+      b.addEventListener('click',function(){
+        payN=parseInt(b.dataset.n,10)||5;
+        nBtns.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+        payBurstLabel.textContent=payN+' concurrent requests';
+      });
+    });
+    document.getElementById('payNewKey').addEventListener('click',function(){
+      if(busy) return;
+      setPayKey(genPayKey());
+      setVerdict('', 'Generated a new <code>Idempotency-Key: '+escHtml(payKey)+'</code>. Ready for a fresh batch.');
+    });
+    btnHealth.addEventListener('click',function(){ if(!busy) ensureHealthy(true); });
+    btnSse.addEventListener('click',function(){ if(sseConnected) stopSse(true); else startSse(true); });
+    btnClearLog.addEventListener('click',function(){ logEl.innerHTML=''; });
+    btnCopyCurl.addEventListener('click',function(){ if(lastCurl) copyText(lastCurl, btnCopyCurl); });
+    sqlNameEl.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); handleAction('sql-custom'); } });
+
+    var tabPreviewCurl={
+      'lt-pay':function(){ return buildCurl('POST','/chaos/pay',{'Idempotency-Key':payKey,'Content-Type':'application/json'},{amount:5000,currency:'KZT'}); },
+      'lt-rl':function(){ return buildCurl('POST','/chaos/rate-limit',null,undefined); },
+      'lt-cb':function(){ return buildCurl('POST','/chaos/upstream',{'Content-Type':'application/json'},{fail:true}); },
+      'lt-sql':function(){ return buildCurl('POST','/chaos/query',{'Content-Type':'application/json'},{name:"' OR 1=1 --",min_price:0,max_price:1000000,limit:10}); }
+    };
+    labTabs.forEach(function(t){
+      t.addEventListener('click',function(){ if(tabPreviewCurl[t.id]) setCurl(tabPreviewCurl[t.id]()); });
+    });
+
+    addEventListener('pagehide',function(){ stopSse(false); });
+    setPayKey(genPayKey());
+  })();
+
+
+  /* code highlighter */
+  var KW=/^(def|class|return|if|for|in|not|is|None|True|False|raise|import|from|with|lambda|and|or|self)$/;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  document.querySelectorAll('pre code.py').forEach(function(el){
+    var src=el.textContent, out='', re=/("""[\s\S]*?"""|"[^"\n]*"|#[^\n]*|@\w+|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g, last=0, m;
+    while((m=re.exec(src))){ var t=m[0], cls=null;
+      if(t[0]==='"') cls='s'; else if(t[0]==='#') cls='c'; else if(t[0]==='@') cls='p';
+      else if(/^\d/.test(t)) cls='n'; else if(KW.test(t)) cls='k'; else if(src[m.index+t.length]==='(') cls='f';
+      if(!cls) continue; out+=esc(src.slice(last,m.index))+'<span class="'+cls+'">'+esc(t)+'</span>'; last=m.index+t.length; }
+    el.innerHTML=out+esc(src.slice(last));
+  });
+
+  /* tabs */
+  function animateBars(scope){ scope.querySelectorAll('.fill').forEach(function(f){ f.style.width='0'; requestAnimationFrame(function(){ requestAnimationFrame(function(){ f.style.width=f.dataset.w+'%'; }); }); }); }
+  document.querySelectorAll('[role=tablist]').forEach(function(list){
+    var tabs=[].slice.call(list.querySelectorAll('[role=tab]'));
+    function select(tab){ tabs.forEach(function(t){ var on=t===tab; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute('aria-controls')).hidden=!on; });
+      animateBars(document.getElementById(tab.getAttribute('aria-controls'))); }
+    tabs.forEach(function(t,i){ t.addEventListener('click',function(){ select(t); });
+      t.addEventListener('keydown',function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){ var n=tabs[(i+d+tabs.length)%tabs.length]; n.focus(); select(n);} }); });
+  });
+
+
+  /* ===== ANIME STORY v3: camera pans between speakers, scene effects, kinetic titles.
+     Performance: the loop runs only while something moves, styles are written only when they change,
+     dust and speed lines are pre-drawn textures that the GPU just moves. ===== */
+  (function(){
+    var root=document.getElementById('story'); if(!root) return;
+    var scenes=[].slice.call(root.querySelectorAll('.scene')), E=scenes.length;
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var flash=document.getElementById('flash'), speed=document.getElementById('speed'), cue=document.getElementById('cue');
+    var hud=root.querySelector('.ahud'), epNum=document.getElementById('epNum'), epName=document.getElementById('epName'), epBar=document.getElementById('epBar');
+    var dust=document.getElementById('dust'), dustLayers=dust?[].slice.call(dust.children):[];
+    var IW=1536, IH=864, T=0.16;
+    function clamp(x){ return x<0?0:x>1?1:x; }
+    function ease(x){ return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+    function win(p,a,b,f){ return clamp(Math.min((p-a)/f,(b-p)/f)); }
+    function track(keys,p){                     // keyframes [[p, value], ...] → eased value
+      if(p<=keys[0][0]) return keys[0][1];
+      for(var i=1;i<keys.length;i++){ if(p<=keys[i][0]){ var a=keys[i-1], b=keys[i], t=(p-a[0])/(b[0]-a[0]||1); return a[1]+(b[1]-a[1])*ease(t); } }
+      return keys[keys.length-1][1];
+    }
+    // write a style / text only when it really changed: idle frames then cost the browser nothing
+    function css(el,prop,val){ var c=el._c||(el._c={}); if(c[prop]!==val){ c[prop]=val; el.style[prop]=val; } }
+    function txt(el,val){ if(el._t!==val){ el._t=val; el.textContent=val; } }
+
+    var tmx=0, tmy=0, mx=0, my=0, g=0, gs=0, W=innerWidth, H=innerHeight, top0=root.getBoundingClientRect().top+scrollY, total=Math.max(1,root.offsetHeight-H);
+    var running=false, last=0, visible=true, lastCur=-1, speedReady=false;
+
+    scenes.forEach(function(s,i){
+      s.shot=s.querySelector('.ashot'); s.ttl=s.querySelector('.etitle'); s.cardEl=s.querySelector('.acard');
+      s.first=i===0; s.style.zIndex=i+1; s.isVis=null;
+      s.pan=JSON.parse(s.getAttribute('data-pan')||'[[0,0.5],[1,0.5]]');
+      s.fx=[].slice.call(s.querySelectorAll('[data-at]')).map(function(el){ return {el:el, at:+el.getAttribute('data-at'), out:+(el.getAttribute('data-out')||2), on:null}; });
+      s.subs=[].slice.call(s.querySelectorAll('.subs p')).map(function(p){ return {el:p, full:p.textContent, who:p.getAttribute('data-who')||'', shown:-1}; });
+      // kinetic title: split the episode title into words
+      var h=s.ttl && s.ttl.querySelector('h2'); s.words=[];
+      if(h){ var parts=[]; [].slice.call(h.childNodes).forEach(function(n){
+          if(n.nodeType===3){ n.textContent.split(/(\s+)/).forEach(function(t){ if(t.trim()){ var sp=document.createElement('span'); sp.className='w'; sp.textContent=t; parts.push(sp); } else if(t) parts.push(document.createTextNode(t)); }); }
+          else if(n.nodeName==='BR'){ parts.push(n.cloneNode()); }
+          else { var w=document.createElement('span'); w.className='w'; w.appendChild(n.cloneNode(true)); parts.push(w); } });
+        h.textContent=''; parts.forEach(function(p){ h.appendChild(p); }); s.words=[].slice.call(h.querySelectorAll('.w')); }
+    });
+
+    /* speed lines: drawn lazily on first scene cut into a half-resolution canvas, then only rotated by the GPU */
+    function drawSpeed(){
+      var w=Math.round(W*.8), h=Math.round(H*.8); if(speed.width===w && speed.height===h && speedReady) return;
+      speed.width=w; speed.height=h; speedReady=true;
+      var x=speed.getContext('2d'), cx=w/2, cy=h/2, R=Math.sqrt(w*w+h*h)/2;
+      var gr=x.createRadialGradient(cx,cy,R*.22,cx,cy,R*.58); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(1,'rgba(255,255,255,.5)');
+      x.fillStyle=gr;
+      for(var a=0;a<360;a+=7){ var a0=(a+3)*Math.PI/180, a1=(a+3.6)*Math.PI/180;
+        x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+Math.cos(a0)*R, cy+Math.sin(a0)*R); x.lineTo(cx+Math.cos(a1)*R, cy+Math.sin(a1)*R); x.closePath(); x.fill(); }
+    }
+
+    /* dust: lightweight SVG tiles per scene colour (no CPU PNG encoding), applied lazily on scroll */
+    var tiles={}, dustKey='', dustEnabled=false;
+    function rand(seed){ return function(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }; }
+    function makeSvgTile(rgb,size,n,r0,r1,seed){
+      var rnd=rand(seed), defs='<radialGradient id="g"><stop offset="0%" stop-color="rgb('+rgb+')" stop-opacity="1"/><stop offset="40%" stop-color="rgb('+rgb+')" stop-opacity=".55"/><stop offset="100%" stop-color="rgb('+rgb+')" stop-opacity="0"/></radialGradient>', out='';
+      for(var i=0;i<n;i++){ var px=rnd()*size, py=rnd()*size, r=(r0+rnd()*(r1-r0))*2.2, a=(.3+rnd()*.5).toFixed(2);
+        for(var ox=-1;ox<=1;ox++) for(var oy=-1;oy<=1;oy++){ var X=px+ox*size, Y=py+oy*size; if(X<-r||Y<-r||X>size+r||Y>size+r) continue;
+          out+='<circle cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="url(#g)" opacity="'+a+'"/>'; } }
+      return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><defs>'+defs+'</defs>'+out+'</svg>');
+    }
+    function setDust(rgb){
+      if(!dustLayers.length || !dustEnabled || rgb===dustKey) return; dustKey=rgb;
+      if(!tiles[rgb]) tiles[rgb]=[makeSvgTile(rgb,512,10,.4,1.1,7), makeSvgTile(rgb,768,14,.8,2.1,13)];
+      dustLayers.forEach(function(l,k){ l.style.backgroundImage='url("'+tiles[rgb][k]+'")'; });
+    }
+
+    function layout(){ W=innerWidth; H=innerHeight; top0=root.getBoundingClientRect().top+scrollY; total=Math.max(1,root.offsetHeight-H); speedReady=false; }
+    function measure(){ if(!dustEnabled && visible && scrollY>20){ dustEnabled=true; lastCur=-1; } g=clamp((scrollY-top0)/total)*(E-1+0.9); kick(); }
+    function kick(){ if(!running && visible){ running=true; last=0; requestAnimationFrame(frame); } }
+    addEventListener('scroll',measure,{passive:true});
+    addEventListener('resize',function(){ layout(); measure(); });
+    addEventListener('load',function(){ layout(); measure(); });
+    addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'){ tmx=e.clientX/innerWidth-.5; tmy=e.clientY/innerHeight-.5; kick(); } },{passive:true});
+    new IntersectionObserver(function(es){ visible=es[es.length-1].isIntersecting; if(visible) kick(); }).observe(root);
+    measure(); gs=g;
+
+    function frame(t){
+      if(!visible){ running=false; return; }
+      var dt=last?Math.min(100,t-last):16.7; last=t;
+      var k=reduce?1:1-Math.pow(1-.16,dt/16.7), km=1-Math.pow(1-.06,dt/16.7);
+      gs+=(g-gs)*k; mx+=(tmx-mx)*km; my+=(tmy-my)*km;
+      var settled=Math.abs(g-gs)<2e-4 && Math.abs(tmx-mx)<2e-3 && Math.abs(tmy-my)<2e-3;
+      if(settled){ gs=g; mx=tmx; my=tmy; }
+      render();
+      if(settled) running=false; else requestAnimationFrame(frame);
+    }
+
+    function render(){
+      var cur=Math.min(E-1, Math.floor(gs)), busy=0;
+      var tall=W<820 && H>W*1.15, bandTop=tall?52:0, bandH=tall?Math.min(H*.6, W*1.25):H;
+      for(var i=0;i<E;i++){
+        var s=scenes[i], p=gs-i;
+        var enter=i===0?1:clamp((gs-(i-T))/T);
+        var vis=(p>-T) && !(i<E-1 && gs>i+1);
+        if(vis!==s.isVis){ s.isVis=vis; s.classList.toggle('vis',vis); }
+        if(!vis) continue;
+        if(i>0 && enter<1){ var xx=((1-enter)*135).toFixed(2); css(s,'clipPath','polygon('+xx+'% 0, 135% 0, 135% 100%, '+(xx-35)+'% 100%)'); } else css(s,'clipPath','none');
+        var lp=clamp(p);
+        // camera: cover the screen (or the picture band on phones), zoom out slowly, pan towards whoever is speaking
+        var base=Math.max(W/IW, bandH/IH), z=reduce?1.06:(1.12-.08*lp+(1-enter)*.06), sc=base*z;
+        var bw=IW*sc, bh=IH*sc, c=track(s.pan,lp), v=W/bw;
+        var fxp=v>=1?.5:clamp((c-v/2)/(1-v));
+        var x=-(bw-W)*fxp + mx*-18, y=bandTop-(bh-bandH)*.5 + my*-12;
+        css(s.shot,'transform','translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+sc.toFixed(4)+')');
+        // title + kinetic words
+        var to=s.first ? clamp(1-(lp-(tall?.32:.5))/.1) : win(lp,.02,.26,.07);
+        if(i===cur) busy=Math.max(busy,to);
+        css(s.ttl,'opacity',to.toFixed(3)); css(s.ttl,'pointerEvents',to>.5?'auto':'none');
+        for(var wi=0;wi<s.words.length;wi++){ var w=s.words[wi], q=reduce?1:clamp(to*1.6-wi*.14);
+          css(w,'opacity',q.toFixed(3)); css(w,'transform',q>=1?'none':'translateY('+((1-q)*46).toFixed(1)+'px) skewY('+((1-q)*7).toFixed(1)+'deg)'); }
+        // subtitles typed by scroll
+        var a=s.first?(tall?.42:.06):.22, b=s.first?(tall?.86:.5):.6, n=s.subs.length, slot=(b-a)/n;
+        for(var si=0;si<n;si++){ var sb=s.subs[si], st=a+si*slot;
+          css(sb.el,'opacity',win(lp,st,st+slot,.025).toFixed(3));
+          var chars=reduce?sb.full.length:Math.round(clamp((lp-st)/(slot*.55))*sb.full.length);
+          if(chars!==sb.shown){ sb.shown=chars; sb.el.textContent='';
+            if(sb.who){ var who=document.createElement('span'); who.className='who'; who.textContent=sb.who; sb.el.appendChild(who); }
+            sb.el.appendChild(document.createTextNode(sb.full.slice(0,chars))); } }
+        // scene effects switch on at their moment
+        for(var fi=0;fi<s.fx.length;fi++){ var f=s.fx[fi], on=lp>=f.at && lp<f.out; if(on!==f.on){ f.on=on; f.el.classList.toggle('on',on); } }
+        // fact card
+        if(s.cardEl){ var co=i===E-1 ? clamp((lp-.58)/.08) : win(lp,.6,.86,.05);
+          if(i===cur) busy=Math.max(busy,co);
+          css(s.cardEl,'opacity',co.toFixed(3));
+          css(s.cardEl,'translate',((1-co)*(W<820?0:60)).toFixed(1)+'px '+((1-co)*(W<820?40:0)).toFixed(1)+'px');
+          var con=co>.6; if(con!==s.cardOn){ s.cardOn=con; s.cardEl.classList.toggle('on',con); } }
+      }
+      // slash cut between scenes: white flash + speed lines, hidden completely the rest of the time
+      var nb=Math.round(gs), d=Math.abs(gs-(nb-T*.5)), fl=(!reduce && nb>0 && nb<E) ? clamp(1-d/(T*.55)) : 0;
+      css(flash,'opacity',(fl*.5).toFixed(3)); css(flash,'visibility',fl>0?'visible':'hidden');
+      css(speed,'opacity',(fl*.75).toFixed(3)); css(speed,'visibility',fl>0?'visible':'hidden');
+      if(fl>0){ drawSpeed(); css(speed,'transform','rotate('+(gs*40).toFixed(1)+'deg) scale('+(1+fl*.2).toFixed(3)+')'); }
+      // episode counter and progress bar
+      var sc2=scenes[cur]; txt(epNum,'0'+cur+' / 0'+(E-1)); txt(epName,sc2.getAttribute('data-name'));
+      css(epBar,'transform','scaleX('+clamp(gs-cur).toFixed(3)+')');
+      css(hud,'opacity',tall?clamp(1-busy*2).toFixed(2):''); css(cue,'opacity',clamp(1-gs*4).toFixed(2));
+      if(cur!==lastCur){ lastCur=cur; setDust(sc2.getAttribute('data-dust')); }
+    }
+    render();
+  })();
+
+  document.addEventListener('click',function(e){ var a=e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
+    var t=document.getElementById(a.getAttribute('href').slice(1)); if(t && t.classList.contains('case')){ t.classList.add('open'); var b=t.querySelector('.case-toggle'); if(b) b.textContent='Hide breakdown'; } });
+  /* cases: collapsed on phones, open on demand */
+  (function(){
+    [].slice.call(document.querySelectorAll('#cases .case')).forEach(function(c){
+      var top=c.querySelector('.case-top'); if(!top) return;
+      var b=document.createElement('button'); b.type='button'; b.className='case-toggle btn btn-o btn-s'; b.textContent='Show breakdown & code';
+      b.addEventListener('click',function(){ var o=c.classList.toggle('open'); b.textContent=o?'Hide breakdown':'Show breakdown & code'; });
+      top.appendChild(b);
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>
