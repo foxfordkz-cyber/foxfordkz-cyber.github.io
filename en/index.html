@@ -50,6 +50,8 @@ img{max-width:100%; display:block}
 .nav nav a{color:var(--muted); text-decoration:none; font-size:15px}
 .nav nav a:hover{color:var(--text)}
 .nav .right{display:flex; gap:8px}
+/* room for the Proof link: the logo already leads to the story */
+@media (max-width:1279px){ .nav nav{gap:20px} .nav nav a[href="#story"]{display:none} }
 @media (max-width:900px){ .nav nav{display:none} }
 @media (max-width:480px){ .nav .right .btn-o:not([hreflang]){display:none} }
 
@@ -545,6 +547,18 @@ section h2{text-wrap:balance}
   .case{margin-bottom:28px}
 }
 
+/* proof block: claim, mechanism, links to the evidence */
+.proofs{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px}
+.proof{display:flex; flex-direction:column; gap:12px; min-width:0; padding:20px 20px 24px; border:2px solid var(--ink); border-radius:3px; background:var(--paper); box-shadow:7px 7px 0 -2px #060606, 7px 7px 0 0 var(--ink)}
+.proof .pk{font:800 12px var(--sans); letter-spacing:.12em; color:var(--gold)}
+.proof h3{margin:0; font-size:20px; line-height:1.28; letter-spacing:-.01em}
+.proof p{margin:0; color:#DDDAD1; font-size:15.5px; line-height:1.5}
+.proof code{font:13.5px var(--mono); color:var(--gold2); overflow-wrap:anywhere}
+.proof .limit{color:var(--muted); font-size:14.5px}
+.proof .btns{margin-top:auto; padding-top:6px}
+@media (max-width:980px){ .proofs{grid-template-columns:1fr; max-width:680px} }
+.rec-proof{margin:22px 0 0; font-weight:600}
+
 /* real-code project cards */
 .real-code{margin-top:44px; padding-top:36px; border-top:1px solid var(--line)}
 .real-code h3{font-size:clamp(22px,2.4vw,30px); font-weight:800; margin:0 0 8px; letter-spacing:-.02em}
@@ -557,6 +571,7 @@ section h2{text-wrap:balance}
 .rc-card .rc-links{margin-top:auto; padding-top:8px; display:flex; flex-wrap:wrap; gap:12px; font-size:14px; font-weight:600}
 .rc-card .rc-links a{text-decoration:none}
 .rc-card .rc-links a:hover{text-decoration:underline}
+@media (min-width:901px){ .rc-grid{grid-template-columns:repeat(6,minmax(0,1fr))} .rc-card{grid-column:span 2} .rc-card:nth-child(n+4){grid-column:span 3} }
 @media (max-width:900px){ .rc-grid{grid-template-columns:1fr} }
 
 /* ===== phone composition: picture band on top, words below ===== */
@@ -586,6 +601,7 @@ section h2{text-wrap:balance}
     <a class="logo" href="#top"><span class="mono">DK</span>Damir Karabek</a>
     <nav aria-label="Sections">
       <a href="#story">Story</a>
+      <a href="#proof">Proof</a>
       <a href="#lab">Live Lab</a>
       <a href="#cases">Under the Hood</a>
       <a href="#about">Dossier</a>
@@ -685,6 +701,38 @@ section h2{text-wrap:balance}
       <div class="flash" id="flash" aria-hidden="true"></div>
       <div class="ahud" aria-hidden="true"><div class="inner"><span id="epNum">00 / 04</span><i><b id="epBar"></b></i><span id="epName">OPENING</span></div></div>
       <div class="cue" id="cue" aria-hidden="true">SCROLL<i></i></div>
+    </div>
+  </section>
+
+  <!-- 1a. PROOF -->
+  <section id="proof" aria-labelledby="proofH">
+    <div class="wrap">
+      <span class="mtag">CHECK IT YOURSELF</span>
+      <h2 id="proofH">Three claims and how to check them</h2>
+      <p class="sub">Each one links to a test, a CI run, code or data on GitHub.</p>
+      <ol class="proofs">
+        <li class="proof">
+          <span class="pk">BACKEND · STRIPE-WALLET-SERVICE</span>
+          <h3>The balance is $100 and two $80 payments arrive at once. Only one goes through</h3>
+          <p>The first payment locks the wallet row in PostgreSQL. The second waits, sees $20 left and gets <code>409 insufficient_funds</code>.</p>
+          <p class="limit">The test uses <code>pg_blocking_pids</code> to check that the second payment really waited for the lock and did not just arrive later.</p>
+          <div class="btns"><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/stripe-wallet-service/blob/main/tests/test_orders_race.py">Race test ↗</a><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/stripe-wallet-service/actions/runs/51290434360">CI run ↗</a></div>
+        </li>
+        <li class="proof">
+          <span class="pk">APPLIED AI · TEAMTRUSTGATE</span>
+          <h3>Before creating a ticket, the bot looks for the same one among recent Jira issues</h3>
+          <p>An LLM compares what the requests mean, and code checks its answer: a key that was not in the list of issues is dropped. If the model is unavailable, the bot compares words.</p>
+          <p class="limit">Jira and model replies are fixed in the tests. They check the code around the model, not the quality of the model itself.</p>
+          <div class="btns"><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/teamtrustgate/blob/main/tests/test_deduplicator.py">Tests ↗</a><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/teamtrustgate/blob/main/deduplicator.py">Code ↗</a></div>
+        </li>
+        <li class="proof">
+          <span class="pk">APPLIED AI · AGENT-DIFF-GUARD</span>
+          <h3>The diff checker was run on 20 public pull requests written by AI agents</h3>
+          <p>It found one place: a <code>subprocess</code> call with no timeout. The report also lists 8 uncertain misses.</p>
+          <p class="limit">One finding is too few to estimate accuracy. A model did the labelling, with no second reviewer. The report says so directly.</p>
+          <div class="btns"><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/agent-diff-guard/tree/main/evals/real">Report ↗</a><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/agent-diff-guard/blob/main/evals/real/labels.json">Labels ↗</a></div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -1111,6 +1159,22 @@ def _parse_boolean(value: Any) -> bool:
         </article>
 
         <article class="rc-card">
+          <span class="chip blue">FastAPI · PostgreSQL · 122 tests</span>
+          <h4>stripe-wallet-service</h4>
+          <p>A US dollar wallet: card top-ups through Stripe, orders paid from the balance, full refund on cancellation.</p>
+          <ul>
+            <li><code>scripts/demo.sh</code> starts PostgreSQL in Docker and checks in one command that with a $100 balance only one of two simultaneous $80 orders gets paid</li>
+            <li>The balance, the order status and the ledger entry change in one transaction. A trigger blocks editing or deleting ledger entries</li>
+            <li>A repeated Stripe webhook does not credit the money twice</li>
+            <li>Stripe is mocked in the tests. The automated tests have not been run against real Stripe</li>
+          </ul>
+          <div class="rc-links">
+            <a href="https://github.com/foxfordkz-cyber/stripe-wallet-service">Repository ↗</a>
+            <a href="https://github.com/foxfordkz-cyber/stripe-wallet-service/blob/main/scripts/demo.sh">Check script ↗</a>
+          </div>
+        </article>
+
+        <article class="rc-card">
           <span class="chip blue">Python AST · 12 rules · SARIF</span>
           <h4>agent-diff-guard</h4>
           <p>Checks pull requests for mistakes AI agents often make. It reads the unified diff and parses changed Python files with CPython's <code>ast</code>: no network, no LLM, and it never runs the code it checks.</p>
@@ -1136,6 +1200,22 @@ def _parse_boolean(value: Any) -> bool:
           <div class="rc-links">
             <a href="https://github.com/foxfordkz-cyber/teamtrustgate">Repository ↗</a>
             <a href="#ttg">Architecture</a>
+          </div>
+        </article>
+
+        <article class="rc-card">
+          <span class="chip">React · Cloudflare Workers · D1</span>
+          <h4>gymd</h4>
+          <p>A training and food diary for a small, invite-only group, with a Russian interface. The demo opens without a login, and its data disappears on reload.</p>
+          <ul>
+            <li>Strength work is logged set by set: each one shows the previous result and a target</li>
+            <li>Diary access is granted by category, one way and read-only. The server checks permissions, and a test covers revoking access</li>
+            <li>An invitation works once: in the test, two simultaneous sign-ups with one code let only one through</li>
+            <li>The Claude assistant is optional. It reads only the user's own diary and suggests a draft, and the person saves the entry</li>
+          </ul>
+          <div class="rc-links">
+            <a href="https://gymd.zerdeliportald.workers.dev">Open the demo ↗</a>
+            <a href="https://github.com/foxfordkz-cyber/gymd">Repository ↗</a>
           </div>
         </article>
       </div>
@@ -1241,6 +1321,7 @@ def _parse_boolean(value: Any) -> bool:
       <a class="btn btn-o" href="mailto:karabekdamir555@gmail.com">Email</a>
       <a class="btn btn-o" href="https://t.me/kayen003">Telegram</a>
     </div>
+    <p class="rec-proof"><a href="#proof" data-close>Check it yourself: tests, CI and data</a></p>
   </div>
 </dialog>
 
@@ -1300,7 +1381,7 @@ def _parse_boolean(value: Any) -> bool:
     termTitle.textContent='live http — '+hostDisplay;
 
     var serverReady=false, healthInFlight=null, busy=false;
-    var sseAbort=null, sseConnected=false, sseManuallyStopped=false;
+    var sseAbort=null, sseConnected=false, sseManuallyStopped=false, sseGen=0, pageHidden=false;
     var payN=5, payKey='', lastCurl='';
 
     function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1550,28 +1631,36 @@ def _parse_boolean(value: Any) -> bool:
 
     function stopSse(manual){
       if(manual) sseManuallyStopped=true;
+      sseGen++;                                   /* invalidates any pending or older stream */
       if(sseAbort){ sseAbort.abort(); sseAbort=null; }
       setSseBtn(false, 'SSE: connect');
     }
 
     async function startSse(fromButton){
-      if(sseConnected) return;
-      if(fromButton){
-        sseManuallyStopped=false;
-        setCurl('curl -N '+shQuote(apiBase+'/chaos/metrics/stream'));
-        var ok=await ensureHealthy(false);
-        if(!ok) return;
-      }
-      sseAbort=new AbortController();
+      if(sseConnected || pageHidden) return;
+      var gen=++sseGen;
+      function current(){ return gen===sseGen; }  /* false once stopped or superseded */
       var curl='curl -N '+shQuote(apiBase+'/chaos/metrics/stream');
       setSseBtn(true, 'SSE: connecting…');
+      if(fromButton){
+        sseManuallyStopped=false;
+        setCurl(curl);
+        var ok=await ensureHealthy(false);
+        if(!current()) return;
+        if(!ok){ setSseBtn(false, 'SSE: connect'); return; }
+        setCurl(curl);                            /* the /health check replaced it */
+      }
+      var ctrl=new AbortController();
+      sseAbort=ctrl;
       var t0=performance.now();
       try{
-        var res=await fetch(apiBase+'/chaos/metrics/stream', {signal:sseAbort.signal});
+        var res=await fetch(apiBase+'/chaos/metrics/stream', {signal:ctrl.signal});
+        if(!current()){ ctrl.abort(); return; }
         var ttfb=Math.round(performance.now()-t0);
         if(!res.ok){
           var ra=res.headers.get('Retry-After');
           var raw=await res.text();
+          if(!current()) return;
           var hdrs=ra?[{name:'Retry-After', value:ra+'s', hl:true}]:[];
           addLogEntry({
             method:'GET', path:'/chaos/metrics/stream', statusLabel:res.status+' '+(res.status===503?'Limit':'Error'),
@@ -1595,6 +1684,7 @@ def _parse_boolean(value: Any) -> bool:
         var dec=new TextDecoder(), buf='';
         while(true){
           var chunk=await reader.read();
+          if(!current()){ ctrl.abort(); return; }
           if(chunk.done) break;
           buf+=dec.decode(chunk.value, {stream:true});
           var frames=buf.split('\n\n');
@@ -1622,10 +1712,8 @@ def _parse_boolean(value: Any) -> bool:
         }
         stopSse(false);
       }catch(err){
-        if(err && err.name==='AbortError'){
-          setSseBtn(false, 'SSE: connect');
-          return;
-        }
+        if(!current()) return;                    /* late failure of a cancelled stream */
+        sseAbort=null;
         setSseBtn(false, 'SSE: connect');
         addLogEntry({
           method:'GET', path:'/chaos/metrics/stream', statusLabel:'SSE ERR', stClass:'err',
@@ -1873,7 +1961,8 @@ def _parse_boolean(value: Any) -> bool:
       t.addEventListener('click',function(){ if(tabPreviewCurl[t.id]) setCurl(tabPreviewCurl[t.id]()); });
     });
 
-    addEventListener('pagehide',function(){ stopSse(false); });
+    addEventListener('pagehide',function(){ pageHidden=true; stopSse(false); });
+    addEventListener('pageshow',function(){ pageHidden=false; });
     setPayKey(genPayKey());
   })();
 

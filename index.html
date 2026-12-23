@@ -50,6 +50,8 @@ img{max-width:100%; display:block}
 .nav nav a{color:var(--muted); text-decoration:none; font-size:15px}
 .nav nav a:hover{color:var(--text)}
 .nav .right{display:flex; gap:8px}
+/* room for the Proof link: the logo already leads to the story */
+@media (max-width:1279px){ .nav nav{gap:20px} .nav nav a[href="#story"]{display:none} }
 @media (max-width:900px){ .nav nav{display:none} }
 @media (max-width:480px){ .nav .right .btn-o:not([hreflang]){display:none} }
 
@@ -545,6 +547,18 @@ section h2{text-wrap:balance}
   .case{margin-bottom:28px}
 }
 
+/* proof block: claim, mechanism, links to the evidence */
+.proofs{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px}
+.proof{display:flex; flex-direction:column; gap:12px; min-width:0; padding:20px 20px 24px; border:2px solid var(--ink); border-radius:3px; background:var(--paper); box-shadow:7px 7px 0 -2px #060606, 7px 7px 0 0 var(--ink)}
+.proof .pk{font:800 12px var(--sans); letter-spacing:.12em; color:var(--gold)}
+.proof h3{margin:0; font-size:20px; line-height:1.28; letter-spacing:-.01em}
+.proof p{margin:0; color:#DDDAD1; font-size:15.5px; line-height:1.5}
+.proof code{font:13.5px var(--mono); color:var(--gold2); overflow-wrap:anywhere}
+.proof .limit{color:var(--muted); font-size:14.5px}
+.proof .btns{margin-top:auto; padding-top:6px}
+@media (max-width:980px){ .proofs{grid-template-columns:1fr; max-width:680px} }
+.rec-proof{margin:22px 0 0; font-weight:600}
+
 /* real-code project cards */
 .real-code{margin-top:44px; padding-top:36px; border-top:1px solid var(--line)}
 .real-code h3{font-size:clamp(22px,2.4vw,30px); font-weight:800; margin:0 0 8px; letter-spacing:-.02em}
@@ -557,6 +571,7 @@ section h2{text-wrap:balance}
 .rc-card .rc-links{margin-top:auto; padding-top:8px; display:flex; flex-wrap:wrap; gap:12px; font-size:14px; font-weight:600}
 .rc-card .rc-links a{text-decoration:none}
 .rc-card .rc-links a:hover{text-decoration:underline}
+@media (min-width:901px){ .rc-grid{grid-template-columns:repeat(6,minmax(0,1fr))} .rc-card{grid-column:span 2} .rc-card:nth-child(n+4){grid-column:span 3} }
 @media (max-width:900px){ .rc-grid{grid-template-columns:1fr} }
 
 /* ===== phone composition: picture band on top, words below ===== */
@@ -586,6 +601,7 @@ section h2{text-wrap:balance}
     <a class="logo" href="#top"><span class="mono">ДК</span>Дамир Карабек</a>
     <nav aria-label="Разделы">
       <a href="#story">История</a>
+      <a href="#proof">Проверка</a>
       <a href="#lab">Песочница</a>
       <a href="#cases">Как устроено</a>
       <a href="#about">Досье</a>
@@ -685,6 +701,38 @@ section h2{text-wrap:balance}
       <div class="flash" id="flash" aria-hidden="true"></div>
       <div class="ahud" aria-hidden="true"><div class="inner"><span id="epNum">00 / 04</span><i><b id="epBar"></b></i><span id="epName">ОПЕНИНГ</span></div></div>
       <div class="cue" id="cue" aria-hidden="true">ЛИСТАЙ<i></i></div>
+    </div>
+  </section>
+
+  <!-- 1a. PROOF -->
+  <section id="proof" aria-labelledby="proofH">
+    <div class="wrap">
+      <span class="mtag">МОЖНО ПРОВЕРИТЬ</span>
+      <h2 id="proofH">Три утверждения и чем их проверить</h2>
+      <p class="sub">Под каждым — ссылки на тест, запуск CI, код или данные на GitHub.</p>
+      <ol class="proofs">
+        <li class="proof">
+          <span class="pk">BACKEND · STRIPE-WALLET-SERVICE</span>
+          <h3>На балансе $100, одновременно приходят две оплаты по $80. Проходит только одна</h3>
+          <p>Первая оплата блокирует строку кошелька в PostgreSQL. Вторая ждёт, видит остаток $20 и получает <code>409 insufficient_funds</code>.</p>
+          <p class="limit">Тест проверяет через <code>pg_blocking_pids</code>, что вторая оплата действительно ждала блокировку, а не просто пришла позже.</p>
+          <div class="btns"><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/stripe-wallet-service/blob/main/tests/test_orders_race.py">Тест гонки ↗</a><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/stripe-wallet-service/actions/runs/51290434360">Запуск CI ↗</a></div>
+        </li>
+        <li class="proof">
+          <span class="pk">APPLIED AI · TEAMTRUSTGATE</span>
+          <h3>Перед созданием задачи бот ищет такую же среди недавних в Jira</h3>
+          <p>LLM сравнивает смысл запросов, а код проверяет её ответ: ключ, которого не было в списке задач, отбрасывается. Если модель недоступна, бот сравнивает слова.</p>
+          <p class="limit">Ответы Jira и модели в тестах заданы заранее. Тесты проверяют код вокруг модели, а не качество самой модели.</p>
+          <div class="btns"><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/teamtrustgate/blob/main/tests/test_deduplicator.py">Тесты ↗</a><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/teamtrustgate/blob/main/deduplicator.py">Код ↗</a></div>
+        </li>
+        <li class="proof">
+          <span class="pk">APPLIED AI · AGENT-DIFF-GUARD</span>
+          <h3>Анализатор diff проверен на 20 публичных pull request от ИИ-агентов</h3>
+          <p>Он нашёл одно место: вызов <code>subprocess</code> без таймаута. В отчёте записаны и 8 спорных пропусков.</p>
+          <p class="limit">По одной находке точность не оценить. Разметку делала модель, без второго проверяющего. Отчёт говорит об этом прямо.</p>
+          <div class="btns"><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/agent-diff-guard/tree/main/evals/real">Отчёт ↗</a><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/agent-diff-guard/blob/main/evals/real/labels.json">Разметка ↗</a></div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -1111,6 +1159,22 @@ def _parse_boolean(value: Any) -> bool:
         </article>
 
         <article class="rc-card">
+          <span class="chip blue">FastAPI · PostgreSQL · 122 теста</span>
+          <h4>stripe-wallet-service</h4>
+          <p>Кошелёк в долларах: пополнение картой через Stripe, оплата заказов с баланса, полный возврат при отмене.</p>
+          <ul>
+            <li><code>scripts/demo.sh</code> поднимает PostgreSQL в Docker и одной командой проверяет: при балансе $100 из двух одновременных заказов по $80 оплачивается один</li>
+            <li>Баланс, статус заказа и запись в журнале меняются одной транзакцией. Изменить или удалить запись журнала не даёт триггер</li>
+            <li>Повторный вебхук Stripe не зачисляет деньги второй раз</li>
+            <li>Stripe в тестах заменён моком. С настоящим Stripe автотесты не запускались</li>
+          </ul>
+          <div class="rc-links">
+            <a href="https://github.com/foxfordkz-cyber/stripe-wallet-service">Репозиторий ↗</a>
+            <a href="https://github.com/foxfordkz-cyber/stripe-wallet-service/blob/main/scripts/demo.sh">Скрипт проверки ↗</a>
+          </div>
+        </article>
+
+        <article class="rc-card">
           <span class="chip blue">Python AST · 12 правил · SARIF</span>
           <h4>agent-diff-guard</h4>
           <p>Проверка pull request на типичные ошибки ИИ-агентов: читает unified diff и разбирает изменённые Python-файлы через <code>ast</code> CPython без сети, LLM и запуска проверяемого кода.</p>
@@ -1136,6 +1200,22 @@ def _parse_boolean(value: Any) -> bool:
           <div class="rc-links">
             <a href="https://github.com/foxfordkz-cyber/teamtrustgate">Репозиторий ↗</a>
             <a href="#ttg">Разбор архитектуры</a>
+          </div>
+        </article>
+
+        <article class="rc-card">
+          <span class="chip">React · Cloudflare Workers · D1</span>
+          <h4>gymd</h4>
+          <p>Дневник тренировок и питания для небольшой группы, вход по приглашениям. Демо открывается без входа, данные в нём исчезают после перезагрузки.</p>
+          <ul>
+            <li>Силовая тренировка записывается по подходам: у каждого видны прошлый результат и цель</li>
+            <li>Доступ к дневнику выдаётся по категориям, в одну сторону и только на чтение. Права проверяет сервер, отзыв доступа покрыт тестом</li>
+            <li>Приглашение одноразовое: в тесте из двух одновременных регистраций по одному коду проходит одна</li>
+            <li>Помощник на Claude необязателен. Он читает только дневник самого пользователя и предлагает черновик, а сохраняет запись человек</li>
+          </ul>
+          <div class="rc-links">
+            <a href="https://gymd.zerdeliportald.workers.dev">Открыть демо ↗</a>
+            <a href="https://github.com/foxfordkz-cyber/gymd">Репозиторий ↗</a>
           </div>
         </article>
       </div>
@@ -1203,7 +1283,7 @@ def _parse_boolean(value: Any) -> bool:
       <div class="cta-box">
         <span class="mtag">ПОСЛЕ ТИТРОВ</span>
         <h2>Продолжение — в вашей команде?</h2>
-        <p>Ищу работу: junior backend-разработчик на Python или ML-инженер (поиск, RAG, внедрение ИИ). Астана, офлайн или гибрид, могу выйти с февраля 2027. Отвечаю в тот же день.</p>
+        <p>Ищу работу: junior backend-разработчик на Python или ML-инженер (поиск, RAG, внедрение ИИ). Астана (офлайн или гибрид) или удалённо, могу выйти с февраля 2027. Отвечаю в тот же день.</p>
         <div class="btns"><a class="btn btn-w" href="mailto:karabekdamir555@gmail.com?subject=%D0%92%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%94%D0%B0%D0%BC%D0%B8%D1%80%D0%B0">Написать на почту</a><a class="btn btn-o" href="https://t.me/kayen003">Telegram</a><a class="btn btn-o" href="Karabek_Damir_Resume_RU.pdf" download>Резюме (RU)</a><a class="btn btn-o" href="Karabek_Damir_Resume_KZ.pdf" download>Түйіндеме (KZ)</a><a class="btn btn-o" href="Karabek_Damir_Resume_EN.pdf" download>Resume (EN)</a></div>
         <div class="clist">
           <a href="mailto:karabekdamir555@gmail.com"><small>Почта</small><span>karabekdamir555@gmail.com</span></a>
@@ -1227,7 +1307,7 @@ def _parse_boolean(value: Any) -> bool:
     </div>
     <div class="rec-grid">
       <div><small>ИЩУ</small><b>Junior backend / ML</b></div>
-      <div><small>ФОРМАТ</small><b>Астана, офлайн или гибрид</b></div>
+      <div><small>ФОРМАТ</small><b>Астана (офлайн или гибрид) или удалённо</b></div>
       <div><small>СЕЙЧАС</small><b>Разработчик в сети школ</b></div>
     </div>
     <ol>
@@ -1240,6 +1320,7 @@ def _parse_boolean(value: Any) -> bool:
       <a class="btn btn-o" href="mailto:karabekdamir555@gmail.com">Почта</a>
       <a class="btn btn-o" href="https://t.me/kayen003">Telegram</a>
     </div>
+    <p class="rec-proof"><a href="#proof" data-close>Проверить самому: тесты, CI и данные</a></p>
   </div>
 </dialog>
 
@@ -1299,7 +1380,7 @@ def _parse_boolean(value: Any) -> bool:
     termTitle.textContent='live http — '+hostDisplay;
 
     var serverReady=false, healthInFlight=null, busy=false;
-    var sseAbort=null, sseConnected=false, sseManuallyStopped=false;
+    var sseAbort=null, sseConnected=false, sseManuallyStopped=false, sseGen=0, pageHidden=false;
     var payN=5, payKey='', lastCurl='';
 
     function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1549,28 +1630,36 @@ def _parse_boolean(value: Any) -> bool:
 
     function stopSse(manual){
       if(manual) sseManuallyStopped=true;
+      sseGen++;                                   /* invalidates any pending or older stream */
       if(sseAbort){ sseAbort.abort(); sseAbort=null; }
       setSseBtn(false, 'SSE: подключить');
     }
 
     async function startSse(fromButton){
-      if(sseConnected) return;
-      if(fromButton){
-        sseManuallyStopped=false;
-        setCurl('curl -N '+shQuote(apiBase+'/chaos/metrics/stream'));
-        var ok=await ensureHealthy(false);
-        if(!ok) return;
-      }
-      sseAbort=new AbortController();
+      if(sseConnected || pageHidden) return;
+      var gen=++sseGen;
+      function current(){ return gen===sseGen; }  /* false once stopped or superseded */
       var curl='curl -N '+shQuote(apiBase+'/chaos/metrics/stream');
       setSseBtn(true, 'SSE: подключаю…');
+      if(fromButton){
+        sseManuallyStopped=false;
+        setCurl(curl);
+        var ok=await ensureHealthy(false);
+        if(!current()) return;
+        if(!ok){ setSseBtn(false, 'SSE: подключить'); return; }
+        setCurl(curl);                            /* the /health check replaced it */
+      }
+      var ctrl=new AbortController();
+      sseAbort=ctrl;
       var t0=performance.now();
       try{
-        var res=await fetch(apiBase+'/chaos/metrics/stream', {signal:sseAbort.signal});
+        var res=await fetch(apiBase+'/chaos/metrics/stream', {signal:ctrl.signal});
+        if(!current()){ ctrl.abort(); return; }
         var ttfb=Math.round(performance.now()-t0);
         if(!res.ok){
           var ra=res.headers.get('Retry-After');
           var raw=await res.text();
+          if(!current()) return;
           var hdrs=ra?[{name:'Retry-After', value:ra+'s', hl:true}]:[];
           addLogEntry({
             method:'GET', path:'/chaos/metrics/stream', statusLabel:res.status+' '+(res.status===503?'Limit':'Error'),
@@ -1594,6 +1683,7 @@ def _parse_boolean(value: Any) -> bool:
         var dec=new TextDecoder(), buf='';
         while(true){
           var chunk=await reader.read();
+          if(!current()){ ctrl.abort(); return; }
           if(chunk.done) break;
           buf+=dec.decode(chunk.value, {stream:true});
           var frames=buf.split('\n\n');
@@ -1621,10 +1711,8 @@ def _parse_boolean(value: Any) -> bool:
         }
         stopSse(false);
       }catch(err){
-        if(err && err.name==='AbortError'){
-          setSseBtn(false, 'SSE: подключить');
-          return;
-        }
+        if(!current()) return;                    /* late failure of a cancelled stream */
+        sseAbort=null;
         setSseBtn(false, 'SSE: подключить');
         addLogEntry({
           method:'GET', path:'/chaos/metrics/stream', statusLabel:'SSE ERR', stClass:'err',
@@ -1872,7 +1960,8 @@ def _parse_boolean(value: Any) -> bool:
       t.addEventListener('click',function(){ if(tabPreviewCurl[t.id]) setCurl(tabPreviewCurl[t.id]()); });
     });
 
-    addEventListener('pagehide',function(){ stopSse(false); });
+    addEventListener('pagehide',function(){ pageHidden=true; stopSse(false); });
+    addEventListener('pageshow',function(){ pageHidden=false; });
     setPayKey(genPayKey());
   })();
 
