@@ -56,7 +56,9 @@ const server = http.createServer((req, res) => {
     }
     res.on('close', () => { s.closed = true; });
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store' });
-    fx.maxOpen = Math.max(fx.maxOpen, fx.open());
+    // A replaced stream may open a moment before the server hears that the old one closed.
+    // Only streams that are still open together after 100 ms count as two.
+    setTimeout(() => { fx.maxOpen = Math.max(fx.maxOpen, fx.open()); }, 100);
     fx.frame(s, 'metrics', { payments_executed: fx.streams.length, breaker_state: 'closed', rate_limit_keys: 1, idempotency_keys: 2, open_streams: fx.open() });
     return;
   }
