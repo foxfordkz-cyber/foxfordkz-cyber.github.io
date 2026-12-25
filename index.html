@@ -643,7 +643,7 @@ section h2{text-wrap:balance}
             <h3>Qadam Business</h3>
             <p>Голосовой учёт продаж и долгов для продавцов рынков. Я был капитаном команды и backend-лидом.</p>
             <div class="afacts"><div><b>2-е</b><span>место из всех команд</span></div><div><b>0</b><span>дублей при двойном нажатии</span></div><div><b>₸</b><span>суммы до тиына</span></div></div>
-            <div class="btns"><a class="btn btn-w btn-s" href="#lab">Симуляция в браузере</a><a class="btn btn-o btn-s" href="https://qadamx-taraz.pages.dev">Демо ↗</a><a class="btn btn-o btn-s" href="#qadam">Код</a></div>
+            <div class="btns"><a class="btn btn-w btn-s" href="#lab">Живая песочница</a><a class="btn btn-o btn-s" href="https://qadamx-taraz.pages.dev">Демо ↗</a><a class="btn btn-o btn-s" href="#qadam">Код</a></div>
           </aside>
         </div>
         <div class="subs"><p data-who="АПА">Айгуль опять взяла в долг… а где моя тетрадка?</p><p data-who="ДАМИР">Апа, просто скажите это телефону.</p><p data-who="ДАМИР">Нейросеть запишет черновик, а сумму до тиына проверит сервер.</p></div>
@@ -716,7 +716,7 @@ section h2{text-wrap:balance}
           <h3>На балансе $100, одновременно приходят две оплаты по $80. Проходит только одна</h3>
           <p>Первая оплата блокирует строку кошелька в PostgreSQL. Вторая ждёт, видит остаток $20 и получает <code>409 insufficient_funds</code>.</p>
           <p class="limit">Тест проверяет через <code>pg_blocking_pids</code>, что вторая оплата действительно ждала блокировку, а не просто пришла позже.</p>
-          <div class="btns"><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/stripe-wallet-service/blob/main/tests/test_orders_race.py">Тест гонки ↗</a><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/stripe-wallet-service/actions/runs/51290434360">Запуск CI ↗</a></div>
+          <div class="btns"><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/stripe-wallet-service/blob/main/tests/test_orders_race.py">Тест гонки ↗</a><a class="btn btn-o btn-s" href="https://github.com/foxfordkz-cyber/stripe-wallet-service/actions/workflows/ci.yml?query=branch%3Amain">Запуски CI ↗</a></div>
         </li>
         <li class="proof">
           <span class="pk">APPLIED AI · TEAMTRUSTGATE</span>
@@ -766,7 +766,7 @@ section h2{text-wrap:balance}
 
           <!-- TAB 1: PAY / IDEMPOTENCY -->
           <div class="lab-pane" role="tabpanel" id="lp-pay" aria-labelledby="lt-pay">
-            <p class="scen-desc"><code>POST /chaos/pay</code> с заголовком <code>Idempotency-Key</code> и блокировкой <code>asyncio.Lock</code> по ключу. Параллельные дубли списывают один раз (<code>201</code>), остальные получают кэшированный <code>200</code>. Другая сумма с тем же ключом — <code>409 Conflict</code>.</p>
+            <p class="scen-desc"><code>POST /chaos/pay</code> с заголовком <code>Idempotency-Key</code>. Одинаковые запросы с одним ключом ждут одно списание: первый получает <code>201</code>, остальные сохранённый ответ и <code>200</code>. Другая сумма с тем же ключом — <code>409 Conflict</code>.</p>
             <div class="draft">
               <h3>ПАРАМЕТРЫ ЗАПРОСА · POST /chaos/pay</h3>
               <dl>
@@ -1043,7 +1043,7 @@ class GraphMetrics:
             <div class="node db"><small>vector</small><b>BGE-M3 + Qdrant</b><span>Поиск по смыслу, RU ↔ EN</span></div>
             <div class="node db graph-opt"><small>graph · отдельная ветвь</small><b>Neo4j</b><span>Сущность → связь → цитата. Оценивается отдельно</span></div>
           </div><div class="arr"></div>
-          <div class="node"><small>fusion</small><b>RRF + реранкер</b><span>Сливаю три списка, лучшие куски наверх</span></div><div class="arr"></div>
+          <div class="node"><small>fusion</small><b>RRF + реранкер</b><span>Сливаю два списка, лучшие куски наверх</span></div><div class="arr"></div>
           <div class="node ai"><small>llm</small><b>Ответ с цитатой</b><span>Только по найденному, со ссылкой на страницу</span></div>
         </div>
         <p class="arch-note"><b>Почему так:</b> слова находят точные термины, векторы понимают перевод. Гибридный поиск сливает оба списка через RRF, а реранкер поднимает лучшие куски наверх. Граф связей между разделами — отдельная ветвь: её вклад я проверяю отдельным экспериментом и в цифры гибридного поиска не включаю.</p>
@@ -1146,9 +1146,9 @@ def _parse_boolean(value: Any) -> bool:
         <article class="rc-card">
           <span class="chip">FastAPI · Живая лаборатория</span>
           <h4>break-my-backend</h4>
-          <p>Небольшой FastAPI-сервис, сделанный под реальную нагрузку и атаки: настоящие коды ответов, заголовки и состояние в процессе.</p>
+          <p>Небольшой FastAPI-сервис, сделанный, чтобы его перегружали и ломали: настоящие коды ответов, заголовки и состояние в процессе.</p>
           <ul>
-            <li>Эндпоинты <code>/chaos/rate-limit</code> (token bucket), <code>/chaos/upstream</code> (circuit breaker), <code>/chaos/pay</code> (<code>Idempotency-Key</code> + <code>asyncio.Lock</code>), <code>/chaos/query</code> (Pydantic v2 + параметризованный SQLite) и SSE <code>/chaos/metrics/stream</code></li>
+            <li>Эндпоинты <code>/chaos/rate-limit</code> (token bucket), <code>/chaos/upstream</code> (circuit breaker), <code>/chaos/pay</code> (одно списание на <code>Idempotency-Key</code>), <code>/chaos/query</code> (Pydantic v2 + параметризованный SQLite) и SSE <code>/chaos/metrics/stream</code></li>
             <li>ASGI-мидлварь безопасности: лимит тела 8 KiB (<code>413</code>), строгий <code>application/json</code> (<code>415</code>) и security-заголовки</li>
             <li>Подключён к живой лаборатории прямо на этой странице</li>
           </ul>
@@ -1159,7 +1159,7 @@ def _parse_boolean(value: Any) -> bool:
         </article>
 
         <article class="rc-card">
-          <span class="chip blue">FastAPI · PostgreSQL · 122 теста</span>
+          <span class="chip blue">FastAPI · PostgreSQL · 200+ тестов</span>
           <h4>stripe-wallet-service</h4>
           <p>Кошелёк в долларах: пополнение картой через Stripe, оплата заказов с баланса, полный возврат при отмене.</p>
           <ul>
@@ -1181,7 +1181,7 @@ def _parse_boolean(value: Any) -> bool:
           <ul>
             <li>12 правил (<code>ADG001</code>–<code>ADG012</code>): проглоченные исключения, блокирующий I/O в <code>async def</code>, необъявленные импорты, SQL из строк, SSRF, секреты в коде, ORM-запросы в циклах и вызовы без таймаута</li>
             <li>Вывод в формате SARIF со ссылками на документацию правил (<code>helpUri</code>)</li>
-            <li>Отчёты только по добавленным строкам diff; зелёный GitHub Actions CI</li>
+            <li>Сообщает только о том, что меняет pull request: о добавленных строках и удалённой защите; зелёный GitHub Actions CI</li>
           </ul>
           <div class="rc-links">
             <a href="https://github.com/foxfordkz-cyber/agent-diff-guard">Репозиторий ↗</a>
@@ -1189,13 +1189,13 @@ def _parse_boolean(value: Any) -> bool:
         </article>
 
         <article class="rc-card">
-          <span class="chip blue">Telegram → Jira · 51 тест</span>
+          <span class="chip blue">Telegram → Jira · 100+ тестов</span>
           <h4>teamtrustgate</h4>
           <p>Бот, который превращает запросы клиентов из Telegram в Jira Cloud Story с уточнением деталей, поиском дублей и приоритетом.</p>
           <ul>
             <li>Провайдеры LLM: Gemini (по умолчанию, с failover на DeepSeek), DeepSeek, OpenAI и Anthropic</li>
             <li>Детерминированный расчёт RICE в Python (<code>0.4 × reach × impact × confidence × strategy fit</code>), маппинг на приоритет Jira и хранение состояния в SQLite</li>
-            <li>51 тест на <code>pytest</code> + <code>ruff</code> в GitHub Actions на Python 3.11 и 3.12 без внешних ключей</li>
+            <li>Больше 100 тестов на <code>pytest</code> + <code>ruff</code> в GitHub Actions на Python 3.11 и 3.12 без внешних ключей</li>
           </ul>
           <div class="rc-links">
             <a href="https://github.com/foxfordkz-cyber/teamtrustgate">Репозиторий ↗</a>
@@ -1206,7 +1206,7 @@ def _parse_boolean(value: Any) -> bool:
         <article class="rc-card">
           <span class="chip">React · Cloudflare Workers · D1</span>
           <h4>gymd</h4>
-          <p>Дневник тренировок и питания для небольшой группы, вход по приглашениям. Демо открывается без входа, данные в нём исчезают после перезагрузки.</p>
+          <p>Дневник тренировок и питания для небольшой группы, на русском и казахском, вход по приглашениям. Демо открывается без входа, данные в нём исчезают после перезагрузки.</p>
           <ul>
             <li>Силовая тренировка записывается по подходам: у каждого видны прошлый результат и цель</li>
             <li>Доступ к дневнику выдаётся по категориям, в одну сторону и только на чтение. Права проверяет сервер, отзыв доступа покрыт тестом</li>
@@ -1311,7 +1311,7 @@ def _parse_boolean(value: Any) -> bool:
       <div><small>СЕЙЧАС</small><b>Разработчик в сети школ</b></div>
     </div>
     <ol>
-      <li><div><b>Qadam Business</b> <span>· 2 место Digital Taraz, backend-лид</span></div><a href="#lab" data-close>Симуляция бэкенда</a></li>
+      <li><div><b>Qadam Business</b> <span>· 2 место Digital Taraz, backend-лид</span></div><a href="#lab" data-close>Живая песочница</a></li>
       <li><div><b>Saq Bol</b> <span>· антифрод по кейсу Bank CenterCredit</span></div><a href="#saqbol" data-close>Как устроено</a></li>
       <li><div><b>Graph-RAG</b> <span>· диплом, MRR@5 0,48 → 0,92</span></div><a href="#rag" data-close>Цифры</a></li>
     </ol>
